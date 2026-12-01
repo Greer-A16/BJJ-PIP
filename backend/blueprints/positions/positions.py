@@ -177,7 +177,9 @@ def create_position():
         new_position_link = ("http://localhost:5001/api/v1.0/positions/"+ str(result.inserted_id))
 
         ## Return a link to the new position in a JSON format as a URL
-        return make_response(jsonify({"url": new_position_link}), 201)
+        # return make_response(jsonify({"url": new_position_link}), 201)
+
+        return make_response(jsonify({"id": str(result.inserted_id)}), 201)
 
     ## If not all of the fields in the form are present
     else:
