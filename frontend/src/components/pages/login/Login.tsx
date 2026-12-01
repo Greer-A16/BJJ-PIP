@@ -1,0 +1,94 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { login } from "../../../services/authService";
+import { Input, Form, Button, Alert } from "antd";
+
+interface LoginDetails {
+    username: string;
+    password: string;
+}
+
+function Login() {
+
+    const [ error, setError] = useState("");
+    const [ loading, setLoading] = useState(false);
+
+    const navigate = useNavigate();
+    const handleLogin = async (details: LoginDetails) => {
+        setError("");
+        setLoading(true);
+
+        try {
+            const response = await login({
+                username: details.username,
+                password: details.password
+            });
+            localStorage.setItem("token", response.token);
+            navigate("/dashboard");
+        } catch (error) {
+            console.error("Login error: ", error)
+
+            if (error instanceof Error) {
+                setError(error.message)
+            } else {
+                setError("Login Failed")
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <main>
+            <h1>Login</h1>
+            <div>
+                <Form
+                name="login"
+                layout="vertical"
+                onFinish={handleLogin}
+                >
+                    <Form.Item 
+                        label="Username"
+                        name="username"
+                        rules={[
+                            {
+                                required: true,
+                                message: "Please enter your Username"
+                            },
+                        ]}
+                    >
+                        <Input/>
+                    </Form.Item>
+                    <Form.Item 
+                        label="Password"
+                        name="password"
+                        rules={[
+                            {
+                                required: true,
+                                message: "Please enter your Password"
+                            },
+                        ]}
+                    >
+                        <Input.Password/>
+                    </Form.Item>
+                    {error && (
+                        <Form.Item>
+                            <Alert
+                                message={error}
+                                type="error"
+                                showIcon
+                            />
+                        </Form.Item>
+                    )}
+                    <Form.Item>
+                        <Button type="primary" htmlType="submit" loading={loading}>
+                            Login
+                        </Button>
+                    </Form.Item>
+                </Form>
+            </div>
+        </main>
+    )
+};
+
+export default Login;

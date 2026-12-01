@@ -1,5 +1,3 @@
-const baseurl = import.meta.env.BASE_URL;
-
 // User Login Information
 interface LoginDetails {
     username: string;
@@ -8,25 +6,29 @@ interface LoginDetails {
 
 // Returned Auhentication Token
 interface LoginToken {
-    access_token: string;
+    token: string;
 }
 
 export async function login(details: LoginDetails): Promise<LoginToken> {
     const credentials = btoa(`${details.username}:${details.password}`);
 
-    const response = await fetch(baseurl + "/v1.0/login",
+    const response = await fetch(
+        "http://localhost:5001/api/v1.0/login",
         {
             method: "GET",
             headers: {
                 Authorization: `Basic ${credentials}`,
-            }
+            },
         }
     );
+    console.log("Status:", response.status);
+    console.log("Content-Type:", response.headers.get("content-type"));
+    const responseText = await response.text();
+    console.log("Response from Flask:", responseText);
 
     if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || "Login Failed");
+        throw new Error(`Login failed: ${response.status}`);
     }
 
-    return response.json()
+    return JSON.parse(responseText);
 }

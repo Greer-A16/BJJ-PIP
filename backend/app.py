@@ -1,4 +1,5 @@
 from flask import Flask
+from flask_cors import CORS
 from functools import wraps
 from blueprints.auth.auth import auth_bp
 from blueprints.training_sessions.training_sessions import training_sessions_bp
@@ -8,6 +9,7 @@ from blueprints.training_session_techniques.training_session_techniques import t
 from blueprints.technique_sequences.technique_sequences import technique_sequences_bp
 
 app = Flask(__name__)
+CORS(app, origins=["http://localhost:5174"], allow_headers=["Content-Type", "Authorization"])
 app.register_blueprint(auth_bp)
 app.register_blueprint(training_sessions_bp)
 app.register_blueprint(positions_bp)
