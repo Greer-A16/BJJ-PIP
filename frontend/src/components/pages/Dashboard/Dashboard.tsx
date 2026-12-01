@@ -1,9 +1,13 @@
+import { Breadcrumb, Layout, Menu, theme } from "antd";
+const { Header, Content, Sider } = Layout;
+
 function Dashboard() {
     return (
-        <main>
-            <h1>BJJ Performance Improvement Platform</h1>
-            <p>You have successfully logged in.</p>
-        </main>
+        <>
+        <h1>Dashboard</h1>
+        <p>You have successfully logged in.</p>
+        </>
+        
     );
 }
 
