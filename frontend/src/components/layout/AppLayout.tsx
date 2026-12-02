@@ -12,6 +12,10 @@ const items: MenuProps['items'] = [
         key: '/training-sessions',
         label: "Training Sessions"
     },
+    {
+        key: '/techniques',
+        label: "Techniques"
+    },
 ]
 function AppLayout() {
     const navigate = useNavigate();

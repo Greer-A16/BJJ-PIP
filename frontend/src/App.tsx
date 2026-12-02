@@ -4,6 +4,7 @@ import Login from './components/pages/login/Login'
 import Dashboard from './components/pages/Dashboard/Dashboard';
 import AppLayout from './components/layout/AppLayout';
 import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions';
+import Techniques from './components/pages/Techniques/Techniques';
 
 function App() {
 
@@ -26,6 +27,10 @@ function App() {
           <Route
             path='/training-sessions'
             element={<TrainingSessions />}
+          />
+          <Route
+            path='/techniques'
+            element={<Techniques />}
           />
         </Route>
       </Routes>

@@ -79,6 +79,22 @@ def get_user_techniques():
     ## For each of the techniques that have the requesting users ID
     for technique in list(techniques.find({"user_id": g.user_id})):
 
+        ## Get starting position from ID
+        starting_position = positions.find_one({
+            "_id": ObjectId(technique["starting_position"]),
+            "user_id": g.user_id
+        })
+
+        ## Get ending position from ID
+        ending_position = positions.find_one({
+            "_id": ObjectId(technique["ending_position"]),
+            "user_id": g.user_id
+        })
+
+        ## Adding position names to technique
+        technique["starting_position_name"] = starting_position["name"] if starting_position else None
+        technique["ending_position_name"] = ending_position["name"] if ending_position else None
+        
         ## Converting the technique ID to a string
         technique["_id"] = str(technique["_id"])
 

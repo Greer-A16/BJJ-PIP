@@ -132,7 +132,7 @@ function TrainingSessions() {
                 rowKey="_id"
                 loading={loading}
                 style={{ marginTop: 24}}
-
+                scroll={{ x: "max-content"}}
                 expandable={{
                     expandedRowRender: (session) => (
                         <Table<Technique>
@@ -141,6 +141,7 @@ function TrainingSessions() {
                             rowKey="_id"
                             pagination={false}
                             loading={loadingTechniques[session._id]}
+                            onRow={() => ({style: { fontSize: 14}})}
                         />
                     ),
 
