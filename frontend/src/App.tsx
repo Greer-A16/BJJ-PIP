@@ -5,6 +5,7 @@ import Dashboard from './components/pages/Dashboard/Dashboard';
 import AppLayout from './components/layout/AppLayout';
 import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions';
 import Techniques from './components/pages/Techniques/Techniques';
+import Positions from './components/pages/Positions/Positions';
 
 function App() {
 
@@ -31,6 +32,10 @@ function App() {
           <Route
             path='/techniques'
             element={<Techniques />}
+          />
+          <Route
+            path='/positions'
+            element={<Positions />}
           />
         </Route>
       </Routes>

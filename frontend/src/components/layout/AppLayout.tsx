@@ -16,6 +16,10 @@ const items: MenuProps['items'] = [
         key: '/techniques',
         label: "Techniques"
     },
+    {
+        key: '/positions',
+        label: "Positions"
+    },
 ]
 function AppLayout() {
     const navigate = useNavigate();
