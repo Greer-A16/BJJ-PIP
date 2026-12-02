@@ -110,3 +110,12 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.form-container {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0px 12px 36px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    box-sizing: border-box;
+}

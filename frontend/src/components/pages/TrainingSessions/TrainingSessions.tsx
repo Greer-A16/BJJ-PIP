@@ -4,8 +4,9 @@ import { getTrainingSessionTechniques } from "../../../services/techniqueService
 import type { TrainingSession } from "../../../types/trainingSession";
 import type { Technique } from "../../../types/technique";
 import { useEffect, useState } from "react";
-import { message, Table, type TableProps } from "antd";
-
+import { Button, message, Table, type TableProps } from "antd";
+import PlusOutlined from "@ant-design/icons"
+import { useNavigate } from "react-router-dom";
 
 function TrainingSessions() {
 
@@ -14,7 +15,8 @@ function TrainingSessions() {
 
     const [ techniques, setTechniques ] = useState<Record<string, Technique[]>>({});
     const [ loadingTechniques, setLoadingTechniques ] = useState<Record<string, boolean>>({});
-
+    
+    const navigate = useNavigate();
     useEffect(() => {
         const fetchSessions = async () => {
             try {
@@ -71,6 +73,10 @@ function TrainingSessions() {
             title: "Date",
             dataIndex: "session_date",
             key: "session_date",
+            sorter: (a, b) =>
+                new Date(a.session_date).getTime() -
+                new Date(b.session_date).getTime(),
+            defaultSortOrder: "descend" as const,
             render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
         },
         {
@@ -153,7 +159,17 @@ function TrainingSessions() {
 
                     expandRowByClick: false
                 }}
+                footer={() => (
+                    <Button
+                        type="primary"      
+                        icon={<PlusOutlined/>}
+                        onClick={() => navigate("/training-sessions/create")}
+                    >
+                        Add New Training Session
+                    </Button>
+                )}
             />
+            
         </>
     );
 }

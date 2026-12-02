@@ -146,8 +146,18 @@ def create_training_session():
             return make_response(jsonify({"error": "duration_minutes must be a number"}), 400)
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
+        try:
+            session_date = datetime.fromisoformat(
+                request.form["session_date"].replace("Z", "+00:00")
+            )
+
+        except ValueError:
+            return make_response(
+                jsonify({"error": "Invalid session_date format"}),
+                400
+            )
         ## The data of the position to be created
         new_training_session = {
 
@@ -161,7 +171,7 @@ def create_training_session():
             "gym_id": request.form.get("gym_id"),
 
             ## The date of the session
-            "session_date": request.form["session_date"],
+            "session_date": session_date,
 
             ## The type of session
             "session_type": request.form["session_type"],
@@ -180,7 +190,9 @@ def create_training_session():
 
             ## When the training session was last created
             "updated_at": now,
-        }
+        } 
+
+        
 
         ## new training session
         result= training_sessions.insert_one(new_training_session)
@@ -189,7 +201,11 @@ def create_training_session():
         new_training_session_link = ("http://localhost:5001/api/v1.0/training_sessions/"+ str(result.inserted_id))
 
         ## Return a link to the new training session in a JSON format as a URL
-        return make_response(jsonify({"url": new_training_session_link}), 201)
+        return make_response(jsonify({
+            "message": "Training Session Created Successfully",
+            "_id": str(result.inserted_id),
+            "url": new_training_session_link
+        }), 201)
 
     ## If not all of the fields in the form are present
     else:

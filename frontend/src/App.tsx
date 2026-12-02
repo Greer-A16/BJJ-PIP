@@ -7,6 +7,7 @@ import TrainingSessions from './components/pages/TrainingSessions/TrainingSessio
 import Techniques from './components/pages/Techniques/Techniques';
 import Positions from './components/pages/Positions/Positions';
 import Sequences from './components/pages/Sequences/Sequences';
+import CreateTrainingSession from './components/pages/TrainingSessions/CreateTrainingSession';
 
 function App() {
 
@@ -41,6 +42,10 @@ function App() {
           <Route
             path='/sequences'
             element={<Sequences />}
+          />
+          <Route
+            path='/training-sessions/create'
+            element={<CreateTrainingSession />}
           />
         </Route>
       </Routes>
