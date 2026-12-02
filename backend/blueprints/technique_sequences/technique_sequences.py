@@ -24,6 +24,8 @@ technique_sequences_bp = Blueprint("technique_sequences_bp", __name__)
 sequences = globals.db.technique_sequences
 ## Sequence Steps DB collection
 sequence_steps = globals.db.sequence_steps
+## Techniques DB collection
+techniques = globals.db.techniques
 
 ## User endpoint to get all of the sequences created by the requesting user 
 ## Does not include the sequence steps
@@ -100,7 +102,16 @@ def get_one_sequence_and_steps(id):
 
     ## For each of the sequence steps found
     for step in steps:
+        
+        ## Get Technique Name from ID
+        technique = techniques.find_one({
+            "_id": ObjectId(sequence["technique_id"]),
+            "user_id": g.user_id
+        })
 
+        ## Adding Technique Name to the sequence step
+        step["technique_name"] = technique["name"] if technique else None
+        
         ## Convert the sequence step ID to a string
         step["_id"] = str(step["_id"])
 
