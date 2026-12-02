@@ -49,6 +49,7 @@ function Login() {
                         name="login"
                         layout="vertical"
                         onFinish={handleLogin}
+                        style={{ marginTop: "24px"}}
                         >
                             <Form.Item 
                                 label="Username"

@@ -1,5 +1,3 @@
-
-
 import { getTrainingSessions } from "../../../services/trainingService";
 import { getTrainingSessionTechniques } from "../../../services/techniqueService";
 
@@ -112,6 +110,16 @@ function TrainingSessions() {
             title: "Description",
             dataIndex: "description",
             key: "description",
+        },
+        {
+            title: "Starting Position",
+            dataIndex: "starting_position_name",
+            key: "starting_position_name",
+        },
+                {
+            title: "Ending Position",
+            dataIndex: "ending_position_name",
+            key: "ending_position_name",
         },
     ];
     return (

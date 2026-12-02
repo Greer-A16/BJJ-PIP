@@ -29,6 +29,9 @@ techniques = globals.db.techniques
 ## Training Session DB collection
 training_sessions = globals.db.training_sessions
 
+## Positions DB collection
+positions = globals.db.positions
+
 ## User endpoint to create a link between training sessions and techniques
 @training_session_techniques_bp.route("/api/v1.0/training_session/<string:training_id>/technique/<string:technique_id>", methods=["post"])
 ## User login required to create link
@@ -135,6 +138,22 @@ def get_all_techniques_from_one_session(id):
 
         ## If technique was found
         if technique:
+
+            ## Get starting position from ID
+            starting_position = positions.find_one({
+                "_id": ObjectId(technique["starting_position"]),
+                "user_id": g.user_id
+            })
+
+            ## Get ending position from ID
+            ending_position = positions.find_one({
+                "_id": ObjectId(technique["ending_position"]),
+                "user_id": g.user_id
+            })
+
+            ## Adding position names to technique
+            technique["starting_position_name"] = starting_position["name"] if starting_position else None
+            technique["ending_position_name"] = ending_position["name"] if ending_position else None
 
             ## Convert Technique ID to string
             technique["_id"] = str(technique["_id"])
