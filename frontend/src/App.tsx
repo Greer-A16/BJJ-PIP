@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Login from './components/pages/login/Login'
 import Dashboard from './components/pages/Dashboard/Dashboard';
 import AppLayout from './components/layout/AppLayout';
+import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions';
 
 function App() {
 
@@ -21,6 +22,10 @@ function App() {
           <Route
             path='/dashboard'
             element={<Dashboard />}
+          />
+          <Route
+            path='/training-sessions'
+            element={<TrainingSessions />}
           />
         </Route>
       </Routes>

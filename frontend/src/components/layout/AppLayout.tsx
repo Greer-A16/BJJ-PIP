@@ -4,10 +4,16 @@ import { Navigate, Outlet, useNavigate } from "react-router-dom";
 import { logout } from "../../services/authService";
 
 const { Header, Sider, Content } = Layout;
-const items: MenuProps['items'] = ["Item 1", "Item 2", "Item 3"].map((key) => ({
-    key,
-    label: `nav ${key}`
-}))
+const items: MenuProps['items'] = [
+    {
+        key: '/dashboard',
+        label: "Dashboard"
+    },
+    {
+        key: '/training-sessions',
+        label: "Training Sessions"
+    },
+]
 function AppLayout() {
     const navigate = useNavigate();
 
@@ -31,7 +37,7 @@ function AppLayout() {
                 >
                     BJJ PIP
                 </h1>
-                <Menu items={items} mode="inline" style={{marginTop: "24px"}}>
+                <Menu items={items} mode="inline" style={{marginTop: "24px"}} onClick={({key}) => navigate(key)}>
 
                 </Menu>
             </Sider>
