@@ -1,7 +1,11 @@
 import { createTrainingSession } from "../../../services/trainingService";
-import {Button,Col,DatePicker,Form,Input,InputNumber,Row,Select,message} from "antd";
+import {Button,Col,DatePicker,Form,Input,InputNumber,Modal,Row,Select,Table,message} from "antd";
 import type { Dayjs } from "dayjs";
 import type {CreateTrainingSessionData} from "../../../types/trainingSession";
+import { useState } from "react";
+import type { Technique } from "../../../types/technique";
+import { getTechniques } from "../../../services/techniqueService";
+import { createTrainingSessionTechnique } from "../../../services/trainingSessionService";
 
 interface TrainingSessionFormValues
     extends Omit<CreateTrainingSessionData, "session_date"> {
@@ -34,51 +38,149 @@ const generateSessionName = (
 
 function CreateTrainingSession() {
     const [form] = Form.useForm();
+    const [techniqueForm] = Form.useForm();
 
+    const [techniques, setTechniques] = useState<Technique[]>([]);
+    const [selectedTechniqueId, setSelectedTechniqueId] = useState<string | null>(null);
+    const [existingTechniques, setExistingTechniques] = useState<Technique[]>([]);
     const sessionDate = Form.useWatch("session_date", form);
     const attire = Form.useWatch("attire", form);
     const sessionType = Form.useWatch("session_type", form);
-
+    const [ isTechniqueModalOpen, setIsTechniqueModalOpen] = useState(false);
     const generatedName =
         sessionDate && attire && sessionType
             ? generateSessionName(sessionDate, attire, sessionType)
             : "";
 
-    const handleCreateTrainingSession = async (values: TrainingSessionFormValues) => {
+    const handleCreateTrainingSession = async (values: any) => {
+        console.log("Training session data:", values);
         try {
+            
+            // Step 1: Create training session
+            const newSession = await createTrainingSession(values);
+            
+            // Step 2: Get new training session ID
+            const trainingSessionId = newSession._id;
 
-            // Generate the session name
-            const sessionName = generateSessionName(
-                values.session_date,
-                values.attire,
-                values.session_type
-            );
-
-            const result = await createTrainingSession({
-                ...values,
-                session_type: sessionName,
-                session_date: values.session_date.toISOString()
-            });
+            // Step 3: Create relationships for selected techniques
+            for (const technique of techniques) {
+                await createTrainingSessionTechnique({
+                    training_session_id: trainingSessionId,
+                    technique_id: technique._id
+                });
+            }
 
             message.success("Training session created successfully");
 
-            console.log("Created training session:", result);
-
         } catch (error) {
-
-            message.error("Failed to create training session");
-
             console.error(error);
-
+            message.error("Failed to create training session");
         }
     };
 
+    const showTechniqueModal = () => {
+        setIsTechniqueModalOpen(true)
+        handleGetTechniques();
+    }
+
+    const handleTechniqueModalOk = () => {
+
+        if (!selectedTechniqueId) return;
+
+        // Find the selected technique
+        const selectedTechnique = existingTechniques.find(
+            technique => technique._id === selectedTechniqueId
+        );
+
+        if (!selectedTechnique) return;
+
+        // Prevent duplicate techniques
+        const alreadyAdded = techniques.some(
+            technique => technique._id === selectedTechniqueId
+        );
+
+        if (alreadyAdded) {
+            message.warning("This technique has already been added");
+            return;
+        }
+
+        // Add technique to table
+        setTechniques(prev => [...prev, selectedTechnique]);
+
+        // Reset selection
+        setSelectedTechniqueId(null);
+
+        // Close modal
+        setIsTechniqueModalOpen(false);
+    };
+
+
+    const handleTechniqueModalCancel = () => {
+        setIsTechniqueModalOpen(false);
+    }
+
+    const handleGetTechniques = async () => {
+        try {
+            const data = await getTechniques();
+            setExistingTechniques(data)
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    const techniqueColumns = [
+        {
+            title: "Technique",
+            dataIndex: "name",
+            key: "name"
+        },
+        {
+            title: "Description",
+            dataIndex: "description",
+            key: "description"
+        },
+        {
+            title: "Attire",
+            dataIndex: "attire",
+            key: "attire"
+        },
+        {
+            title: "Starting Position",
+            dataIndex: "starting_position",
+            key: "starting_position"
+        },
+        {
+            title: "Ending Position",
+            dataIndex: "ending_position",
+            key: "ending_position"
+        },
+        {
+            title: "Actions",
+            key: "actions",
+            render: (_: unknown, record: Technique) => (
+                <Button
+                    danger
+                    onClick={() => handleRemoveTechnique(record._id)}
+                >
+                    Remove
+                </Button>
+            )
+        }
+    ];
+
+    const handleRemoveTechnique = (techniqueId: string) => {
+        setTechniques(prev =>
+            prev.filter(technique => technique._id !== techniqueId)
+        );
+    };
     return (
         <>
+        <h1>Create Training Session</h1>
             <Form
                 form={form}
                 layout="vertical"
                 onFinish={handleCreateTrainingSession}
+                style={{marginTop: 24}}
             >
                 <Row>
                     <Col span={15}>
@@ -218,6 +320,64 @@ function CreateTrainingSession() {
             </Form>
 
             {/* Currently adding techniques table */}
+            
+            <h1 style={{ marginTop: 24}}>Techniques</h1>
+            <Table
+                columns={techniqueColumns}
+                dataSource={techniques}
+                rowKey="_id"
+                style={{ marginTop: 24 }}
+                scroll={{ x: "max-content" }}
+                pagination={false}
+                locale={{ emptyText: "No Techniques Yet" }}
+                footer={() => (
+                    <Button
+                        type="primary"
+                        onClick={showTechniqueModal}
+                    >
+                        Add New Technique
+                    </Button>
+                )}
+            />
+            <Modal
+                title="Add Technique"
+                open={isTechniqueModalOpen}
+                onOk={handleTechniqueModalOk}
+                onCancel={() => {
+                    setSelectedTechniqueId(null);
+                    setIsTechniqueModalOpen(false);
+                }}
+                okText="Add Technique"
+                okButtonProps={{
+                    disabled: !selectedTechniqueId
+                }}
+            >
+                <Form
+                    form={techniqueForm}
+                    layout="vertical"
+                >
+                    <Row>
+                        <Col span={24}>
+                            <h3>Existing Techniques:</h3>
+
+                            <Select
+                                showSearch
+                                optionFilterProp="label"
+                                placeholder="Select a technique"
+                                style={{ width: "100%" }}
+                                value={selectedTechniqueId}
+                                onChange={(value) =>
+                                    setSelectedTechniqueId(value)
+                                }
+                                options={existingTechniques.map(technique => ({
+                                    label: technique.name,
+                                    value: technique._id
+                                }))}
+                            />
+                        </Col>
+                    </Row>
+                </Form>
+            </Modal>
             {/* Add Technique ( modal?) */}
             {/* Add Position Modal */}
         </>
