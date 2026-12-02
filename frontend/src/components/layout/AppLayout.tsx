@@ -1,5 +1,7 @@
-import { Col, Layout, Menu, Row, type MenuProps } from "antd";
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Button, Layout, Menu, type MenuProps } from "antd";
+import { Navigate, Outlet, useNavigate } from "react-router-dom";
+import { logout } from "../../services/authService";
 
 const { Header, Sider, Content } = Layout;
 const items: MenuProps['items'] = ["Item 1", "Item 2", "Item 3"].map((key) => ({
@@ -7,7 +9,12 @@ const items: MenuProps['items'] = ["Item 1", "Item 2", "Item 3"].map((key) => ({
     label: `nav ${key}`
 }))
 function AppLayout() {
+    const navigate = useNavigate();
 
+    const handleLogout = async () => {
+        await logout();
+        navigate("/login", { replace: true });
+    };
 
     return (
         <Layout style={{ minHeight: "100vh" }}>
@@ -29,7 +36,8 @@ function AppLayout() {
                 </Menu>
             </Sider>
             <Layout>
-                <Header style={{background: "#537ECB"}}>
+                <Header style={{background: "#537ECB", display: "flex", justifyContent: "flex-end", alignItems: "center"}}>
+                    <Button onClick={handleLogout}>Log out</Button>
 
                 </Header>
                 <Layout style={{background: "#5a6d97"}}>

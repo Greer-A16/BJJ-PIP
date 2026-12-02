@@ -40,7 +40,7 @@ function Login() {
 
     return (
         <>
-            <Row>
+            <Row justify="center" align="middle" style={{ minHeight: "100vh"}}>
                 <Col span={8}></Col>
                 <Col span={8}>
                 <h1>Login</h1>
