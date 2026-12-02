@@ -1,16 +1,18 @@
 import { createTrainingSession } from "../../../services/trainingService";
 import {Button,Col,DatePicker,Form,Input,InputNumber,Modal,Row,Select,Table,message} from "antd";
 import type { Dayjs } from "dayjs";
-import type {CreateTrainingSessionData} from "../../../types/trainingSession";
+// import type {CreateTrainingSessionData} from "../../../types/trainingSession";
 import { useState } from "react";
 import type { Technique } from "../../../types/technique";
-import { getTechniques } from "../../../services/techniqueService";
+import { createTechnique, getTechniques } from "../../../services/techniqueService";
 import { createTrainingSessionTechnique } from "../../../services/trainingSessionService";
+import type { Position } from "../../../types/position";
+import { getPositions } from "../../../services/positionService";
 
-interface TrainingSessionFormValues
-    extends Omit<CreateTrainingSessionData, "session_date"> {
-    session_date: Dayjs;
-}
+// interface TrainingSessionFormValues
+//     extends Omit<CreateTrainingSessionData, "session_date"> {
+//     session_date: Dayjs;
+// }
 
 
 const generateSessionName = (
@@ -42,11 +44,15 @@ function CreateTrainingSession() {
 
     const [techniques, setTechniques] = useState<Technique[]>([]);
     const [selectedTechniqueId, setSelectedTechniqueId] = useState<string | null>(null);
+    const [selectedPositionId, setSelectedPositionId] = useState<string | null>(null);
     const [existingTechniques, setExistingTechniques] = useState<Technique[]>([]);
+    const [existingPositions, setExistingPositions] = useState<Position[]>([]);
     const sessionDate = Form.useWatch("session_date", form);
     const attire = Form.useWatch("attire", form);
     const sessionType = Form.useWatch("session_type", form);
     const [ isTechniqueModalOpen, setIsTechniqueModalOpen] = useState(false);
+    const [ isCreateTechniqueModalOpen, setIsShowCreateTechniqueModalOpen] = useState(false);
+
     const generatedName =
         sessionDate && attire && sessionType
             ? generateSessionName(sessionDate, attire, sessionType)
@@ -56,8 +62,14 @@ function CreateTrainingSession() {
         console.log("Training session data:", values);
         try {
             
+            const payload = {
+                ...values,
+                session_date: values.session_date.toISOString(),
+                session_type: generatedName
+            };
+
             // Step 1: Create training session
-            const newSession = await createTrainingSession(values);
+            const newSession = await createTrainingSession(payload);
             
             // Step 2: Get new training session ID
             const trainingSessionId = newSession._id;
@@ -78,9 +90,14 @@ function CreateTrainingSession() {
         }
     };
 
+    const handleCreateTechnique = async (values: any) => {
+        createTechnique(values)
+    }
+
     const showTechniqueModal = () => {
         setIsTechniqueModalOpen(true)
         handleGetTechniques();
+        handleGetPositions();
     }
 
     const handleTechniqueModalOk = () => {
@@ -114,15 +131,19 @@ function CreateTrainingSession() {
         setIsTechniqueModalOpen(false);
     };
 
-
-    const handleTechniqueModalCancel = () => {
-        setIsTechniqueModalOpen(false);
-    }
-
     const handleGetTechniques = async () => {
         try {
             const data = await getTechniques();
             setExistingTechniques(data)
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    const handleGetPositions = async () => {
+        try {
+            const data = await getPositions();
+            setExistingPositions(data)
         } catch (error) {
             console.error(error);
         }
@@ -173,6 +194,15 @@ function CreateTrainingSession() {
             prev.filter(technique => technique._id !== techniqueId)
         );
     };
+
+    const showNewTechniqueModal = () => {
+        setIsShowCreateTechniqueModalOpen(true);
+    }
+
+    const handleCloseNewTechniqueModal = () => {
+        setIsShowCreateTechniqueModalOpen(false);
+    }
+
     return (
         <>
         <h1>Create Training Session</h1>
@@ -351,6 +381,24 @@ function CreateTrainingSession() {
                 okButtonProps={{
                     disabled: !selectedTechniqueId
                 }}
+                footer={() => (
+                        <>
+                            {!isCreateTechniqueModalOpen && (
+                                <Button style={{marginTop: 24}} onClick={showNewTechniqueModal} type="primary">
+                                    Create Technique
+                                </Button>
+                            )}
+                            {isCreateTechniqueModalOpen && (
+                                <Button style={{marginTop: 24}} onClick={handleCloseNewTechniqueModal} type="primary">
+                                    Cancel
+                                </Button>
+                            )}
+                            <Button onClick={handleTechniqueModalOk}>
+                                Save
+                            </Button>
+                        </>
+                    )
+                }
             >
                 <Form
                     form={techniqueForm}
@@ -374,7 +422,49 @@ function CreateTrainingSession() {
                                     value: technique._id
                                 }))}
                             />
+                            {isCreateTechniqueModalOpen && (
+                                <>
+                                    <Form
+                                        form={techniqueForm}
+                                        layout="vertical"
+                                        onFinish={handleCreateTechnique}
+                                        style={{marginTop: 24}}
+                                    >
+                                        <Row>
+                                            <Col>
+                                                <Form.Item
+                                                    name={"name"}
+                                                    label="Name"
+                                                    rules={[{ required: true}]}
+                                                >
+                                                    <Input
+                                                        placeholder="Technique Name"
+                                                    />
+                                                </Form.Item>
+                                                <Form.Item>
+                                                    <Select
+                                                        showSearch
+                                                        optionFilterProp="label"
+                                                        placeholder="Select a position"
+                                                        style={{ width: "100%" }}
+                                                        value={selectedPositionId}
+                                                        onChange={(value) =>
+                                                            setSelectedPositionId(value)
+                                                        }
+                                                        options={existingPositions.map(positions => ({
+                                                            label: positions.name,
+                                                            value: positions._id
+                                                        }))}
+                                                    />
+                                                        
+                                                </Form.Item>
+                                            </Col>
+                                        </Row>
+                                    </Form>
+                                </>
+                            )}
                         </Col>
+                        
                     </Row>
                 </Form>
             </Modal>

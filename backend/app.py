@@ -12,7 +12,7 @@ from blueprints.sequence_steps.sequence_steps import sequence_steps_bp
 app = Flask(__name__)
 CORS(
     app,
-    origins=["http://localhost:5174"],
+    origins=["http://localhost:5173"],
     allow_headers=["Content-Type", "Authorization", "x-access-token"]
 )
 app.register_blueprint(auth_bp)

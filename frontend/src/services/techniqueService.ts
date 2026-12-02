@@ -1,5 +1,5 @@
 import { getToken } from "./authService";
-import type { Technique } from "../types/technique";
+import type { CreateTechnique, Technique } from "../types/technique";
 const API_URL = "http://localhost:5001/api/v1.0";
 
 export async function getTechniques() {
@@ -36,4 +36,37 @@ export const getTrainingSessionTechniques = async (sessionId: string): Promise<T
     }
 
     return response.json();
+}
+
+export const createTechnique = async (
+    techniqueData: CreateTechnique
+) => {
+    const token = getToken();
+    
+    const formData = new FormData();
+
+    formData.append("starting_position", techniqueData.starting_position);
+    formData.append("ending_position", techniqueData.ending_position);
+    formData.append("attire", techniqueData.attire);
+    formData.append("technique_type", techniqueData.technique_type);
+
+    if (techniqueData.description) {
+        formData.append("description", techniqueData.description);
+    }
+    const response = await fetch(`${API_URL}/techniques`,
+        {
+            method: 'POST',
+            headers: {
+                "x-access-token": token || ""
+            },
+            body: formData
+        }
+
+    );
+    
+    if (!response.ok) {
+        throw new Error("Failed to create technique")
+    }
+
+    return await response.json();
 }
