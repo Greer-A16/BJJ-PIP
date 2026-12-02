@@ -1,3 +1,5 @@
+## BJJ PIP Backend
+
 To locally run the BJJ-PIP backend, please follow thse steps:
 
 1. VENV setup
