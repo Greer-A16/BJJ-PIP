@@ -1,0 +1,49 @@
+import type { CreatePosition } from "../types/position";
+import { getToken } from "./authService";
+
+const API_URL = "http://localhost:5001/api/v1.0";
+
+export async function getPositions() {
+    const token = getToken();
+
+    const response = await fetch (`${API_URL}/positions/me`, {
+        method: 'GET',
+        headers: {
+            "x-access-token": token || ""
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch positions");
+    }
+
+    return response.json();
+}
+
+export async function createPosition(
+    positionData: CreatePosition
+) {
+    const token = getToken();
+    const formData = new FormData();
+
+    formData.append("name", positionData.name);
+    formData.append("attire", positionData.attire);
+    formData.append("position_type", positionData.position_type);
+    
+    if (positionData.description) {
+        formData.append("description", positionData.description);
+    }
+    const response = await fetch(`${API_URL}/positions`, {
+        method: 'POST',
+        headers: {
+            "x-access-token": token || ""
+        },
+        body: formData
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to create position")
+    }
+
+    return response.json();
+}

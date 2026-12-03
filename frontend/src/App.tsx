@@ -1,0 +1,76 @@
+import './App.css'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import Login from './components/pages/login/Login'
+import Dashboard from './components/pages/Dashboard/Dashboard';
+import AppLayout from './components/layout/AppLayout';
+import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions';
+import Techniques from './components/pages/Techniques/Techniques';
+import Positions from './components/pages/Positions/Positions';
+import Sequences from './components/pages/Sequences/Sequences';
+import CreateTrainingSession from './components/pages/TrainingSessions/CreateTrainingSession';
+import CreateTechnique from './components/pages/Techniques/CreateTechnique';
+import CreatePosition from './components/pages/Positions/CreatePosition';
+import CreateSequence from './components/pages/Sequences/CreateSequence';
+import CreateSequenceSteps from './components/pages/SequenceSteps/CreateSequenceSteps';
+
+function App() {
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path='/'
+          element={<Navigate to="/login" replace />}
+        />
+        <Route
+          path='/login'
+          element={<Login />}
+        />
+        <Route element={<AppLayout/>}>
+          <Route
+            path='/dashboard'
+            element={<Dashboard />}
+          />
+          <Route
+            path='/training-sessions'
+            element={<TrainingSessions />}
+          />
+          <Route
+            path='/techniques'
+            element={<Techniques />}
+          />
+          <Route
+            path='/techniques/create'
+            element={<CreateTechnique />}
+          />
+          <Route
+            path='/positions'
+            element={<Positions />}
+          />
+          <Route
+            path='/positions/create'
+            element={<CreatePosition />}
+          />
+          <Route
+            path='/sequences'
+            element={<Sequences />}
+          />
+          <Route
+            path='/sequences/create'
+            element={<CreateSequence />}
+          />
+          <Route
+            path='/sequences/steps/create/:sequenceId'
+            element={<CreateSequenceSteps />}
+          />
+          <Route
+            path='/training-sessions/create'
+            element={<CreateTrainingSession />}
+          />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App

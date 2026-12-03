@@ -143,7 +143,7 @@ def create_position():
     if all(field in request.form for field in required_fields):
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the position to be created
         new_position = {
@@ -219,7 +219,7 @@ def edit_position(id):
     if all(field in request.form for field in required_fields):
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the position to be edited
         updated_position = {

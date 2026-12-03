@@ -98,7 +98,7 @@ def create_account():
     if all(field in request.form for field in required_fields):
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## Hashing the password from the form
         password_hash = bcrypt.hashpw(request.form["password_hash"].encode("utf-8"), bcrypt.gensalt())
