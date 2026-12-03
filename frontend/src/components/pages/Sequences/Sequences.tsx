@@ -6,6 +6,7 @@ import type { Sequence } from "../../../types/sequence";
 import type { SequenceSteps } from "../../../types/sequence_steps";
 import { Button, message, Table } from "antd";
 import { useNavigate } from "react-router-dom";
+import { LoadingScreen } from "../../layout/LoadingScreen";
 
 function Sequences() {
     const [sequences, setSequences] = useState<Sequence[]>([]);
@@ -13,6 +14,7 @@ function Sequences() {
 
     const [ sequenceSteps, setSequenceSteps ] = useState<Record<string, SequenceSteps[]>>({});
     const [ loadingSequenceSteps, setLoadingSequenceSteps ] = useState<Record<string, boolean>>({});
+    const [ loading, setLoading] = useState(true);
 
     const navigate = useNavigate();
     useEffect(() => {
@@ -24,6 +26,7 @@ function Sequences() {
                 console.error(error);
             } finally {
                 setLoadingSequences(false);
+                setLoading(false);
             }
         };
         fetchSequences();
@@ -126,44 +129,51 @@ function Sequences() {
 
     return (
         <>
-            <h1>Sequences</h1>
+            {loading && (
+                LoadingScreen()
+            )}
+            {!loading && (
+                <>
+                    <h1>Sequences</h1>
 
-            <Table<Sequence>
-                columns={sequenceColumns}
-                dataSource={sequences}
-                rowKey="_id"
-                loading={loadingSequences}
-                style={{ marginTop: 24 }}
-                scroll={{ x: "max-content" }}
-                expandable={{
-                    expandedRowRender: (sequence) => (
-                        <Table<SequenceSteps>
-                            columns={sequenceStepsColumns}
-                            dataSource={sequenceSteps[sequence._id] || []}
-                            rowKey="_id"
-                            pagination={false}
-                            loading={loadingSequenceSteps[sequence._id]}
-                            onRow={() => ({style: { fontSize: 14}})}
-                        />
-                    ),
+                    <Table<Sequence>
+                        columns={sequenceColumns}
+                        dataSource={sequences}
+                        rowKey="_id"
+                        loading={loadingSequences}
+                        style={{ marginTop: 24 }}
+                        scroll={{ x: "max-content" }}
+                        expandable={{
+                            expandedRowRender: (sequence) => (
+                                <Table<SequenceSteps>
+                                    columns={sequenceStepsColumns}
+                                    dataSource={sequenceSteps[sequence._id] || []}
+                                    rowKey="_id"
+                                    pagination={false}
+                                    loading={loadingSequenceSteps[sequence._id]}
+                                    onRow={() => ({style: { fontSize: 14}})}
+                                />
+                            ),
 
-                    onExpand: (expanded, sequence) => {
-                        if (expanded) {
-                            fetchSequenceSteps(sequence._id);
-                        }
-                    },
+                            onExpand: (expanded, sequence) => {
+                                if (expanded) {
+                                    fetchSequenceSteps(sequence._id);
+                                }
+                            },
 
-                    expandRowByClick: false
-                }}
-                footer={() => (
-                    <Button
-                        type="primary"
-                        onClick={() => navigate("/sequences/create")}
-                    >
-                        Add Sequence
-                    </Button>
-                )}
-            />
+                            expandRowByClick: false
+                        }}
+                        footer={() => (
+                            <Button
+                                type="primary"
+                                onClick={() => navigate("/sequences/create")}
+                            >
+                                Add Sequence
+                            </Button>
+                        )}
+                    />
+                </>
+            )}
             
         </>
     )

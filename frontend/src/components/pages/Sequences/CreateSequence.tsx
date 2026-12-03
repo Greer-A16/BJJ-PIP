@@ -24,7 +24,19 @@ function CreateSequence() {
 
     return (
         <>
-            <h1>Create Sequence</h1>
+            <Row>
+                <Col span={12}>
+                    <h1>Create Sequences</h1>
+                </Col>
+                <Col span={10}></Col>
+                <Col span={2}>
+                    <Button
+                        onClick={() => navigate("/sequences")}
+                    >
+                        Back
+                    </Button>
+                </Col>
+            </Row>
 
             <Form
                 form={sequenceForm}

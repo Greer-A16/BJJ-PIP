@@ -5,7 +5,7 @@ import { getTechniques } from "../../../services/techniqueService";
 import { LoadingScreen } from "../../layout/LoadingScreen";
 import { getPositions } from "../../../services/positionService";
 import { getSequences } from "../../../services/sequenceService";
-import { getAllUserSequenceSteps, getSequenceSteps } from "../../../services/sequenceStepsService";
+import { getAllUserSequenceSteps } from "../../../services/sequenceStepsService";
 
 function Dashboard() {
 

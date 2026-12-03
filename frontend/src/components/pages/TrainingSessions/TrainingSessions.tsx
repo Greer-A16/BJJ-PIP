@@ -5,8 +5,8 @@ import type { TrainingSession } from "../../../types/trainingSession";
 import type { Technique } from "../../../types/technique";
 import { useEffect, useState } from "react";
 import { Button, message, Table, type TableProps } from "antd";
-import PlusOutlined from "@ant-design/icons"
 import { useNavigate } from "react-router-dom";
+import { LoadingScreen } from "../../layout/LoadingScreen";
 
 function TrainingSessions() {
 
@@ -15,6 +15,7 @@ function TrainingSessions() {
 
     const [ techniques, setTechniques ] = useState<Record<string, Technique[]>>({});
     const [ loadingTechniques, setLoadingTechniques ] = useState<Record<string, boolean>>({});
+    
     
     const navigate = useNavigate();
     useEffect(() => {
@@ -130,46 +131,51 @@ function TrainingSessions() {
     ];
     return (
         <>
-            <h1>Training Sessions</h1>
+            {loading && (
+                LoadingScreen()
+            )}
+            {!loading && (
+                <>  
+                    <h1>Training Sessions</h1>
 
-            <Table<TrainingSession>
-                columns={columns}
-                dataSource={sessions}
-                rowKey="_id"
-                loading={loading}
-                style={{ marginTop: 24}}
-                scroll={{ x: "max-content"}}
-                expandable={{
-                    expandedRowRender: (session) => (
-                        <Table<Technique>
-                            columns={techniqueColumns}
-                            dataSource={techniques[session._id] || []}
-                            rowKey="_id"
-                            pagination={false}
-                            loading={loadingTechniques[session._id]}
-                            onRow={() => ({style: { fontSize: 14}})}
-                        />
-                    ),
+                    <Table<TrainingSession>
+                        columns={columns}
+                        dataSource={sessions}
+                        rowKey="_id"
+                        loading={loading}
+                        style={{ marginTop: 24}}
+                        scroll={{ x: "max-content"}}
+                        expandable={{
+                            expandedRowRender: (session) => (
+                                <Table<Technique>
+                                    columns={techniqueColumns}
+                                    dataSource={techniques[session._id] || []}
+                                    rowKey="_id"
+                                    pagination={false}
+                                    loading={loadingTechniques[session._id]}
+                                    onRow={() => ({style: { fontSize: 14}})}
+                                />
+                            ),
 
-                    onExpand: (expanded, session) => {
-                        if (expanded) {
-                            fetchTechniques(session._id);
-                        }
-                    },
+                            onExpand: (expanded, session) => {
+                                if (expanded) {
+                                    fetchTechniques(session._id);
+                                }
+                            },
 
-                    expandRowByClick: false
-                }}
-                footer={() => (
-                    <Button
-                        type="primary"      
-                        icon={<PlusOutlined/>}
-                        onClick={() => navigate("/training-sessions/create")}
-                    >
-                        Add New Training Session
-                    </Button>
-                )}
-            />
-            
+                            expandRowByClick: false
+                        }}
+                        footer={() => (
+                            <Button
+                                type="primary"      
+                                onClick={() => navigate("/training-sessions/create")}
+                            >
+                                Add New Training Session
+                            </Button>
+                        )}
+                    />
+                </>
+            )}
         </>
     );
 }

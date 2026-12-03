@@ -3,6 +3,7 @@ import type { Technique } from "../../../types/technique"
 import { getTechniques } from "../../../services/techniqueService";
 import { Button, Table, type TableProps } from "antd";
 import { useNavigate } from "react-router-dom";
+import { LoadingScreen } from "../../layout/LoadingScreen";
 
 function Techniques() {
     const [ techniques, setTechniques ] = useState<Technique[]>([]);
@@ -71,28 +72,35 @@ function Techniques() {
 
     return (
         <>
-            <h1>Techniques</h1>
+            {loading && (
+                LoadingScreen()
+            )}
+            {!loading && (
+                <>
+                    <h1>Techniques</h1>
 
-            <Table<Technique>
-                columns={techniqueColumns}
-                dataSource={techniques}
-                rowKey="_id"
-                loading={loading}
-                style={{ marginTop: 24}}
-                size="small"
-                onRow={() => ({
-                    style: { fontSize: 15}
-                })}
-                scroll={{ x: "max-content"}}
-                footer={() => (
-                    <Button
-                        type="primary"
-                        onClick={() => navigate("/techniques/create")}
-                    >
-                        Add New Technique
-                    </Button>
-                )}
-            />
+                    <Table<Technique>
+                        columns={techniqueColumns}
+                        dataSource={techniques}
+                        rowKey="_id"
+                        loading={loading}
+                        style={{ marginTop: 24}}
+                        size="small"
+                        onRow={() => ({
+                            style: { fontSize: 15}
+                        })}
+                        scroll={{ x: "max-content"}}
+                        footer={() => (
+                            <Button
+                                type="primary"
+                                onClick={() => navigate("/techniques/create")}
+                            >
+                                Add New Technique
+                            </Button>
+                        )}
+                    />
+                </>
+            )}
         </>
     )
 }

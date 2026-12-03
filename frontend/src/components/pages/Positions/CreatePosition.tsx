@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 function CreatePosition() {
 
     const [positionForm] = Form.useForm();
+    
     const navigate = useNavigate();
     
     const handleCreatePosition = async (values: any) => {
@@ -25,13 +26,29 @@ function CreatePosition() {
 
     return(
         <>
-            <h1>Create Position</h1>
+
+            <Row>
+                <Col span={12}>
+                    <h1>Create Position</h1>
+                </Col>
+                <Col span={10}></Col>
+                <Col span={2}>
+                    <Button
+                        onClick={() => navigate("/positions")}
+                    >
+                        Back
+                    </Button>
+                </Col>
+            </Row>
+        
+
             <Form
                 form={positionForm}
                 layout="vertical"
                 style={{marginTop: 24}}
                 onFinish={handleCreatePosition}
             >
+        
                 <Row>
                     <Col span={15}>
                         <div className="form-container">
@@ -102,6 +119,7 @@ function CreatePosition() {
                     </Col>
                 </Row>
             </Form>
+
         </>
     )
 }

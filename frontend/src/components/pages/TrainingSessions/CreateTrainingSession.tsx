@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { Technique } from "../../../types/technique";
 import { getTechniques } from "../../../services/techniqueService";
 import { createTrainingSessionTechnique } from "../../../services/trainingSessionService";
+import { useNavigate } from "react-router-dom";
 
 // interface TrainingSessionFormValues
 //     extends Omit<CreateTrainingSessionData, "session_date"> {
@@ -49,6 +50,7 @@ function CreateTrainingSession() {
     const sessionType = Form.useWatch("session_type", form);
     const [ isTechniqueModalOpen, setIsTechniqueModalOpen] = useState(false);
 
+    const navigate = useNavigate();
     const generatedName =
         sessionDate && attire && sessionType
             ? generateSessionName(sessionDate, attire, sessionType)
@@ -178,7 +180,20 @@ function CreateTrainingSession() {
 
     return (
         <>
-        <h1>Create Training Session</h1>
+            <Row>
+                <Col span={12}>
+                    <h1>Create Training Session</h1>
+                </Col>
+                <Col span={10}></Col>
+                <Col span={2}>
+                    <Button
+                        onClick={() => navigate("/training-sessions")}
+                    >
+                        Back
+                    </Button>
+                </Col>
+            </Row>
+        
             <Form
                 form={form}
                 layout="vertical"

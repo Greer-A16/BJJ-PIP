@@ -3,6 +3,7 @@ import { createTechnique } from "../../../services/techniqueService";
 import { getPositions } from "../../../services/positionService";
 import { useEffect, useState } from "react";
 import type { Position } from "../../../types/position";
+import { useNavigate } from "react-router-dom";
 
 
 function CreateTechnique() {
@@ -11,6 +12,7 @@ function CreateTechnique() {
     const [existingPositions, setExistingPositions] = useState<Position[]>([]);
     const [selectedPositionId, setSelectedPositionId] = useState<string | null>(null);
     
+    const navigate = useNavigate();
     const handleCreateTechnique = async (values: any) => {
         console.log(values)
         try {
@@ -40,7 +42,19 @@ function CreateTechnique() {
     }, [])
     return(
         <>   
-        <h1>Create Technique</h1>     
+            <Row>
+                <Col span={12}>
+                    <h1>Create Technique</h1>
+                </Col>
+                <Col span={10}></Col>
+                <Col span={2}>
+                    <Button
+                        onClick={() => navigate("/techniques")}
+                    >
+                        Back
+                    </Button>
+                </Col>
+            </Row> 
             <Form
                 form={techniqueForm}
                 layout="vertical"

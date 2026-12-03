@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Button, Table, type TableProps } from "antd";
 import { getPositions } from "../../../services/positionService";
 import { useNavigate } from "react-router-dom";
+import { LoadingScreen } from "../../layout/LoadingScreen";
 
 function Positions() {
     const [ positions, setPositions ] = useState([]);
@@ -59,28 +60,35 @@ function Positions() {
 
     return (
         <>
-            <h1>Positions</h1>
+            {loading && (
+                LoadingScreen()
+            )}
+            {!loading && (
+                <>
+                    <h1>Positions</h1>
 
-            <Table
-                columns={positionColumns}
-                dataSource={positions}
-                rowKey="_id"
-                loading={loading}
-                style={{ marginTop: 24}}
-                size="small"
-                onRow={() => ({
-                    style: { fontSize: 15}
-                })}
-                scroll={{ x: "max-content"}}
-                footer={() => (
-                    <Button
-                        type="primary"      
-                        onClick={() => navigate("/positions/create")}
-                    >
-                        Add New Position
-                    </Button>
-                )}
-            />
+                    <Table
+                        columns={positionColumns}
+                        dataSource={positions}
+                        rowKey="_id"
+                        loading={loading}
+                        style={{ marginTop: 24}}
+                        size="small"
+                        onRow={() => ({
+                            style: { fontSize: 15}
+                        })}
+                        scroll={{ x: "max-content"}}
+                        footer={() => (
+                            <Button
+                                type="primary"      
+                                onClick={() => navigate("/positions/create")}
+                            >
+                                Add New Position
+                            </Button>
+                        )}
+                    />
+                </>
+            )}
         </>
     )
 }
