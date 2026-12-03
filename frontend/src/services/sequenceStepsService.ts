@@ -43,3 +43,20 @@ export const createSequenceStep = async (
 
     return await response.json();
 };
+
+export const getAllUserSequenceSteps = async () => {
+    const token = getToken();
+
+    const response = await fetch(`${API_URL}/sequence_steps`, {
+        method: 'GET',
+        headers: {
+            "x-access-token": token || ""
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch sequence steps");
+    }
+
+    return response.json();
+}

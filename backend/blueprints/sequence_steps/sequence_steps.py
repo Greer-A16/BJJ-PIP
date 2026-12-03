@@ -65,6 +65,48 @@ def show_one_sequence_step(id):
         ## Return an error message that the step was not found
         return make_response(jsonify({"error": "Step Not Found"}), 404)
 
+    
+@sequence_steps_bp.route("/api/v1.0/sequence_steps", methods=["GET"])
+@jwt_required
+def show_all_steps():
+
+    ## Searching for all steps with the user ID
+    steps = sequence_steps.find({
+
+        ## User ID from token
+        "user_id": g.user_id
+    })
+
+    ## Data to return array
+    data_to_return = []
+
+    ## For each step found in the steps collection
+    for step in steps:
+
+        ## Get Technique Name from ID
+        technique = techniques.find_one({
+            "_id": ObjectId(step["technique_id"]),
+            "user_id": g.user_id
+        })
+
+        ## Adding Technique Name to the sequence step
+        step["technique_name"] = technique["name"] if technique else None
+        
+        ## Convert the step ID to a string
+        step["_id"] = str(step["_id"])
+
+        ## Convert the sequence ID to a string
+        step["sequence_id"] = str(step["sequence_id"])
+
+        ## Convert the technique ID to a string
+        step["technique_id"] = str(step["technique_id"])
+
+        ## Append the step to the data to return array
+        data_to_return.append(step)
+        
+    ## Return all the found steps
+    return make_response(jsonify(data_to_return), 200)
+
 ## User endpoint to get all steps from the sequence ID
 @sequence_steps_bp.route("/api/v1.0/sequence/<string:id>/steps", methods=["GET"])
 ## User must be logged in to use as this endpoint uses a users id from the login token
@@ -126,6 +168,7 @@ def show_all_sequence_step(id):
         
     ## Return all the found steps
     return make_response(jsonify(data_to_return), 200)
+
 ## User endpoint to create the individual steps for a sequence
 @sequence_steps_bp.route("/api/v1.0/sequence_step/<string:id>", methods=["POST"])
 ## User must be logged in to assign ownership to a sequence step
