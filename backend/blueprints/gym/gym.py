@@ -27,18 +27,18 @@ from datetime import datetime, timezone, timedelta
 gym_bp = Blueprint("gym_bp", __name__)
 
 ## Gym DB collection
-gym = globals.db.gym
+gyms = globals.db.gym
 
 ## Gym Members DB Collection
 members = globals.db.members
 
 ## Admin endpoint to access all user training sessions
-@gym_bp.route("/api/v1.0/training_sessions", methods=["GET"])
+@gym_bp.route("/api/v1.0/gyms", methods=["GET"])
 ## User must be logged in to us as an admin status is required
 @jwt_required
 ## User must have admin access to use
 @admin_required
-def admin_get_all_training_sessions():
+def admin_get_all_gyms():
     ## Setting pagination initial page number to 1 and items per page to 10
     page_num, page_size = 1, 10
 
@@ -57,34 +57,34 @@ def admin_get_all_training_sessions():
     data_to_return = []
 
     ## For each of the techniques within the page number and page size
-    for training_session in training_sessions.find().skip(page_start).limit(page_size):
+    for gym in gyms.find().skip(page_start).limit(page_size):
 
         ## Convert the Training Session ID to a string
-        training_session["_id"] = str(training_session["_id"])
+        gym["_id"] = str(gym["_id"])
 
         ## Add the Training Session to the array to be returned
-        data_to_return.append(training_session)
+        data_to_return.append(gym)
 
     ## Return all of the training sessions
     return make_response(jsonify(data_to_return), 200)
 
 ## User endpoint to get all of the training sessions created by the requesting user
-@training_sessions_bp.route("/api/v1.0/training_sessions/me", methods=["GET"])
+@gym_bp.route("/api/v1.0/gyms/me", methods=["GET"])
 ## User must be logged in to use as this endpoint uses a users id from the login token
 @jwt_required
-def get_user_training_sessions():
+def get_user_gyms():
 
     ## Array of training sessions to return
     data_to_return = []
 
     ## For each of the training sessions that have the requesting users ID
-    for training_session in list(training_sessions.find({"user_id": g.user_id})):
+    for gym in list(gyms.find({"user_id": g.user_id})):
 
         ## Converting the training session ID to a string
-        training_session["_id"] = str(training_session["_id"])
+        gym["_id"] = str(gym["_id"])
 
         ## Add the training session to the array to be returned
-        data_to_return.append(training_session)
+        data_to_return.append(gym)
 
     ## If there are training sessions found
     if data_to_return is not None:
@@ -97,31 +97,31 @@ def get_user_training_sessions():
         return make_response(jsonify({"error": "Invalid Training Session ID"}), 404)
 
 ## User endpoint to get a single training session based on its training session ID
-@training_sessions_bp.route("/api/v1.0/training_sessions/<string:id>", methods=["GET"])
+@gym_bp.route("/api/v1.0/gyms/<string:id>", methods=["GET"])
 ## User must be logged in to use as this endpoint uses a users id from the login token
 @jwt_required
-def show_one_training_session(id):
+def show_one_gym(id):
 
     ## If the user is an admin
     if g.admin:
 
         ## Find the training session by its ID while checking that the requesting user is the creating user
-        training_session = training_sessions.find_one({"_id": ObjectId(id)})
+        gym = gyms.find_one({"_id": ObjectId(id)})
 
     ## If the user does not have admin access
     else:
 
         ## Find the training session by its ID while checking that the requesting user is the creating user 
-        training_session = training_sessions.find_one({'_id': ObjectId(id), "user_id": g.user_id})
+        gym = gyms.find_one({'_id': ObjectId(id), "user_id": g.user_id})
 
     ## If the training session is found
-    if training_session is not None:
+    if gym is not None:
 
         ## Converting the training session ID to a string
-        training_session["_id"] = str(training_session["_id"])
+        gym["_id"] = str(gym["_id"])
 
         ## Return the training session in a JSON format
-        return make_response(jsonify(training_session), 200)
+        return make_response(jsonify(gym), 200)
 
     ## If the training session is not found
     else:
@@ -179,13 +179,13 @@ def create_gym():
         }
 
         ## new training session
-        result= training_sessions.insert_one(new_training_session)
+        result= gyms.insert_one(new_gym)
 
         ## Link to new training session with new ID
-        new_training_session_link = ("http://localhost:5001/api/v1.0/training_sessions/"+ str(result.inserted_id))
+        new_gym_link = ("http://localhost:5001/api/v1.0/gyms/"+ str(result.inserted_id))
 
         ## Return a link to the new training session in a JSON format as a URL
-        return make_response(jsonify({"url": new_training_session_link}), 201)
+        return make_response(jsonify({"url": new_gym_link}), 201)
 
     ## If not all of the fields in the form are present
     else:
@@ -194,10 +194,10 @@ def create_gym():
         return make_response(jsonify({"error": "Missing form data"}), 400)
 
 ## User endpoint to edit an existing training session
-@training_sessions_bp.route("/api/v1.0/training_sessions/<string:id>", methods=["PUT"])
+@gym_bp.route("/api/v1.0/gyms/<string:id>", methods=["PUT"])
 ## User must be logged in to edit an owned training session
 @jwt_required
-def edit_training_session(id):
+def edit_gym(id):
 
     ## Fetching User ID from token
     user_id = g.user_id
@@ -206,7 +206,7 @@ def edit_training_session(id):
     required_fields = ["duration_minutes", "attire", "session_date", "session_type"]
 
     ## Checking the DB collection to make sure the training session already exists
-    exists = training_sessions.find_one({"_id": ObjectId(id)})
+    exists = gyms.find_one({"_id": ObjectId(id)})
 
     ## If the training session does not exist
     if exists is None:
@@ -231,7 +231,7 @@ def edit_training_session(id):
         now = datetime.now(timezone.utc)
 
         ## The data of the training session to be updated with
-        updated_training_session = {
+        updated_gym = {
             
             ## The user ID fetched from the token
             "user_id": user_id,
@@ -265,13 +265,13 @@ def edit_training_session(id):
         query = {"_id": ObjectId(id), "user_id": g.user_id}
 
         ## Updated training session
-        result= training_sessions.update_one(
+        result= gyms.update_one(
 
             ## The PUT query
             query,
 
             ## The updated data
-            {"$set": updated_training_session}
+            {"$set": updated_gym}
         )
 
         ## If the training session did not update
@@ -281,22 +281,22 @@ def edit_training_session(id):
             return make_response(jsonify({"error": "Training Session not found"}), 404)
 
         ## Link to get the updated position
-        updated_training_session_link = ("http://localhost:5001/api/v1.0/training_sessions/" + id)
+        updated_gym_link = ("http://localhost:5001/api/v1.0/gyms/" + id)
 
         ## Return a link to the updated position in a JSON format as a URL
-        return make_response(jsonify({"message": "Training Session Updated", "url": updated_training_session_link}))
+        return make_response(jsonify({"message": "Training Session Updated", "url": updated_gym_link}))
 
 ## User endpoint to delete an existing training session
-@training_sessions_bp.route("/api/v1.0/training_sessions/<string:id>", methods=["DELETE"])
+@gym_bp.route("/api/v1.0/gyms/<string:id>", methods=["DELETE"])
 ## User must be logged in to delete an owned technique
 @jwt_required
-def delete_training_session(id):
+def delete_gym(id):
 
     ## Fetching the user ID from the token
     user_id = g.get("user_id")
 
     ## Checking the DB collection to make sure it already exists
-    existing = training_sessions.find_one({"_id": ObjectId(id)})
+    existing = gyms.find_one({"_id": ObjectId(id)})
 
     ## If the training session doesnt exist
     if existing is None:
@@ -311,7 +311,7 @@ def delete_training_session(id):
         return make_response(jsonify({"error": "You can only delete your own training sessions"}), 403)
 
     ## Deleted training session
-    result = training_sessions.delete_one({"_id": ObjectId(id), "user_id": user_id})
+    result = gyms.delete_one({"_id": ObjectId(id), "user_id": user_id})
 
     ## If the training session was deleted
     if result.deleted_count == 1:
