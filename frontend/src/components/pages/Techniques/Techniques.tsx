@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react"
 import type { Technique } from "../../../types/technique"
 import { getTechniques } from "../../../services/techniqueService";
-import { Table, type TableProps } from "antd";
+import { Button, Table, type TableProps } from "antd";
+import { useNavigate } from "react-router-dom";
 
 function Techniques() {
     const [ techniques, setTechniques ] = useState<Technique[]>([]);
     const [ loading, setLoading ] = useState(true);
 
+    const navigate = useNavigate();
     useEffect(() => {
         const fetchTechniques = async () => {
             try {
@@ -82,6 +84,14 @@ function Techniques() {
                     style: { fontSize: 15}
                 })}
                 scroll={{ x: "max-content"}}
+                footer={() => (
+                    <Button
+                        type="primary"
+                        onClick={() => navigate("/techniques/create")}
+                    >
+                        Add New Technique
+                    </Button>
+                )}
             />
         </>
     )
