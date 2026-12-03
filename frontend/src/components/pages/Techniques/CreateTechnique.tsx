@@ -11,7 +11,8 @@ function CreateTechnique() {
     const [existingPositions, setExistingPositions] = useState<Position[]>([]);
     const [selectedPositionId, setSelectedPositionId] = useState<string | null>(null);
     
-        const handleCreateTechnique = async (values: any) => {
+    const handleCreateTechnique = async (values: any) => {
+        console.log(values)
         try {
             const newTechnique = await createTechnique(values);
 

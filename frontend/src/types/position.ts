@@ -8,3 +8,10 @@ export interface Position {
     created_at: string;
     updated_at: string;
 }
+
+export interface CreatePosition {
+    name: string;
+    description?: string;
+    attire: string;
+    position_type: string;
+}

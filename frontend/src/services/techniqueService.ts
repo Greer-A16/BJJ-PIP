@@ -44,7 +44,8 @@ export const createTechnique = async (
     const token = getToken();
     
     const formData = new FormData();
-
+    
+    formData.append("name", techniqueData.name);
     formData.append("starting_position", techniqueData.starting_position);
     formData.append("ending_position", techniqueData.ending_position);
     formData.append("attire", techniqueData.attire);
