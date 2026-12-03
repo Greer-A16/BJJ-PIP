@@ -127,7 +127,7 @@ def show_all_sequence_step(id):
     ## Return all the found steps
     return make_response(jsonify(data_to_return), 200)
 ## User endpoint to create the individual steps for a sequence
-@sequence_steps_bp.route("/api/v1.0/sequences/<string:id>/steps", methods=["POST"])
+@sequence_steps_bp.route("/api/v1.0/sequence_step/<string:id>", methods=["POST"])
 ## User must be logged in to assign ownership to a sequence step
 @jwt_required
 def create_sequence_steps(id):
@@ -137,6 +137,8 @@ def create_sequence_steps(id):
 
     ## Assigning sequence ID from endpoint to a variable
     sequence_id =ObjectId(id)
+
+    data = request.get_json()
 
     ## Finding the sequence from the DB collection 
     sequence = sequences.find_one({
@@ -155,13 +157,16 @@ def create_sequence_steps(id):
         return make_response(jsonify({"error": "Sequence not Found"}, 404))
 
     ## If the technique ID is not provided in the request form
-    if "technique_id" not in request.form:
+    if "technique_id" not in data:
 
         ## Return an error message that the form is missing the technique ID
-        return make_response(jsonify({"error": "Missing Technique ID"}, 404))
-
+        return make_response(
+            jsonify({"error": "Sequence not Found"}),
+            404
+        )
     ## Assigning the technique ID from the form to a variable
-    technique_id = request.form["technique_id"]
+    technique_id = data["technique_id"]
+    notes = data.get("notes")
 
     ## Searching the DB collection for how many steps are already assigned to the sequence
     existing_step_count = sequence_steps.count_documents({
@@ -189,13 +194,13 @@ def create_sequence_steps(id):
         "sequence_id": sequence_id,
 
         ## The technique ID input from the form
-        "technique_id": ObjectId(technique_id),
+        "technique_id": technique_id,
 
         ## The number of the sequence step
         "step_no": step_no,
 
         ## Any notes input from the form
-        "notes": request.form["notes"],
+        "notes": notes,
 
         ## Current time when the position was created
         "created_at": now,

@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import type {Technique} from "../../../types/technique";
 import type { SequenceStepTable } from "../../../types/sequence_steps";
 import { getTechniques } from "../../../services/techniqueService";
-
+import { createSequenceStep } from "../../../services/sequenceStepsService";
 
 
 function CreateSequenceSteps() {
@@ -59,22 +59,21 @@ function CreateSequenceSteps() {
 
     const handleSaveSteps = async () => {
         try {
-            await Promise.all(
-                steps.map(step =>
-                    handleCreateSequenceStep({
-                        sequenceId: sequenceId,
-                        techniqueId: step.technique_id,
-                        notes: step.notes,
-                        stepNumber: step.step_no
-                    })
-                )
-            );
+            for (const step of steps) {
+                await createSequenceStep({
+                    sequence_id: step.sequence_id,
+                    technique_id: step.technique_id,
+                    notes: step.notes,
+                    step_no: step.step_no
+                });
+            }
 
             navigate("/sequences");
         } catch (error) {
             console.error(error);
         }
     };
+    
     const stepColumns = [
         {
             title: "Technique",
@@ -130,11 +129,11 @@ function CreateSequenceSteps() {
                     onFinish={handleCreateSequenceStep}
                 >
                     <Row>
-                        <Col span={15}>
+                        <Col span={24}>
                             <div className="form-container">
                                 <h2 style={{ color: "black"}}>Techniques</h2>
                                 <Row gutter={16}>
-                                    <Col xs={24} md={12}>
+                                    <Col span={24}>
                                         <Form.Item>
                                             <h3>Technique</h3>
                                             <Select
@@ -169,6 +168,7 @@ function CreateSequenceSteps() {
                     <Button
                         type="primary"
                         htmlType="submit"
+                        style={{ marginTop: 24}}
                     >
                         Add Step
                     </Button>

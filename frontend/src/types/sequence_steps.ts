@@ -12,7 +12,8 @@ export interface SequenceSteps {
 export interface CreateSequenceStep {
     sequence_id: string;
     technique_id: string;
-    notes?: string
+    notes?: string;
+    step_no: number;
 }
 
 export interface SequenceStepTable {

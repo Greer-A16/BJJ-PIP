@@ -96,14 +96,14 @@ function Sequences() {
 
     const sequenceStepsColumns = [
         {
-            title: "Technique",
-            dataIndex: "technique_name",
-            key: "technique_name",
-        },
-        {
             title: "Step",
             dataIndex: "step_no",
             key: "step_no",
+        },
+        {
+            title: "Technique",
+            dataIndex: "technique_name",
+            key: "technique_name",
         },
         {
             title: "Notes",
