@@ -1,11 +1,13 @@
 import { Button, Col, Form, Input, message, Row } from "antd";
 import { createPosition } from "../../../services/positionService";
+import { useNavigate } from "react-router-dom";
 
 
 function CreatePosition() {
 
     const [positionForm] = Form.useForm();
-
+    const navigate = useNavigate();
+    
     const handleCreatePosition = async (values: any) => {
         try {
             const newPosition = await createPosition(values);
@@ -13,6 +15,8 @@ function CreatePosition() {
             console.log("Created position", newPosition);
 
             message.success("Position created successfully");
+
+            navigate("/positions")
         } catch (error) {
             console.error(error);
             message.error("Failed to create position")

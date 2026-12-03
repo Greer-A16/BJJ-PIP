@@ -177,7 +177,7 @@ def create_sequence_steps(id):
     step_no = existing_step_count + 1
 
     ## Getting the current time
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    now = datetime.now(timezone.utc)
 
     ## The data of the new ste[]
     new_step = {

@@ -156,7 +156,7 @@ def create_sequence():
     if all(field in request.form for field in required_fields):
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the sequence to be created
         new_sequence = {

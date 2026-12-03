@@ -100,6 +100,31 @@ function CreateTrainingSession() {
         }
     }
 
+    const handleAddTechnique = () => {
+        if (!selectedTechniqueId) return;
+
+        const techniqueToAdd = existingTechniques.find(
+            t => t._id === selectedTechniqueId
+        );
+
+        if (!techniqueToAdd) return;
+
+        setTechniques(prev => {
+            const alreadyExists = prev.some(
+                t => t._id === techniqueToAdd._id
+            );
+
+            if (alreadyExists) {
+                message.warning("Technique already added");
+                return prev;
+            }
+
+            return [...prev, techniqueToAdd];
+        });
+
+        setSelectedTechniqueId(null);
+        setIsTechniqueModalOpen(false);
+    };
     const handleCloseTechniqueModal = () => {
         setIsTechniqueModalOpen(false)
     }
@@ -324,19 +349,25 @@ function CreateTrainingSession() {
             >
                 <h3>Existing Techniques:</h3>
                 <Select
-                        showSearch
-                        optionFilterProp="label"
-                        placeholder="Select a technique"
-                        style={{ width: "100%" }}
-                        value={selectedTechniqueId}
-                        onChange={(value) =>
-                            setSelectedTechniqueId(value)
-                        }
-                        options={existingTechniques.map(technique => ({
-                            label: technique.name,
-                            value: technique._id
-                        }))}
-                    />
+                    showSearch
+                    optionFilterProp="label"
+                    placeholder="Select a technique"
+                    style={{ width: "100%" }}
+                    value={selectedTechniqueId}
+                    onChange={(value) =>
+                        setSelectedTechniqueId(value)
+                    }
+                    options={existingTechniques.map(technique => ({
+                        label: technique.name,
+                        value: technique._id
+                    }))}
+                />
+                <Button
+                    type="primary"
+                    onClick={handleAddTechnique}
+                >
+                    Add Technique
+                </Button>
             </Modal>
         </>
     );

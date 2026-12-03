@@ -10,7 +10,7 @@ users = db.users
 def make_object_id():
     return "".join(random.choice("0123456789abcdef") for _ in range(24))
 
-now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+now = datetime.now(timezone.utc)
 
 user_list = [
     {

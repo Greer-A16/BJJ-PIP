@@ -248,7 +248,7 @@ def edit_training_session(id):
             return make_response(jsonify({"error": "duration_minutes must be a number"}), 400)
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the training session to be updated with
         updated_training_session = {

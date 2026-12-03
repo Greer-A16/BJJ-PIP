@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react"
-import { Table, type TableProps } from "antd";
+import { Button, Table, type TableProps } from "antd";
 import { getPositions } from "../../../services/positionService";
+import { useNavigate } from "react-router-dom";
 
 function Positions() {
     const [ positions, setPositions ] = useState([]);
     const [ loading, setLoading ] = useState(true);
-
+    
+    const navigate = useNavigate();
     useEffect(() => {
         const fetchPositions = async () => {
             try {
@@ -70,6 +72,14 @@ function Positions() {
                     style: { fontSize: 15}
                 })}
                 scroll={{ x: "max-content"}}
+                footer={() => (
+                    <Button
+                        type="primary"      
+                        onClick={() => navigate("/positions/create")}
+                    >
+                        Add New Position
+                    </Button>
+                )}
             />
         </>
     )

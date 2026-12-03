@@ -147,7 +147,7 @@ def create_gym():
     if all(field in request.form for field in required_fields):
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the position to be created
         new_gym = {
@@ -228,7 +228,7 @@ def edit_training_session(id):
             return make_response(jsonify({"error": "duration_minutes must be a number"}), 400)
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the training session to be updated with
         updated_training_session = {

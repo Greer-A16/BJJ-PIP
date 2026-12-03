@@ -1,3 +1,6 @@
+
+const API_URL = "http://localhost:5001/api/v1.0";
+
 export const createTrainingSessionTechnique = async (
     data: {
         training_session_id: string;
@@ -6,17 +9,14 @@ export const createTrainingSessionTechnique = async (
 ) => {
     const token = localStorage.getItem("token");
 
-    const response = await fetch(
-        "http://127.0.0.1:5000/api/v1.0/training_session_techniques",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "x-access-token": token ?? ""
-            },
-            body: JSON.stringify(data)
-        }
-    );
+    const response = await fetch (`${API_URL}/training_session/${data.training_session_id}/technique/${data.technique_id}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "x-access-token": token ?? ""
+        },
+        body: JSON.stringify(data)
+    });
 
     if (!response.ok) {
         throw new Error("Failed to link technique to training session");

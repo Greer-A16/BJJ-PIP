@@ -162,7 +162,7 @@ def create_technique():
     if all(field in request.form for field in required_fields):
 
         ## Getting the current time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the position to be created
         new_technique = {
@@ -241,7 +241,7 @@ def edit_technique(id):
     if all(field in request.form for field in required_fields):
 
         ## Getting the curen time
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        now = datetime.now(timezone.utc)
 
         ## The data of the technique to be edited
         updated_technique = {
