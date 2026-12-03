@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { getSequences } from "../../../services/sequenceService";
-import { getSequenceSteps } from "../../../services/sequenceSteps";
+import { getSequenceSteps } from "../../../services/sequenceStepsService";
 
 import type { Sequence } from "../../../types/sequence";
 import type { SequenceSteps } from "../../../types/sequence_steps";
-import { message, Table } from "antd";
+import { Button, message, Table } from "antd";
+import { useNavigate } from "react-router-dom";
 
 function Sequences() {
     const [sequences, setSequences] = useState<Sequence[]>([]);
@@ -13,6 +14,7 @@ function Sequences() {
     const [ sequenceSteps, setSequenceSteps ] = useState<Record<string, SequenceSteps[]>>({});
     const [ loadingSequenceSteps, setLoadingSequenceSteps ] = useState<Record<string, boolean>>({});
 
+    const navigate = useNavigate();
     useEffect(() => {
         const fetchSequences = async () => {
             try {
@@ -153,6 +155,14 @@ function Sequences() {
 
                     expandRowByClick: false
                 }}
+                footer={() => (
+                    <Button
+                        type="primary"
+                        onClick={() => navigate("/sequences/create")}
+                    >
+                        Add Sequence
+                    </Button>
+                )}
             />
             
         </>

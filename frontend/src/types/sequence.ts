@@ -8,3 +8,10 @@ export interface Sequence {
     created_at: string;
     updated_at: string;
 }
+
+export interface CreateSequence {
+    name: string;
+    attire?: string;
+    description?: string;
+    sequence_type?: string;
+}
