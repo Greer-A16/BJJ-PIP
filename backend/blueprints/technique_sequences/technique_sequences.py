@@ -167,6 +167,11 @@ def create_sequence():
             ## Sequence name input from the frorm
             "name": request.form["name"],
 
+            ## Sequence description input from the frorm
+            "description": request.form["description"],
+
+            ## Sequence type input from the frorm
+            "sequence_type": request.form["sequence_type"],
             ## Current time when the sequence was created
             "created_at": now,
 
@@ -178,10 +183,10 @@ def create_sequence():
         result= sequences.insert_one(new_sequence)
 
         ## Link to the new sequence with the new ID
-        new_sequence_link = ("http://localhost:5001/api/v1.0/sequences/"+ str(result.inserted_id))
+        new_sequence_ID = (str(result.inserted_id))
 
-        ## Return a link to the new sequence in a JSON format as a URL
-        return make_response(jsonify({"url": new_sequence_link}), 201)
+        ## Return a ID to the new sequence in a JSON format as a string
+        return make_response(jsonify({"id": new_sequence_ID}), 201)
 
     ## If not all of the fields in the form are preset
     else:

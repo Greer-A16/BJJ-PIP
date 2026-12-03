@@ -15,7 +15,7 @@ function CreateSequence() {
 
             message.success("Sequence created successfully");
 
-            navigate("/sequences")
+            navigate(`/sequences/steps/create/${newSequence.id}`)
         } catch (error) {
             console.error(error);
             message.error("Failed to create sequence")
@@ -98,16 +98,9 @@ function CreateSequence() {
                                     </Button>
                                 </Col>
                             </Row>
-
                         </div>
-
-                    
                     </Col>
-
                 </Row>
-
-
-
             </Form>
         </>
     )

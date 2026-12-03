@@ -8,3 +8,18 @@ export interface SequenceSteps {
     created_at: string;
     updated_at: string;
 }
+
+export interface CreateSequenceStep {
+    sequence_id: string;
+    technique_id: string;
+    notes?: string
+}
+
+export interface SequenceStepTable {
+    _id: string;
+    sequence_id: string;
+    technique_id: string;
+    name: string;
+    notes?: string;
+    step_no: number;
+}

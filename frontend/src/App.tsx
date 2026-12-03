@@ -11,6 +11,7 @@ import CreateTrainingSession from './components/pages/TrainingSessions/CreateTra
 import CreateTechnique from './components/pages/Techniques/CreateTechnique';
 import CreatePosition from './components/pages/Positions/CreatePosition';
 import CreateSequence from './components/pages/Sequences/CreateSequence';
+import CreateSequenceSteps from './components/pages/SequenceSteps/CreateSequenceSteps';
 
 function App() {
 
@@ -57,6 +58,10 @@ function App() {
           <Route
             path='/sequences/create'
             element={<CreateSequence />}
+          />
+          <Route
+            path='/sequences/steps/create/:sequenceId'
+            element={<CreateSequenceSteps />}
           />
           <Route
             path='/training-sessions/create'
