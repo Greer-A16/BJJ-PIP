@@ -12,6 +12,9 @@ import CreateTechnique from './components/pages/Techniques/CreateTechnique';
 import CreatePosition from './components/pages/Positions/CreatePosition';
 import CreateSequence from './components/pages/Sequences/CreateSequence';
 import CreateSequenceSteps from './components/pages/SequenceSteps/CreateSequenceSteps';
+import CreateGym from './components/pages/Gyms/CreateGym';
+import MyGyms from './components/pages/Gyms/MyGyms';
+import ViewGym from './components/pages/Gyms/ViewGym';
 
 function App() {
 
@@ -66,6 +69,18 @@ function App() {
           <Route
             path='/training-sessions/create'
             element={<CreateTrainingSession />}
+          />
+          <Route
+            path='/my-gyms'
+            element={<MyGyms />}
+          />
+          <Route
+            path='/gym/:gym_id'
+            element={<ViewGym />}
+          />
+          <Route
+            path='/create-gym'
+            element={<CreateGym />}
           />
         </Route>
       </Routes>

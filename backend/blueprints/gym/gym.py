@@ -70,31 +70,27 @@ def admin_get_all_gyms():
 
 ## User endpoint to get all of the training sessions created by the requesting user
 @gym_bp.route("/api/v1.0/gyms/me", methods=["GET"])
-## User must be logged in to use as this endpoint uses a users id from the login token
 @jwt_required
 def get_user_gyms():
 
-    ## Array of training sessions to return
     data_to_return = []
 
-    ## For each of the training sessions that have the requesting users ID
-    for gym in list(gyms.find({"user_id": g.user_id})):
+    for member in members.find({"user_id": g.user_id}):
 
-        ## Converting the training session ID to a string
-        gym["_id"] = str(gym["_id"])
+        member["_id"] = str(member["_id"])
 
-        ## Add the training session to the array to be returned
-        data_to_return.append(gym)
+        gym_data = gyms.find_one({"_id": member["gym_id"]})
 
-    ## If there are training sessions found
-    if data_to_return is not None:
-        ## Return all the training sessions found
-        return make_response(jsonify(data_to_return), 200)
+        if gym_data:
 
-    ## If there are no training sessions found
-    else:
-        ## Return an error message that there are no training sessions found
-        return make_response(jsonify({"error": "Invalid Training Session ID"}), 404)
+            combined_data = {
+                "member": member,
+                "gym": gym_data
+            }
+
+            data_to_return.append(combined_data)
+
+    return make_response(jsonify(data_to_return), 200)
 
 ## User endpoint to get a single training session based on its training session ID
 @gym_bp.route("/api/v1.0/gyms/<string:id>", methods=["GET"])
@@ -106,13 +102,13 @@ def show_one_gym(id):
     if g.admin:
 
         ## Find the training session by its ID while checking that the requesting user is the creating user
-        gym = gyms.find_one({"_id": ObjectId(id)})
+        gym = gyms.find_one({"_id": id})
 
     ## If the user does not have admin access
     else:
 
         ## Find the training session by its ID while checking that the requesting user is the creating user 
-        gym = gyms.find_one({'_id': ObjectId(id), "user_id": g.user_id})
+        gym = gyms.find_one({'_id': id})
 
     ## If the training session is found
     if gym is not None:
@@ -141,46 +137,42 @@ def create_gym():
     user_id = g.user_id
 
     ## Gym form fields that must be filled in when creating a gym
-    required_fields = ["duration_minutes", "attire", "session_date", "session_type"]
+    required_fields = ["name"]
 
-    ## If all fields in the form are present
-    if all(field in request.form for field in required_fields):
+    data = request.get_json()
 
-        ## Getting the current time
+    if all(field in data for field in required_fields):
+
         now = datetime.now(timezone.utc)
 
-        ## The data of the position to be created
         new_gym = {
-
-            ## Generates a unique Gym ID
             "_id": str(uuid.uuid4()),
-            
-            ## The user ID fetched from the token
             "owner_user_id": user_id,
-
-            ## The Name of the Gym
-            "name": request.form["name"],
-
-            ## The Address of the gymq1
-            "address": request.form["address"],
-
-            ## The postcode of the gym
-            "postcode": request.form["postcode"],
-
-            ## The access code for members to join
-            ## Randomised initially but can be changed to be a custom code
-            "access_code": request.form["access_code"],
-
-            ## When the training sesion was created
+            "name": data["name"],
+            "address": data.get("address", ""),
+            "postcode": data.get("postcode", ""),
+            "access_code": data.get("access_code", ""),
             "created_at": now,
-
-            ## When the training session was last created
             "updated_at": now,
         }
+
 
         ## new training session
         result= gyms.insert_one(new_gym)
 
+        owner_member = {
+            "_id": str(uuid.uuid4()),
+            "gym_id": new_gym["_id"],
+            "user_id": user_id,
+            "role": "owner",
+            "coach_role": True,
+            "owner_role": True,
+            "joined_at": now,
+            "created_at": now,
+            "updated_at": now
+        }
+
+        members.insert_one(owner_member)
         ## Link to new training session with new ID
         new_gym_link = ("http://localhost:5001/api/v1.0/gyms/"+ str(result.inserted_id))
 
