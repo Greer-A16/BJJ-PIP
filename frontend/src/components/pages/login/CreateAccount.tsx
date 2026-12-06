@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Form, Input, Button, Alert, Row, Col, Select, DatePicker } from "antd";
 import { useNavigate } from "react-router-dom";
-import dayjs from "dayjs";
 
 import { createAccount } from "../../../services/authService";
 

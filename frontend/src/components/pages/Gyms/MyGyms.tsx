@@ -115,6 +115,12 @@ function MyGyms () {
                             </Button>
                         )}
                     />
+                    <Button
+                        type="primary"
+                        onClick={() => navigate("/join-gym")}
+                    >
+                        Join Gm
+                    </Button>
                 </>
             )}
         </>

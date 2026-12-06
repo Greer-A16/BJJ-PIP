@@ -44,3 +44,54 @@ def get_gym_members(id):
         })
 
     return make_response(jsonify(data_to_return),200)
+
+@members_bp.route("/api/v1.0/members", methods=["POST"])
+@jwt_required
+def add_member():
+
+    data = request.get_json()
+
+    user_id = data.get("user_id")
+    gym_id = data.get("gym_id")
+
+    if not user_id or not gym_id:
+        return make_response(
+            jsonify({"error": "user_id and gym_id are required"}),
+            400
+        )
+
+    # Check membership doesn't already exist
+    existing_member = members.find_one({
+        "user_id": user_id,
+        "gym_id": gym_id
+    })
+
+    if existing_member:
+        return make_response(
+            jsonify({"error": "User is already a member"}),
+            409
+        )
+
+    timestamp = datetime.now(timezone.utc)
+
+    member = {
+        "_id": str(uuid.uuid4()),
+        "gym_id": gym_id,
+        "user_id": user_id,
+        "role": "member",
+        "coach_role": False,
+        "owner_role": False,
+        "joined_at": timestamp,
+        "created_at": timestamp,
+        "updated_at": timestamp
+    }
+
+    members.insert_one(member)
+
+    return make_response(
+        jsonify({
+            "message": "Member added successfully",
+            "member_id": member["_id"]
+        }),
+        201
+    )
