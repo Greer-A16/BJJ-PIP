@@ -24,3 +24,53 @@ export async function sendGymRequest(values: GymRequestForm) {
 
     return data;
 }
+
+export async function getGymRequests() {
+    const token = getToken();
+
+    const response = await fetch(
+        `${API_URL}/show_all_gym_requests`,
+        {
+            headers: {
+                "x-access-token": token || ""
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error);
+    }
+
+    return data;
+}
+
+export async function updateGymRequest(
+    requestId: string,
+    status: "approved" | "rejected"
+) {
+    const token = getToken();
+
+    const response = await fetch(
+        `${API_URL}/gym_requests/${requestId}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "x-access-token": token || ""
+            },
+            body: JSON.stringify({
+                status
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error);
+    }
+
+    return data;
+}

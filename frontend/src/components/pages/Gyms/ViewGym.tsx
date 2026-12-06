@@ -2,28 +2,38 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getOneGym } from "../../../services/gymService";
 import { LoadingScreen } from "../../layout/LoadingScreen";
-import { Button, Col, Row, Table, type TableProps } from "antd";
+import { Button, Col, message, Modal, Row, Table, type TableProps } from "antd";
 import type { Gym } from "../../../types/gym";
 import type { Members } from "../../../types/membersType";
 import { getGymMembers } from "../../../services/membersService";
+import type { GymRequest } from "../../../types/gym_request";
+import { getGymRequests, updateGymRequest } from "../../../services/gymRequestService";
+import { getUserId } from "../../../services/authService";
 
 function ViewGym () {
     const [ loading, setLoading ] = useState(true);
     const [ gym, setGym] = useState<Gym | null>(null);
     const [ gymMembers, setGymMembers] = useState([]);
+    const [ gymRequests, setGymRequests] = useState<GymRequest[]>([]);
+    const [ isModalOpen, setIsModalOpen] = useState(false);
 
     const navigate = useNavigate();
     const { gym_id} = useParams();
 
+    const currentUserId = getUserId();
+
+    const isOwner = gym?.owner_user_id === currentUserId;
     useEffect(() => {
         const fetchOneGym = async () => {
             try {
                 const data = await getOneGym(gym_id);
                 setGym(data);
-                console.log(gym)
                 const memberData = await getGymMembers(gym_id);
                 setGymMembers(memberData);
-                console.log(memberData)
+
+                const requests = await getGymRequests();
+                setGymRequests(requests);
+
             } catch (error) {
                 console.error(error);
             } finally {
@@ -32,7 +42,47 @@ function ViewGym () {
         }
         fetchOneGym();
     }, [])
+    
+    const handleOpenModal = () => {
+        setIsModalOpen(true);
+    }
 
+    const handleCloseModal = () => {
+        setIsModalOpen(false);
+    }
+
+    const handleRequest = async (requestId: string,status: "approved" | "rejected") => {
+        try {
+
+            await updateGymRequest(
+                requestId,
+                status
+            );
+
+            setGymRequests(prev =>
+                prev.map(request =>
+                    request.request_id === requestId
+                        ? {
+                            ...request,
+                            status
+                        }
+                        : request
+                )
+            );
+
+            message.success(
+                `Request ${status}`
+            );
+
+        } catch (error: any) {
+
+            message.error(
+                error.message
+            );
+
+        }
+
+    };
     const memberColumns: TableProps<Members>["columns"] = [
         {
             title: "Name",
@@ -55,6 +105,45 @@ function ViewGym () {
             title: "Joined",
             dataIndex: "joined_at",
             key: "joined_at",
+        }
+    ];
+
+    const requestColumns = [
+        {
+            title: "User",
+            dataIndex: "user_name",
+            key: "user_name"
+        },
+        {
+            title: "Status",
+            dataIndex: "status",
+            key: "status"
+        },
+        {
+            title: "Actions",
+            key: "actions",
+            render: (_: any, record: GymRequest) => (
+                <>
+                    <Button
+                        type="primary"
+                        style={{ marginRight: 8 }}
+                        onClick={() =>
+                            handleRequest(record.request_id, "approved")
+                        }
+                    >
+                        Accept
+                    </Button>
+
+                    <Button
+                        danger
+                        onClick={() =>
+                            handleRequest(record.request_id, "rejected")
+                        }
+                    >
+                        Decline
+                    </Button>
+                </>
+            )
         }
     ];
     return(
@@ -103,6 +192,41 @@ function ViewGym () {
                                 </div>
                             </Col>
                         </Row>
+                        <Row style={{ marginTop: 24}}>
+                            <Col span={15}></Col>
+                            <Col span={1}></Col>
+                            <Col span={8}>
+                                {isOwner && (
+                                        <div
+                                            className="form-container"
+                                            style={{ marginTop: 24 }}
+                                        >
+
+                                            <Button
+                                                onClick={handleOpenModal}
+                                            >
+                                                View Requests
+                                            </Button>
+                                            <Modal
+                                                open={isModalOpen}
+                                                onCancel={handleCloseModal}
+                                            >
+                                                <h2 style={{ color: "black" }}>
+                                                    Join Requests
+                                                </h2>
+
+                                                <Table
+                                                    columns={requestColumns}
+                                                    dataSource={gymRequests}
+                                                    rowKey="request_id"
+                                                />
+                                            </Modal>
+                                            
+                                        </div>
+                                )}
+                            </Col>
+                        </Row>
+                        
 
                     </>
                 )

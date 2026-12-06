@@ -1,3 +1,5 @@
+import uuid
+
 from flask import Blueprint, request, make_response, jsonify, g
 from decorators import jwt_required, admin_required
 import bcrypt
@@ -13,6 +15,8 @@ gym_requests = globals.db.gym_requests
 gyms = globals.db.gym
 
 users = globals.db.users
+
+members = globals.db.members
 
 @gym_requests_bp.route("/api/v1.0/request-gym/<string:accessCode>", methods=["POST"])
 @jwt_required
@@ -59,7 +63,7 @@ def show_all_gym_requests():
     owner_id = g.user_id
 
     gym = gyms.find_one({
-        "owner_id": owner_id
+        "owner_user_id": owner_id
     })
 
     if gym is None:
@@ -69,7 +73,8 @@ def show_all_gym_requests():
         )
 
     requests = gym_requests.find({
-        "gym_id": gym["_id"]
+        "gym_id": gym["_id"],
+        "status": "pending"
     })
 
     results = []
@@ -77,7 +82,7 @@ def show_all_gym_requests():
     for req in requests:
 
         user = users.find_one({
-            "_id": ObjectId(req["user_id"])
+            "_id": req["user_id"]
         })
 
         results.append({
@@ -102,6 +107,38 @@ def update_request(request_id):
             400
         )
 
+    request_doc = gym_requests.find_one({
+        "_id": ObjectId(request_id)
+    })
+
+    if request_doc is None:
+        return make_response(
+            jsonify({"error": "Request not found"}),
+            404
+        )
+    if status == "approved":
+    
+        existing_member = members.find_one({
+            "user_id": request_doc["user_id"],
+            "gym_id": request_doc["gym_id"]
+        })
+
+        if not existing_member:
+
+            timestamp = datetime.now(timezone.utc)
+
+            members.insert_one({
+                "_id": str(uuid.uuid4()),
+                "gym_id": request_doc["gym_id"],
+                "user_id": request_doc["user_id"],
+                "role": "member",
+                "coach_role": False,
+                "owner_role": False,
+                "joined_at": timestamp,
+                "created_at": timestamp,
+                "updated_at": timestamp
+            })
+            
     gym_requests.update_one(
         {"_id": ObjectId(request_id)},
         {

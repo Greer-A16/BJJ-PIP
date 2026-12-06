@@ -90,3 +90,32 @@ export async function createAccount(
 
     return data;
 }
+
+export function getUserId() {
+
+    const token = getToken();
+
+    if (!token) {
+        return null;
+    }
+
+    try {
+
+        const payload = JSON.parse(
+            atob(token.split(".")[1])
+        );
+
+        return payload.user_id;
+
+    } catch (error) {
+
+        console.error(
+            "Unable to decode token",
+            error
+        );
+
+        return null;
+
+    }
+
+}
