@@ -15,6 +15,7 @@ import CreateSequenceSteps from './components/pages/SequenceSteps/CreateSequence
 import CreateGym from './components/pages/Gyms/CreateGym';
 import MyGyms from './components/pages/Gyms/MyGyms';
 import ViewGym from './components/pages/Gyms/ViewGym';
+import CreateAccount from './components/pages/login/CreateAccount';
 
 function App() {
 
@@ -28,6 +29,10 @@ function App() {
         <Route
           path='/login'
           element={<Login />}
+        />
+        <Route
+          path='/create-account'
+          element={<CreateAccount />}
         />
         <Route element={<AppLayout/>}>
           <Route
