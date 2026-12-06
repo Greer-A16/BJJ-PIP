@@ -103,15 +103,26 @@ def create_account():
         ## Hashing the password from the form
         password_hash = bcrypt.hashpw(request.form["password_hash"].encode("utf-8"), bcrypt.gensalt())
 
-        ## Check if email is already registered to an account
-        existing_user = users.find_one({"email": request.form["email"]})
-
         ## If the email is already present
-        if existing_user is not None:
+        existing_email = users.find_one(
+            {"email": request.form["email"]}
+        )
 
-            ## Return an error message that the email is already registered
-            return make_response(jsonify({"error": "Email already registered to an account. Log in instead"}))
+        if existing_email:
+            return make_response(
+                jsonify({"error": "Email already registered"}),
+                409
+            )
 
+        existing_username = users.find_one(
+            {"username": request.form["username"]}
+        )
+
+        if existing_username:
+            return make_response(
+                jsonify({"error": "Username already exists"}),
+                409
+            )
         ## The data of the new user
         new_user = {
 

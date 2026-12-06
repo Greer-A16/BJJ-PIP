@@ -8,6 +8,9 @@ from blueprints.techniques.techniques import techniques_bp
 from blueprints.training_session_techniques.training_session_techniques import training_session_techniques_bp
 from blueprints.technique_sequences.technique_sequences import technique_sequences_bp
 from blueprints.sequence_steps.sequence_steps import sequence_steps_bp
+from blueprints.gym.gym import gym_bp
+from blueprints.members.members import members_bp
+from blueprints.gym_requests.gym_requests import gym_requests_bp
 
 app = Flask(__name__)
 CORS(
@@ -22,6 +25,9 @@ app.register_blueprint(techniques_bp)
 app.register_blueprint(training_session_techniques_bp)
 app.register_blueprint(technique_sequences_bp)
 app.register_blueprint(sequence_steps_bp)
+app.register_blueprint(gym_bp)
+app.register_blueprint(members_bp)
+app.register_blueprint(gym_requests_bp)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

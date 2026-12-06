@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { login } from "../../../services/authService";
 import { Input, Form, Button, Alert, Col, Row } from "antd";
 
@@ -90,6 +90,14 @@ function Login() {
                                     <Button type="primary" htmlType="submit" loading={loading}>
                                         Login
                                     </Button>
+                                </Form.Item>
+                                <Form.Item>
+                                    <div style={{ textAlign: "center" }}>
+                                        Don't have an account?{" "}
+                                        <Link to="/create-account">
+                                            Create new account?
+                                        </Link>
+                                    </div>
                                 </Form.Item>
                             </Form>
                         </div>
