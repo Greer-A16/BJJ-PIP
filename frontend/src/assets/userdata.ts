@@ -89,14 +89,4 @@ const userdata = [
     "belt_rank": "Brown",
     "stripe_no": 4
   },
-  {
-    "email": "sophia.jackson@example.com",
-    "username": "sjackson",
-    "password_hash": "Password123!",
-    "first_name": "Sophia",
-    "last_name": "Jackson",
-    "dob": "1994-05-12",
-    "belt_rank": "Black",
-    "stripe_no": 2
-  }
 ]

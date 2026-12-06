@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getOneGym } from "../../../services/gymService";
 import { LoadingScreen } from "../../layout/LoadingScreen";
-import { Button, Col, message, Modal, Row, Table, type TableProps } from "antd";
+import { Badge, Button, Col, message, Modal, Row, Table, type TableProps } from "antd";
 import type { Gym } from "../../../types/gym";
 import type { Members } from "../../../types/membersType";
 import { getGymMembers } from "../../../services/membersService";
@@ -15,6 +15,7 @@ function ViewGym () {
     const [ gym, setGym] = useState<Gym | null>(null);
     const [ gymMembers, setGymMembers] = useState([]);
     const [ gymRequests, setGymRequests] = useState<GymRequest[]>([]);
+    const [ requestNo, setRequestNo] = useState(0);
     const [ isModalOpen, setIsModalOpen] = useState(false);
 
     const navigate = useNavigate();
@@ -34,6 +35,9 @@ function ViewGym () {
                 const requests = await getGymRequests();
                 setGymRequests(requests);
 
+                
+                setRequestNo(requests.length);
+                console.log(requestNo)
             } catch (error) {
                 console.error(error);
             } finally {
@@ -100,6 +104,11 @@ function ViewGym () {
             dataIndex: "owner_role",
             key: "owner_role",
             render: (value) => value ? "Yes" : "No",
+        },
+        {
+            title: "Belt",
+            dataIndex: "belt_rank",
+            key: "belt_rank",
         },
         {
             title: "Joined",
@@ -188,7 +197,38 @@ function ViewGym () {
                                         dataSource={gymMembers}
                                         rowKey="user_id"
                                         size="small"
-                                    />
+                                        footer={() => (
+                                            <>
+                                            {isOwner && (
+                                                <Badge
+                                                    count={requestNo}
+                                                >
+                                                    <Button
+                                                        onClick={handleOpenModal}
+                                                    >
+                                                        View Requests
+                                                    </Button>
+                                                </Badge>
+                                            )}
+                                                
+                                            </>
+                                        )}
+                                    />      
+                                    <Modal
+                                        open={isModalOpen}
+                                        onCancel={handleCloseModal}
+                                    >
+                                        <h2 style={{ color: "black" }}>
+                                            Join Requests
+                                        </h2>
+
+                                        <Table
+                                            columns={requestColumns}
+                                            dataSource={gymRequests}
+                                            rowKey="request_id"
+                                        />
+                                    </Modal>
+                                    
                                 </div>
                             </Col>
                         </Row>
@@ -196,34 +236,7 @@ function ViewGym () {
                             <Col span={15}></Col>
                             <Col span={1}></Col>
                             <Col span={8}>
-                                {isOwner && (
-                                        <div
-                                            className="form-container"
-                                            style={{ marginTop: 24 }}
-                                        >
-
-                                            <Button
-                                                onClick={handleOpenModal}
-                                            >
-                                                View Requests
-                                            </Button>
-                                            <Modal
-                                                open={isModalOpen}
-                                                onCancel={handleCloseModal}
-                                            >
-                                                <h2 style={{ color: "black" }}>
-                                                    Join Requests
-                                                </h2>
-
-                                                <Table
-                                                    columns={requestColumns}
-                                                    dataSource={gymRequests}
-                                                    rowKey="request_id"
-                                                />
-                                            </Modal>
-                                            
-                                        </div>
-                                )}
+                                
                             </Col>
                         </Row>
                         

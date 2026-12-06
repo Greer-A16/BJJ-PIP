@@ -40,6 +40,7 @@ def get_gym_members(id):
             "name": f"{user['first_name']} {user['last_name']}",
             "coach_role": member.get("coach_role", False),
             "owner_role": member.get("owner_role", False),
+            "belt_rank": f"{user['belt_rank']}",
             "joined_at": member.get("joined_at")
         })
 
