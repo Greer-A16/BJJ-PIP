@@ -21,7 +21,8 @@ export async function buildNetwork() {
     .map((position: Position, index: number) => ({
         id: position._id.toString(),
         data: {
-            label: position.name
+            label: position.name,
+            position: position
         },
         position: {
             x: (index % 5) * 300,
@@ -33,7 +34,10 @@ export async function buildNetwork() {
         id: technique._id.toString(),
         source: technique.starting_position,
         target: technique.ending_position,
-        label: technique.name
+        label: technique.name,
+        data: {
+            technique: technique
+        }
     }))
     console.log("Before layout");
     console.log(nodes);
