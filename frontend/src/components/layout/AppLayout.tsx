@@ -28,6 +28,10 @@ const items: MenuProps['items'] = [
         key: '/my-gyms',
         label: "My Gyms"
     },
+    {
+        key: '/my-classes',
+        label: "My Classes"
+    },
 ]
 function AppLayout() {
     const navigate = useNavigate();

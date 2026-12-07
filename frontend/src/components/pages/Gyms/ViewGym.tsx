@@ -56,6 +56,11 @@ function ViewGym () {
                                     <h2 style={{ color: "black"}}>{gym?.name}</h2>
                                     <Row gutter={16}>
                                         <Col>
+                                            <Button
+                                                onClick={() => navigate("/register-classes")}
+                                            >
+                                                See Gym Classes
+                                            </Button>
                                         </Col>
                                     </Row>
                                 </div>

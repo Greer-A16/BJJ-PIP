@@ -17,6 +17,8 @@ import MyGyms from './components/pages/Gyms/MyGyms';
 import ViewGym from './components/pages/Gyms/ViewGym';
 import CreateAccount from './components/pages/login/CreateAccount';
 import JoinGym from './components/pages/Gyms/JoinGym';
+import MyClasses from './components/pages/Classes/MyClasses';
+import RegisterClasses from './components/pages/Classes/RegisterClasses';
 
 function App() {
 
@@ -91,6 +93,14 @@ function App() {
           <Route
             path='/join-gym'
             element={<JoinGym />}
+          />
+          <Route
+            path='/my-classes'
+            element={<MyClasses />}
+          />
+          <Route
+            path='/register-classes'
+            element={<RegisterClasses />}
           />
         </Route>
       </Routes>
