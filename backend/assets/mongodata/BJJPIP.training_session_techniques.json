@@ -1,0 +1,48 @@
+[{
+  "_id": {
+    "$oid": "6b116034d523ef45abbe162f"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "training_session_id": {
+    "$oid": "6b116034d523ef45abbe162e"
+  },
+  "technique_id": {
+    "$oid": "6b115ac6d523ef45abbe1625"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b116034d523ef45abbe1630"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "training_session_id": {
+    "$oid": "6b116034d523ef45abbe162e"
+  },
+  "technique_id": {
+    "$oid": "6b115adfd523ef45abbe1626"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b116034d523ef45abbe1631"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "training_session_id": {
+    "$oid": "6b116034d523ef45abbe162e"
+  },
+  "technique_id": {
+    "$oid": "6b115af1d523ef45abbe1627"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b116034d523ef45abbe1632"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "training_session_id": {
+    "$oid": "6b116034d523ef45abbe162e"
+  },
+  "technique_id": {
+    "$oid": "6b115b0dd523ef45abbe1628"
+  }
+}]

@@ -1,0 +1,45 @@
+[{
+  "_id": {
+    "$oid": "6b118e73457ab118c7ff0aaa"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Sequence 1",
+  "description": "Test Sequence 1",
+  "sequence_type": "Sweep",
+  "created_at": {
+    "$date": "2026-12-03T15:44:51.185Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:44:51.185Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b118ee5457ab118c7ff0ab0"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Sleeve",
+  "description": "Test 2",
+  "sequence_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-03T15:46:45.404Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:46:45.404Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1684c38e590b4b03d959fd"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Deep Half Back Take",
+  "description": "Beep Half back take with an entry from shin to shin",
+  "sequence_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-07T10:04:51.612Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T10:04:51.612Z"
+  }
+}]

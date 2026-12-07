@@ -1,0 +1,162 @@
+[{
+  "_id": {
+    "$oid": "6b118ecb457ab118c7ff0aab"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b118e73457ab118c7ff0aaa"
+  },
+  "technique_id": "6b115ac6d523ef45abbe1625",
+  "step_no": 1,
+  "notes": "Step 1",
+  "created_at": {
+    "$date": "2026-12-03T15:46:19.731Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:46:19.731Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b118ecb457ab118c7ff0aac"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b118e73457ab118c7ff0aaa"
+  },
+  "technique_id": "6b115b0dd523ef45abbe1628",
+  "step_no": 2,
+  "notes": "Step 2",
+  "created_at": {
+    "$date": "2026-12-03T15:46:19.742Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:46:19.742Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b118ecb457ab118c7ff0aad"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b118e73457ab118c7ff0aaa"
+  },
+  "technique_id": "6b115b33d523ef45abbe1629",
+  "step_no": 3,
+  "notes": "Step 3",
+  "created_at": {
+    "$date": "2026-12-03T15:46:19.750Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:46:19.750Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b118ecb457ab118c7ff0aae"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b118e73457ab118c7ff0aaa"
+  },
+  "technique_id": "6b115af1d523ef45abbe1627",
+  "step_no": 4,
+  "notes": "Step 4",
+  "created_at": {
+    "$date": "2026-12-03T15:46:19.759Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:46:19.759Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b118ecb457ab118c7ff0aaf"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b118e73457ab118c7ff0aaa"
+  },
+  "technique_id": "6b115b33d523ef45abbe1629",
+  "step_no": 5,
+  "notes": "Step 5",
+  "created_at": {
+    "$date": "2026-12-03T15:46:19.766Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T15:46:19.766Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1684da8e590b4b03d959fe"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b1684c38e590b4b03d959fd"
+  },
+  "technique_id": "6b1683a38e590b4b03d959f9",
+  "step_no": 1,
+  "notes": null,
+  "created_at": {
+    "$date": "2026-12-07T10:05:14.985Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T10:05:14.985Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1684db8e590b4b03d959ff"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b1684c38e590b4b03d959fd"
+  },
+  "technique_id": "6b16843d8e590b4b03d959fa",
+  "step_no": 2,
+  "notes": null,
+  "created_at": {
+    "$date": "2026-12-07T10:05:15.006Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T10:05:15.006Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1684db8e590b4b03d95a00"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b1684c38e590b4b03d959fd"
+  },
+  "technique_id": "6b1684748e590b4b03d959fb",
+  "step_no": 3,
+  "notes": null,
+  "created_at": {
+    "$date": "2026-12-07T10:05:15.017Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T10:05:15.017Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1684db8e590b4b03d95a01"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b1684c38e590b4b03d959fd"
+  },
+  "technique_id": "6b1684a78e590b4b03d959fc",
+  "step_no": 4,
+  "notes": null,
+  "created_at": {
+    "$date": "2026-12-07T10:05:15.027Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T10:05:15.027Z"
+  }
+}]

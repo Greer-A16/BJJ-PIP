@@ -1,0 +1,42 @@
+[{
+  "_id": {
+    "$oid": "6b106ef44b35c4b8267c6792"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "class_session_id": null,
+  "gym_id": null,
+  "session_date": {
+    "$date": "2026-12-01T18:30:00.000Z"
+  },
+  "session_type": "Tuesday Evening No-Gi Class",
+  "duration_minutes": 90,
+  "attire": "No-Gi",
+  "notes": "lots of deep half",
+  "created_at": {
+    "$date": "2026-12-02T19:18:12.669Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-02T19:18:12.669Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b116034d523ef45abbe162e"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "class_session_id": null,
+  "gym_id": null,
+  "session_date": {
+    "$date": "2026-11-07T11:00:00.000Z"
+  },
+  "session_type": "Saturday Morning Gi Private",
+  "duration_minutes": 60,
+  "attire": "Gi",
+  "notes": "Light Session",
+  "created_at": {
+    "$date": "2026-12-03T12:27:32.376Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:27:32.376Z"
+  }
+}]

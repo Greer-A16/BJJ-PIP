@@ -1,0 +1,136 @@
+[{
+  "_id": "8198ccd5-0e8a-4abb-bb21-77778da8ef1c",
+  "gym_id": "80a00f9f-9bfe-4ccc-87f0-775219adeac6",
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "role": "owner",
+  "coach_role": true,
+  "owner_role": true,
+  "joined_at": {
+    "$date": "2026-12-04T09:50:42.579Z"
+  },
+  "created_at": {
+    "$date": "2026-12-04T09:50:42.579Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-04T09:50:42.579Z"
+  }
+},
+{
+  "_id": "84e7b138-9ff9-4f85-bee8-bef7b376c6d4",
+  "gym_id": "0fdfd354-7288-4128-bd97-8ac75e359836",
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "role": "owner",
+  "coach_role": true,
+  "owner_role": true,
+  "joined_at": {
+    "$date": "2026-12-04T10:36:55.082Z"
+  },
+  "created_at": {
+    "$date": "2026-12-04T10:36:55.082Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-04T10:36:55.082Z"
+  }
+},
+{
+  "_id": "e99bf7de-f16d-4395-8d15-548be6f2af05",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "user_id": "a2a44f22-efef-45e9-9dbf-1c46cd4266bb",
+  "role": "owner",
+  "coach_role": true,
+  "owner_role": true,
+  "joined_at": {
+    "$date": "2026-12-06T15:41:16.336Z"
+  },
+  "created_at": {
+    "$date": "2026-12-06T15:41:16.336Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:41:16.336Z"
+  }
+},
+{
+  "_id": "76a914de-c388-4063-be06-b00b2153a3c7",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "user_id": "4be113d0-d216-488f-8715-39bcdcb50963",
+  "role": "member",
+  "coach_role": false,
+  "owner_role": false,
+  "joined_at": {
+    "$date": "2026-12-06T17:50:03.442Z"
+  },
+  "created_at": {
+    "$date": "2026-12-06T17:50:03.442Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T17:50:03.442Z"
+  }
+},
+{
+  "_id": "d92bbfcd-d897-44ee-a457-5079bcfd5d9a",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "user_id": "c3629a41-494c-42c8-970c-448f99b48a57",
+  "role": "member",
+  "coach_role": false,
+  "owner_role": false,
+  "joined_at": {
+    "$date": "2026-12-06T19:10:23.768Z"
+  },
+  "created_at": {
+    "$date": "2026-12-06T19:10:23.768Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:10:23.768Z"
+  }
+},
+{
+  "_id": "fd69bcaf-0320-49d7-9b80-cee4b93e55a0",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "user_id": "9d8e5d0e-f036-4383-b06a-4ed669d67e64",
+  "role": "member",
+  "coach_role": false,
+  "owner_role": false,
+  "joined_at": {
+    "$date": "2026-12-06T19:10:51.078Z"
+  },
+  "created_at": {
+    "$date": "2026-12-06T19:10:51.078Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:10:51.078Z"
+  }
+},
+{
+  "_id": "f08fa53d-9b25-44cc-8507-d6380a71e4a5",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "user_id": "bbcb00de-cfed-47c5-a32f-ab5df7ce9320",
+  "role": "member",
+  "coach_role": true,
+  "owner_role": false,
+  "joined_at": {
+    "$date": "2026-12-06T19:11:41.966Z"
+  },
+  "created_at": {
+    "$date": "2026-12-06T19:11:41.966Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:11:41.966Z"
+  }
+},
+{
+  "_id": "4505d669-912d-4a25-b369-c5cc611f62ea",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "role": "member",
+  "coach_role": false,
+  "owner_role": false,
+  "joined_at": {
+    "$date": "2026-12-06T19:19:28.506Z"
+  },
+  "created_at": {
+    "$date": "2026-12-06T19:19:28.506Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:19:28.506Z"
+  }
+}]
