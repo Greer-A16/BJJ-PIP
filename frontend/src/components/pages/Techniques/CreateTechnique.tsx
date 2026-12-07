@@ -24,6 +24,8 @@ function CreateTechnique() {
         } catch (error) {
             console.error(error);
             message.error("Failed to create technique");
+        } finally {
+            navigate("/techniques")
         }
     };
     
@@ -88,6 +90,14 @@ function CreateTechnique() {
                                         rules={[{ required: true }]}
                                     >
                                         <Select
+                                            showSearch
+                                            optionFilterProp="label"
+                                            placeholder="Select a position"
+                                            style={{ width: "100%" }}
+                                            value={selectedPositionId}
+                                            onChange={(value) =>
+                                                setSelectedPositionId(value)
+                                            }
                                             options={existingPositions.map(position => ({
                                                 label: position.name,
                                                 value: position._id
