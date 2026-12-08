@@ -13,6 +13,8 @@ function Techniques() {
     const [ techniques, setTechniques ] = useState<Technique[]>([]);
     const [ loading, setLoading ] = useState(true);
     const [filteredInfo, setFilteredInfo] = useState<Filters>({});
+    const [ currentPage, setCurrentPage] = useState(1);
+
     const { getColumnSearchProps } = useColumnSearch<Technique>();
     const navigate = useNavigate();
     useEffect(() => {
@@ -30,9 +32,15 @@ function Techniques() {
         fetchTechniques();
     }, [])
 
-    const handleChange: OnChange = (pagination, filters, sorter) => {
+    const handleChange: OnChange = (pagination, filters, sorter, extra) => {
         console.log("Various parameters", pagination, filters, sorter);
         setFilteredInfo(filters);
+
+        if (extra.action === "filter") {
+            setCurrentPage(1);
+        } else {
+            setCurrentPage(pagination.current ?? 1);
+        }
     };
 
     const techniqueColumns: TableProps<Technique>["columns"] = [
@@ -40,7 +48,7 @@ function Techniques() {
             title: "Technique",
             dataIndex: "name",
             key: "name",
-            ...getColumnSearchProps("name")
+            ...getColumnSearchProps("name", filteredInfo.name ?? null)
         },
         {
             title: "Type",
@@ -130,6 +138,10 @@ function Techniques() {
                         style={{ marginTop: 24}}
                         size="small"
                         onChange={handleChange}
+                        pagination={{
+                            current: currentPage,
+                            pageSize: 10
+                        }}
                         onRow={() => ({
                             style: { fontSize: 15}
                         })}

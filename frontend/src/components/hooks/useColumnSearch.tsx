@@ -3,6 +3,7 @@ import { SearchOutlined } from "@ant-design/icons";
 import { Button, Input, Space, type InputRef, type TableColumnType } from "antd";
 import type { FilterDropdownProps } from "antd/es/table/interface";
 import Highlighter from "react-highlight-words";
+import type { FilterValue } from "antd/es/table/interface";
 
 export function useColumnSearch<T extends object>() {
     const [searchText, setSearchText] = useState("");
@@ -27,8 +28,10 @@ export function useColumnSearch<T extends object>() {
     };
 
     const getColumnSearchProps = (
-        dataIndex: keyof T | string
+        dataIndex: keyof T | string,
+        filteredValue: FilterValue | null = null
     ): TableColumnType<T> => ({
+        filteredValue,
         filterDropdown: ({
             setSelectedKeys,
             selectedKeys,
