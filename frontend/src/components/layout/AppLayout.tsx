@@ -43,7 +43,14 @@ function AppLayout() {
     };
 
     return (
-        <Layout style={{minHeight: "100vh",width: "100%",minWidth: 0,}}>
+        <Layout 
+            style={{
+                minHeight: "100vh",
+                width: "100%",
+                minWidth: 0,
+            }}
+        
+        >
             <Sider
                 width={200}
                 breakpoint="lg"
@@ -76,7 +83,8 @@ function AppLayout() {
                 style={{
                     flex: 1,
                     minWidth: 0,
-                    width: "100%",
+                    minHeight: 0,
+                    // width: "100%",
                 }}
             >
                 <Header
@@ -99,6 +107,7 @@ function AppLayout() {
                         background: "#5a6d97",
                         flex: 1,
                         minWidth: 0,
+                        minHeight: 0,
                         padding: 5,
                     }}
                 >
@@ -109,8 +118,13 @@ function AppLayout() {
                             borderRadius: 24,
                             width: "100%",
                             minWidth: 0,
+                            minHeight: 0,
                             flex: 1,
-                            overflowX: "auto",
+                            display: "flex",
+                            flexDirection: "column",
+                            overflow: "hidden",
+                            boxSizing: "border-box"
+                            // overflowX: "auto",
                         }}
                     >
                         <Outlet />
