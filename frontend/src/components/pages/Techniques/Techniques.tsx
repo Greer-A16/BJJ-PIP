@@ -9,16 +9,10 @@ import { useColumnSearch } from "../../hooks/useColumnSearch";
 type OnChange = NonNullable<TableProps<Technique>['onChange']>;
 type Filters = Parameters<OnChange>[1];
 
-type GetSingle<T> = T extends (infer U)[] ? U : never;
-type Sorts = GetSingle<Parameters<OnChange>[2]>;
-
 function Techniques() {
     const [ techniques, setTechniques ] = useState<Technique[]>([]);
     const [ loading, setLoading ] = useState(true);
     const [filteredInfo, setFilteredInfo] = useState<Filters>({});
-    const [sortedInfo, setSortedInfo] = useState<Sorts>({});
-
-
     const { getColumnSearchProps } = useColumnSearch<Technique>();
     const navigate = useNavigate();
     useEffect(() => {
@@ -37,9 +31,8 @@ function Techniques() {
     }, [])
 
     const handleChange: OnChange = (pagination, filters, sorter) => {
-        console.log('Various parameters', pagination, filters, sorter);
+        console.log("Various parameters", pagination, filters, sorter);
         setFilteredInfo(filters);
-        setSortedInfo(sorter as Sorts);
     };
 
     const techniqueColumns: TableProps<Technique>["columns"] = [
@@ -52,7 +45,20 @@ function Techniques() {
         {
             title: "Type",
             dataIndex: "technique_type",
-            key: "technique_type"
+            key: "technique_type",
+            filters: [
+                { text: "Guard Off Balance", value: "Guard Off Balance"},
+                { text: "Back Take", value: "Back Take"},
+                { text: "Guard Transition", value: "Guard Transition"},
+                { text: "Sweep", value: "Sweep"},
+                { text: "Wrestle Up", value: "Wrestle Up"},
+                { text: "Pin Transition", value: "Pin Transition"},
+                { text: "Submission", value: "Submission"},
+                { text: "Pin Escape", value: "Pin Escape"},
+            ],
+            filteredValue: filteredInfo.technique_type || null,
+            onFilter: (value, record) => record.technique_type.includes(value as string),
+            ellipsis: true,
         },
         {
             title: "Attire",
@@ -74,7 +80,6 @@ function Techniques() {
 
                 return record.attire === value;
             },
-            sortOrder: sortedInfo.columnKey === 'attire' ? sortedInfo.order : null,
             ellipsis: true,
         },
         {
