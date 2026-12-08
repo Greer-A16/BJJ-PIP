@@ -1,14 +1,25 @@
 import { useEffect, useState } from "react"
 import type { Technique } from "../../../types/technique"
 import { getTechniques } from "../../../services/techniqueService";
-import { Button, Table, type TableProps } from "antd";
+import { Button, Table, type TableProps,} from "antd";
 import { useNavigate } from "react-router-dom";
 import { LoadingScreen } from "../../layout/LoadingScreen";
+import { useColumnSearch } from "../../hooks/useColumnSearch";
+
+type OnChange = NonNullable<TableProps<Technique>['onChange']>;
+type Filters = Parameters<OnChange>[1];
+
+type GetSingle<T> = T extends (infer U)[] ? U : never;
+type Sorts = GetSingle<Parameters<OnChange>[2]>;
 
 function Techniques() {
     const [ techniques, setTechniques ] = useState<Technique[]>([]);
     const [ loading, setLoading ] = useState(true);
+    const [filteredInfo, setFilteredInfo] = useState<Filters>({});
+    const [sortedInfo, setSortedInfo] = useState<Sorts>({});
 
+
+    const { getColumnSearchProps } = useColumnSearch<Technique>();
     const navigate = useNavigate();
     useEffect(() => {
         const fetchTechniques = async () => {
@@ -24,21 +35,47 @@ function Techniques() {
 
         fetchTechniques();
     }, [])
+
+    const handleChange: OnChange = (pagination, filters, sorter) => {
+        console.log('Various parameters', pagination, filters, sorter);
+        setFilteredInfo(filters);
+        setSortedInfo(sorter as Sorts);
+    };
+
     const techniqueColumns: TableProps<Technique>["columns"] = [
         {
             title: "Technique",
             dataIndex: "name",
             key: "name",
+            ...getColumnSearchProps("name")
         },
         {
             title: "Type",
             dataIndex: "technique_type",
-            key: "technique_type",
+            key: "technique_type"
         },
         {
             title: "Attire",
             dataIndex: "attire",
             key: "attire",
+            filters: [
+                { text: "No-Gi", value: "No-Gi"},
+                { text: "Gi", value: "Gi"},
+                { text: "Mixed", value: "Mixed"}
+            ],
+            filteredValue: filteredInfo.attire || null,
+            onFilter: (value, record) => {
+                if ( value === "No-Gi") {
+                    return record.attire === "No-Gi" || record.attire === "Mixed";
+                }
+                if ( value === "Gi") {
+                    return record.attire === "Gi" || record.attire === "Mixed";
+                }
+
+                return record.attire === value;
+            },
+            sortOrder: sortedInfo.columnKey === 'attire' ? sortedInfo.order : null,
+            ellipsis: true,
         },
         {
             title: "Description",
@@ -59,15 +96,16 @@ function Techniques() {
             title: "Created",
             dataIndex: "created_at",
             key: "created_at",
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB")
+            render: (date: string) =>
+                new Date(date).toLocaleDateString("en-GB")
         },
         {
             title: "Updated",
             dataIndex: "updated_at",
             key: "updated_at",
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB")
-        },
-        
+            render: (date: string) =>
+                new Date(date).toLocaleDateString("en-GB")
+        }
     ];
 
     return (
@@ -86,6 +124,7 @@ function Techniques() {
                         loading={loading}
                         style={{ marginTop: 24}}
                         size="small"
+                        onChange={handleChange}
                         onRow={() => ({
                             style: { fontSize: 15}
                         })}
