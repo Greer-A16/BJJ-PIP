@@ -1,0 +1,42 @@
+[{
+  "_id": "80a00f9f-9bfe-4ccc-87f0-775219adeac6",
+  "owner_user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Ashton Greer",
+  "address": "4 Address Lane",
+  "postcode": "BT6 6ND",
+  "access_code": "123abc",
+  "created_at": {
+    "$date": "2026-12-04T09:50:42.579Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-04T09:50:42.579Z"
+  }
+},
+{
+  "_id": "0fdfd354-7288-4128-bd97-8ac75e359836",
+  "owner_user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "New Ground JJA",
+  "address": "2-6 Union St, Belfast",
+  "postcode": "BT1 2JF",
+  "access_code": "NGJJA",
+  "created_at": {
+    "$date": "2026-12-04T10:36:55.082Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-04T10:36:55.082Z"
+  }
+},
+{
+  "_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "owner_user_id": "a2a44f22-efef-45e9-9dbf-1c46cd4266bb",
+  "name": "CJ BJJA",
+  "address": "52 Jackson Drive",
+  "postcode": "BT12 4VC",
+  "access_code": "CJBJJA",
+  "created_at": {
+    "$date": "2026-12-06T15:41:16.336Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:41:16.336Z"
+  }
+}]

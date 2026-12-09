@@ -1,0 +1,864 @@
+[{
+  "_id": {
+    "$oid": "6b115562d523ef45abbe15f4"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Sleeve",
+  "description": "Bottom De La Riva with a cross grip on the close sleeve",
+  "attire": "Gi",
+  "position_type": "Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:41:22.532Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:41:22.532Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115676d523ef45abbe15f5"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Sleeve Split",
+  "description": "Bottom De La Riva with a cross grip on the close sleeve sitting up with the legs split",
+  "attire": "Gi",
+  "position_type": "Guard Off Balance",
+  "created_at": {
+    "$date": "2026-12-03T11:45:58.442Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:45:58.442Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1156c5d523ef45abbe15f6"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Deep De La Riva Close Sleeve",
+  "description": "Bottom Deep De La Riva with a cross grip on the cross sleeve",
+  "attire": "Gi",
+  "position_type": "Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:47:17.443Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:47:17.443Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1157b6d523ef45abbe15f7"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Sitting Crab Ride",
+  "description": "Bottom seated crab ride against a standing opponent with two crab hooks and upper body grips",
+  "attire": "Gi",
+  "position_type": "Back Control Top",
+  "created_at": {
+    "$date": "2026-12-03T11:51:18.267Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:51:18.267Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1157c8d523ef45abbe15f8"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Back Control",
+  "description": "Chest to chest back connection with two hooks and a seatbelt control",
+  "attire": "Gi",
+  "position_type": "Back Control Top",
+  "created_at": {
+    "$date": "2026-12-03T11:51:36.367Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:51:36.367Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1157dcd523ef45abbe15f9"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Deep De La Riva X",
+  "description": "Bottom Deep De La Riva X guard with a close sleeve",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:51:56.670Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:51:56.670Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1157eed523ef45abbe15fa"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Side Control",
+  "description": "Top Side Control with a crossface and hip block",
+  "attire": "Mixed",
+  "position_type": "Top Pin",
+  "created_at": {
+    "$date": "2026-12-03T11:52:14.581Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:52:14.581Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1157f8d523ef45abbe15fb"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Closed Guard",
+  "description": "Bottom Closed guard with no specific grips",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:52:24.322Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:52:24.322Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115803d523ef45abbe15fc"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Double Sleeve open guard",
+  "description": "Bottom Open guard with double sleeve grips",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:52:35.157Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:52:35.157Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115810d523ef45abbe15fd"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve",
+  "description": "Bottom De La Riva with a same side grip on the far sleeve",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:52:48.197Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:52:48.197Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11581dd523ef45abbe15fe"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Modified X guard",
+  "description": "Bottom X guard with the outside foot hooking under the far knee and the top hook on the near side hip with the knee inverted instead of at the far hip",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:53:01.287Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:53:01.287Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11582cd523ef45abbe15ff"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve Split",
+  "description": "Bottom De La Riva with a same side grip on the far sleeve sitting up with the legs split",
+  "attire": "Gi",
+  "position_type": "Guard Off Balance",
+  "created_at": {
+    "$date": "2026-12-03T11:53:16.041Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:53:16.041Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11584bd523ef45abbe1600"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve Tilt",
+  "description": "Bottom De La Riva with same side grip on the far sleeve tilted to the opposite side with the DLR leg raised",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:53:47.070Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:53:47.070Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11585dd523ef45abbe1601"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Single Leg X",
+  "description": "Bottom Single Leg X with the outside foot placed on the hip, the inside shin as a frame and an overwrap over their leg",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T11:54:05.442Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:54:05.442Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115868d523ef45abbe1602"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Waiter Guard",
+  "description": "Bottom Waiter Guard with double underhooks and an X around a leg",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:54:16.829Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:54:16.829Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115872d523ef45abbe1603"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Sit Up Guard Far Sleeve",
+  "description": "Bottom Sit Up Guard with the far sleeve passed through the legs",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:54:26.888Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:54:26.888Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11587bd523ef45abbe1604"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve Combat Base",
+  "description": "Bottom De La Riva with the same side grip on the far sleeve with an opponent kneeling on their far leg",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:54:35.166Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:54:35.166Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11588dd523ef45abbe1605"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Single Leg Attacking",
+  "description": "Standing with the opponents leg in between your legs and arms wrapped around it",
+  "attire": "Mixed",
+  "position_type": "Wrestling",
+  "created_at": {
+    "$date": "2026-12-03T11:54:53.339Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:54:53.339Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115898d523ef45abbe1606"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Side Control Far Underhook",
+  "description": "Top side control pin with an underhook on the far arm with the hip pin arm and the opponent on their side",
+  "attire": "Mixed",
+  "position_type": "Top Pin",
+  "created_at": {
+    "$date": "2026-12-03T11:55:04.196Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:55:04.196Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1158acd523ef45abbe1607"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top North South Kimura",
+  "description": "Top North South Pin with the legs over the head and a kimura grip on an arm",
+  "attire": "Mixed",
+  "position_type": "Submission Position",
+  "created_at": {
+    "$date": "2026-12-03T11:55:24.034Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:55:24.034Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1158bfd523ef45abbe1608"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Top Kimura",
+  "description": "A shoulder lock caused by outward rotation of the shoulder using the arms in a figure 4 configuration",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T11:55:43.814Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:55:43.814Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1158ccd523ef45abbe1609"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Top Tarikoplata",
+  "description": "A shoulder lock caused by outward rotation of the shoulder using the legs",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T11:55:56.546Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:55:56.546Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1158d9d523ef45abbe160a"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Top Armbar",
+  "description": "An Ebow Lock caused by extension of the hip through the elbow",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T11:56:09.852Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:56:09.852Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1158e8d523ef45abbe160b"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Side Control",
+  "description": "Bottom Side Control with head isolated in a crossface and hip controlled by a hip block",
+  "attire": "Mixed",
+  "position_type": "Bottom Pin",
+  "created_at": {
+    "$date": "2026-12-03T11:56:24.612Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:56:24.612Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1158f6d523ef45abbe160c"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Side Guard",
+  "description": "Bottom Side guard with frames along the shoulder line and the inside knee along their hip line",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:56:38.390Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:56:38.390Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115904d523ef45abbe160d"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Defending Arm Triangle",
+  "description": "Bottom Submission Hold with the opponent isolating the head and the arm and creating pressure on the corroded arteries",
+  "attire": "Mixed",
+  "position_type": "Defending Submission",
+  "created_at": {
+    "$date": "2026-12-03T11:56:52.329Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:56:52.329Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11591ad523ef45abbe160e"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Turtle",
+  "description": "Bottom pin position where you are on your elbows and knees with your opponent behind your elbows",
+  "attire": "Gi",
+  "position_type": "Bottom Pin",
+  "created_at": {
+    "$date": "2026-12-03T11:57:14.678Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:57:14.678Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11592ad523ef45abbe160f"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Turtle",
+  "description": "Top pin position where your opponent is on their elbows and knees and you are behind their elbows controlling them at their hip",
+  "attire": "Mixed",
+  "position_type": "Top Pin",
+  "created_at": {
+    "$date": "2026-12-03T11:57:30.155Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:57:30.155Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11593ad523ef45abbe1610"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Open Guard",
+  "description": "Bottom guard position against a standing opponent with no grips",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:57:46.972Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:57:46.972Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115954d523ef45abbe1611"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Shin To Shin",
+  "description": "Bottom Guard position against a standing opponent with your shin across their shin with your foot on the inside of their foot",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T11:58:12.383Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:58:12.383Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115963d523ef45abbe1612"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Seated Single Leg X",
+  "description": "Bottom SLX Leg entanglement position where both opponents have their hips on the ground",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T11:58:27.812Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:58:27.812Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115979d523ef45abbe1613"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Straight Footlock",
+  "description": "A foot lock caused by the extension of the foot",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T11:58:49.049Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:58:49.049Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11598ad523ef45abbe1614"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Outside Ashi",
+  "description": "Bottom Guard position against a standing opponent with both legs on the outside of a hip with the opponents foot in your hip",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T11:59:06.136Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:59:06.136Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115997d523ef45abbe1615"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Standing 50/50",
+  "description": "Bottom Guard position where both opponents are interhooking their legs.",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T11:59:19.362Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:59:19.362Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1159a4d523ef45abbe1616"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Seated 50/50",
+  "description": "A leg entanglement with equal positional weighting",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T11:59:32.118Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:59:32.118Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1159afd523ef45abbe1617"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Kneeling 50/50",
+  "description": "Bottom Guard position where both opponents are interhooking their legs and your opponent is on a knee",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T11:59:43.563Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:59:43.563Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1159bdd523ef45abbe1618"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Woj Lock",
+  "description": "A foot lock caused by the extension of the foot",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T11:59:57.370Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T11:59:57.370Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1159dcd523ef45abbe1619"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Backside 50/50",
+  "description": "Bottom Guard position ",
+  "attire": "Mixed",
+  "position_type": "Bottom Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T12:00:28.044Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:00:28.044Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1159eed523ef45abbe161a"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Inside Heel Hook",
+  "description": "A rotational foot lock that attacks the ligiaments in the knee by rotating the heel outward ",
+  "attire": "No-Gi",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T12:00:46.529Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:00:46.529Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1159f9d523ef45abbe161b"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Kneeling 50/50",
+  "description": "Top Guard position where both opponents are interhooking their legs and your opponent is seated",
+  "attire": "Mixed",
+  "position_type": "Top Leg Entanglement",
+  "created_at": {
+    "$date": "2026-12-03T12:00:57.928Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:00:57.928Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a0dd523ef45abbe161c"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Underhook De La Riva",
+  "description": "Bottom Deep De La Riva guard with an underhook instead of the pant grip",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T12:01:17.243Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:01:17.243Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a1bd523ef45abbe161d"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Standing K Guard",
+  "description": "Bottom Guard position with the foot on the outsude of the hip and the same side knee inverted",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T12:01:31.893Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:01:31.893Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a28d523ef45abbe161e"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Matrix",
+  "description": "Bottom Back Take position where the outside leg is thrown over the entangled leg",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T12:01:44.046Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:01:44.046Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a33d523ef45abbe161f"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Bottom Triangle",
+  "description": "A choke applied by trapping the head and an arm with your legs in a figure 4 configuration, with the lock of the legs over the shoulder",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T12:01:55.108Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:01:55.108Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a3fd523ef45abbe1620"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Overhook Closed Guard",
+  "description": "Bottom Closed Guard with an overhook on one of the arms",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-03T12:02:07.353Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:02:07.353Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a48d523ef45abbe1621"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Bottom Armbar",
+  "description": "An Ebow Lock caused by extension of the hip through the elbow",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T12:02:16.170Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:02:16.170Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a50d523ef45abbe1622"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Mount",
+  "description": "Top Pin position where you are directly on top of your opponent",
+  "attire": "Mixed",
+  "position_type": "Top Pin",
+  "created_at": {
+    "$date": "2026-12-03T12:02:24.907Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:02:24.907Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a5ad523ef45abbe1623"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Bottom Kimura",
+  "description": "A shoulder lock caused by outward rotation of the shoulder using the arms in a figure 4 configuration",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T12:02:34.324Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:02:34.324Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b115a62d523ef45abbe1624"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Bottom Guillotine",
+  "description": "A choke applied by overwrapping around the neck from the front and restricting the airflow",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-03T12:02:42.806Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-03T12:02:42.806Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1682f58e590b4b03d959f6"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Deep Half Inside Shin",
+  "description": "Bottom Deep Half with the opponents leg on top of your onside leg. Make sure to be on your side as much as possible to prevent underhooks",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-07T09:57:09.419Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T09:57:09.419Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1683418e590b4b03d959f7"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Side Truck",
+  "description": "Side truck attacking the back",
+  "attire": "Mixed",
+  "position_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-07T09:58:25.380Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T09:58:25.380Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1683588e590b4b03d959f8"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Truck",
+  "description": "Bottom truck attacking the back",
+  "attire": "Mixed",
+  "position_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-07T09:58:48.742Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T09:58:48.742Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b16946f8e590b4b03d95a03"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Side Scissor",
+  "description": "Bottom Closed Guard with the opponents arm being pushed across their body and being at an angle of them",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-07T11:11:43.102Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T11:11:43.102Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b169a9a8e590b4b03d95a08"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Open Guard",
+  "description": "Top player standing with opponent on bottom",
+  "attire": "Mixed",
+  "position_type": "Top Guard",
+  "created_at": {
+    "$date": "2026-12-07T11:38:02.640Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-07T11:38:02.640Z"
+  }
+}]

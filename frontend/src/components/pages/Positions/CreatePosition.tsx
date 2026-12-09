@@ -1,6 +1,7 @@
-import { Button, Col, Form, Input, message, Row } from "antd";
+import { Button, Col, Form, Input, message, Row, Select } from "antd";
 import { createPosition } from "../../../services/positionService";
 import { useNavigate } from "react-router-dom";
+import type { Position } from "../../../types/position";
 
 
 function CreatePosition() {
@@ -9,7 +10,7 @@ function CreatePosition() {
     
     const navigate = useNavigate();
     
-    const handleCreatePosition = async (values: any) => {
+    const handleCreatePosition = async (values: Position) => {
         try {
             const newPosition = await createPosition(values);
 
@@ -86,8 +87,13 @@ function CreatePosition() {
                                         label="Attire"
                                         rules={[{ required: true}]}
                                     >
-                                        <Input
-                                            placeholder="Position Attire"
+                                        <Select
+                                            placeholder="Select Attire"
+                                            options={[
+                                                { label: "Gi", value: "Gi"},
+                                                { label: "No-Gi", value: "No-Gi"},
+                                                { label: "Mixed", value: "Mixed"},
+                                            ]}
                                         />
                                     </Form.Item>
                                 </Col>
@@ -99,8 +105,22 @@ function CreatePosition() {
                                         label="Position Type"
                                         rules={[{ required: true}]}
                                     >
-                                        <Input
-                                            placeholder="Position Type"
+                                        <Select
+                                            placeholder="Select Type"
+                                            options={[
+                                                { label: "Bottom Guard", value: "Bottom Guard"},
+                                                { label: "Guard Off Balance", value: "Guard Off Balance"},
+                                                { label: "Back Control Top", value: "Back Control Top"},
+                                                { label: "Top Pin", value: "Top Pin"},
+                                                { label: "Top Guard", value: "Top Guard"},
+                                                { label: "Bottom Pin", value: "Bottom Pin"},
+                                                { label: "Bottom Leg Entanglement", value: "Bottom Leg Entanglement"},
+                                                { label: "Wrestling", value: "Wrestling"},
+                                                { label: "Submission Position", value: "Submission Position"},
+                                                { label: "Submission Hold", value: "Submission Hold"},
+                                                { label: "Defending Subsmission", value: "Defending Subsmission"},
+                                                { label: "Top Leg Entanglement", value: "Top Leg Entanglement"},
+                                            ]}
                                         />
                                     </Form.Item>
                                 </Col>
