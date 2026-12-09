@@ -1,0 +1,114 @@
+[{
+  "_id": {
+    "$oid": "6b1594802b5fe27a3ef944ce"
+  },
+  "user_id": "4be113d0-d216-488f-8715-39bcdcb50963",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "approved",
+  "requested_at": {
+    "$date": "2026-12-06T16:59:44.434Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T17:50:03.442Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15aeee394b3a63de60ce0e"
+  },
+  "user_id": "bbcb00de-cfed-47c5-a32f-ab5df7ce9320",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "approved",
+  "requested_at": {
+    "$date": "2026-12-06T18:52:30.981Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:11:41.966Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15af03394b3a63de60ce10"
+  },
+  "user_id": "c3629a41-494c-42c8-970c-448f99b48a57",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "approved",
+  "requested_at": {
+    "$date": "2026-12-06T18:52:51.379Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:10:23.908Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15af17394b3a63de60ce12"
+  },
+  "user_id": "63d35a15-f401-4691-8ea1-21ab9c9158f8",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "pending",
+  "requested_at": {
+    "$date": "2026-12-06T18:53:11.438Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15af27394b3a63de60ce14"
+  },
+  "user_id": "16c1dcbc-3d01-4079-9786-94d0150b19a1",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "pending",
+  "requested_at": {
+    "$date": "2026-12-06T18:53:27.818Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15af34394b3a63de60ce16"
+  },
+  "user_id": "09758a3a-bcc6-4ed8-a2a5-66600922e081",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "pending",
+  "requested_at": {
+    "$date": "2026-12-06T18:53:40.056Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15af44394b3a63de60ce18"
+  },
+  "user_id": "5f0eb27a-dde4-4f43-b82a-0415a49f8e46",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "pending",
+  "requested_at": {
+    "$date": "2026-12-06T18:53:56.719Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15af51394b3a63de60ce1a"
+  },
+  "user_id": "9d8e5d0e-f036-4383-b06a-4ed669d67e64",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "approved",
+  "requested_at": {
+    "$date": "2026-12-06T18:54:09.986Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:10:51.078Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b15b52c75a01ef80af0a149"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "gym_id": "c173bcc0-c812-425c-93a2-9ca0d1429c9d",
+  "status": "approved",
+  "requested_at": {
+    "$date": "2026-12-06T19:19:08.804Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T19:19:28.506Z"
+  }
+}]

@@ -1,0 +1,280 @@
+[{
+  "_id": "57f1a5d0-87c8-4b55-8bf0-45a992eebc4a",
+  "email": "testing-user@bjjpip.co.uk",
+  "username": "testing_user123",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJEsxSG9lSkxFbEdMQm9nUmRqajYvc09FbjUuZm90cC9VNldpMUVJWkNNMC9Va09kdjhzaGEu",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Testing",
+  "last_name": "User",
+  "dob": "20/08/2004",
+  "belt_rank": "White",
+  "stripe_no": "2",
+  "profile_img_path": "",
+  "created_at": "2026-11-19T21:16:06.000Z",
+  "updated_at": "2026-11-19T21:16:06.000Z"
+},
+{
+  "_id": "fdd2f4029d6cefc01dfaef44",
+  "email": "homer@springfield.net",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJFdNZzZsVGU2MVZOMElZaVJyV1dodHVmbEFncWI3S2U5VjUwSjBVdGxUS3MyZ1VQNVkwNmdP",
+      "subType": "00"
+    }
+  },
+  "username": "ashtongreer",
+  "first_name": "Ashton",
+  "last_name": "Greer",
+  "dob": "20/08/202",
+  "belt_rank": "Blue",
+  "stripe_no": 2,
+  "profile_img_path": "",
+  "admin": false,
+  "created_at": "2026-12-02T19:04:15.000Z",
+  "updated_at": "2026-12-02T19:04:15.000Z"
+},
+{
+  "_id": "4be113d0-d216-488f-8715-39bcdcb50963",
+  "email": "john.smith@example.com",
+  "username": "johnsmith",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJFVtV0YzWnNxY1ZNT1N4S3BkNFlSLk9YQ1Ixd0hjU0JURXhTSlJ6aU9ETC9NS1duSG9FRzZ1",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "John",
+  "last_name": "Smith",
+  "dob": "1992-04-15",
+  "belt_rank": "White",
+  "stripe_no": "2",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:27:27.786Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:27:27.786Z"
+  }
+},
+{
+  "_id": "79a3f050-b8ec-4d4d-a72f-68a387d7d35b",
+  "email": "sarah.jones@example.com",
+  "username": "jsones",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJFNLSTVJMi8zTm1JbHhrQzlQQjFxbXViMVpLY2dVWkJwTDN3ekcwMDVwTlZ3SEpkUGM1b0VP",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Sarah",
+  "last_name": "Jones",
+  "dob": "1990-08-22",
+  "belt_rank": "Blue",
+  "stripe_no": "1",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:28:40.101Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:28:40.101Z"
+  }
+},
+{
+  "_id": "9d8e5d0e-f036-4383-b06a-4ed669d67e64",
+  "email": "michael.brown@example.com",
+  "username": "mbrown",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJGhIS3BHVGRRenVQb3VZUmtlWUQuZy5ubHFyeTZrdE14c1M3T3FYQmloNzRHVFlpTE1wRXRh",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Michael",
+  "last_name": "Brown",
+  "dob": "1988-11-10",
+  "belt_rank": "Purple",
+  "stripe_no": "3",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:29:21.042Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:29:21.042Z"
+  }
+},
+{
+  "_id": "5f0eb27a-dde4-4f43-b82a-0415a49f8e46",
+  "email": "emma.wilson@example.com",
+  "username": "ewilson",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJENjNy5QdTZIZ2ptcXVvTmhnM3pmQS5lUjJYRXl1ajZBLmYwb2EvRTgzQUlBRFVHYWd6YUxl",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Emma",
+  "last_name": "Wilson",
+  "dob": "1995-06-03",
+  "belt_rank": "White",
+  "stripe_no": "0",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:30:10.226Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:30:10.226Z"
+  }
+},
+{
+  "_id": "09758a3a-bcc6-4ed8-a2a5-66600922e081",
+  "email": "david.taylor@example.com",
+  "username": "dtaylor",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJFRZVDNKOTJnTENFMHVuT1Rzdy9BRWVtU3hoLlhwcTJVYW5uWU9zejl4ZXd5Wmp1dFc5RWdD",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "David",
+  "last_name": "Taylor",
+  "dob": "1985-01-27",
+  "belt_rank": "Brown",
+  "stripe_no": "2",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:32:15.760Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:32:15.760Z"
+  }
+},
+{
+  "_id": "16c1dcbc-3d01-4079-9786-94d0150b19a1",
+  "email": "olivia.thomas@example.com",
+  "username": "othomas",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJGpJUjN2OFN3dG9vN3FZSkZVVWd1ck8yN0s5U2o0T1A4bjQxcXovWENDbEJIOTljUkRYS0Fl",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Olivia",
+  "last_name": "Thomas",
+  "dob": "1998-09-14",
+  "belt_rank": "Blue",
+  "stripe_no": "4",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:33:19.850Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:33:19.850Z"
+  }
+},
+{
+  "_id": "63d35a15-f401-4691-8ea1-21ab9c9158f8",
+  "email": "james.miller@example.com",
+  "username": "jmiller",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJFd5VExPOXNaaGJtZVA1SUEuQTlmMGVpYjU2YVQ1cjJLRll3d2hmWDlhV3dDcE5aUUV2bU1p",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "James",
+  "last_name": "Miller",
+  "dob": "1991-12-08",
+  "belt_rank": "Purple",
+  "stripe_no": "1",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:34:04.539Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:34:04.539Z"
+  }
+},
+{
+  "_id": "c3629a41-494c-42c8-970c-448f99b48a57",
+  "email": "charlotte.moore@example.com",
+  "username": "cmoore",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJHNrZ2ZJVGlNU3FLU2hJLlNIUWRYa3U5aUREL0dBMThzdnluUTVLaWdGSi5sQ2tkOEI0R0Jp",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Charlotte",
+  "last_name": "Moore",
+  "dob": "1996-07-19",
+  "belt_rank": "White",
+  "stripe_no": "3",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:34:49.167Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:34:49.167Z"
+  }
+},
+{
+  "_id": "bbcb00de-cfed-47c5-a32f-ab5df7ce9320",
+  "email": "daniel.anderson@example.com",
+  "username": "danderson",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJHdJc1I0MFJXcUsyM2lBUXVXT1JwQy5kaXVKTjJBMHhPSnpyVEVLSlk5dDJidk5SMkZUVTJP",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Daniel",
+  "last_name": "Anderson",
+  "dob": "1987-03-30",
+  "belt_rank": "Brown",
+  "stripe_no": "4",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:36:38.190Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:36:38.190Z"
+  }
+},
+{
+  "_id": "a2a44f22-efef-45e9-9dbf-1c46cd4266bb",
+  "email": "colin.jackson@example.com",
+  "username": "cjackson",
+  "password_hash": {
+    "$binary": {
+      "base64": "JDJiJDEyJHZsYUtubUZ1NEVyZXV5YlJ0RW5JdXVXVklzbHh3Rjk3dS8uLmdOamx6Yk1JbEtaUDFuU21D",
+      "subType": "00"
+    }
+  },
+  "admin": false,
+  "first_name": "Colin",
+  "last_name": "Jackson",
+  "dob": "1994-05-12",
+  "belt_rank": "Black",
+  "stripe_no": "2",
+  "profile_img_path": "/assets/images/default_pfp.png",
+  "created_at": {
+    "$date": "2026-12-06T15:37:50.243Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-06T15:37:50.243Z"
+  }
+}]

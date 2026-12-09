@@ -4,6 +4,7 @@ import { getPositions } from "../../../services/positionService";
 import { useEffect, useState } from "react";
 import type { Position } from "../../../types/position";
 import { useNavigate } from "react-router-dom";
+import type { Technique } from "../../../types/technique";
 
 
 function CreateTechnique() {
@@ -13,7 +14,7 @@ function CreateTechnique() {
     const [selectedPositionId, setSelectedPositionId] = useState<string | null>(null);
     
     const navigate = useNavigate();
-    const handleCreateTechnique = async (values: any) => {
+    const handleCreateTechnique = async (values: Technique) => {
         console.log(values)
         try {
             const newTechnique = await createTechnique(values);
@@ -24,6 +25,8 @@ function CreateTechnique() {
         } catch (error) {
             console.error(error);
             message.error("Failed to create technique");
+        } finally {
+            navigate("/techniques")
         }
     };
     
@@ -88,6 +91,14 @@ function CreateTechnique() {
                                         rules={[{ required: true }]}
                                     >
                                         <Select
+                                            showSearch
+                                            optionFilterProp="label"
+                                            placeholder="Select a position"
+                                            style={{ width: "100%" }}
+                                            value={selectedPositionId}
+                                            onChange={(value) =>
+                                                setSelectedPositionId(value)
+                                            }
                                             options={existingPositions.map(position => ({
                                                 label: position.name,
                                                 value: position._id
@@ -122,12 +133,18 @@ function CreateTechnique() {
                                 <Col xs={24} md={12}>
                                     
                                     <Form.Item
-                                        name={"attire"}
+                                        name="attire"
                                         label="Attire"
                                         rules={[{ required: true}]}
                                     >
-                                        <Input
-                                            placeholder="Technique Attire"
+                                        <Select
+                                            placeholder="Select Attire"
+                                            options={[
+                                                { label: "Gi", value: "Gi"},
+                                                { label: "No-Gi", value: "No-Gi"},
+                                                { label: "Mixed", value: "Mixed"},
+                                            ]}
+                                        
                                         />
                                     </Form.Item>
                                 </Col>
@@ -137,8 +154,18 @@ function CreateTechnique() {
                                         label="Technique Type"
                                         rules={[{ required: true}]}
                                     >
-                                        <Input
-                                            placeholder="Technique Type"
+                                        <Select
+                                            placeholder="Select Attire"
+                                            options={[
+                                                { label: "Guard Off Balance", value: "Guard Off Balance"},
+                                                { label: "Back Take", value: "Back Take"},
+                                                { label: "Guard Transition", value: "Guard Transition"},
+                                                { label: "Sweep", value: "Sweep"},
+                                                { label: "Wrestle Up", value: "Wrestle Up"},
+                                                { label: "Pin Transition", value: "Pin Transition"},
+                                                { label: "Submission", value: "Submission"},
+                                                { label: "Pin Escape", value: "Pin Escape"},
+                                            ]}
                                         />
                                     </Form.Item>
                                 </Col>
