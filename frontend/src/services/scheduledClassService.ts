@@ -58,3 +58,24 @@ export async function createScheduledClass(classData: CreateScheduledClass) {
 
     return response.json();
 }
+
+export async function getScheduledClasses(gym_id: string, year: number, month: number) {
+    const token = getToken();
+    const response = await fetch(
+        `${API_URL}/gym/${gym_id}/scheduled_classes?year=${year}&month=${month}`,
+        {
+            method: "GET",
+            headers: {
+                "x-access-token": token || ""
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Failed to load calendar classes"
+        );
+    }
+
+    return response.json();
+}

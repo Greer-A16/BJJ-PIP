@@ -105,7 +105,7 @@ function App() {
             element={<MyClasses />}
           />
           <Route
-            path='/register-classes'
+            path='/gym/:gym_id/register-classes'
             element={<RegisterClasses />}
           />
           <Route

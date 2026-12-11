@@ -62,7 +62,7 @@ function ViewGym () {
                                     <Row gutter={16}>
                                         <Col>
                                             <Button
-                                                onClick={() => navigate("/register-classes")}
+                                                onClick={() => navigate(`/gym/${gym_id}/register-classes`)}
                                             >
                                                 See Gym Classes
                                             </Button>

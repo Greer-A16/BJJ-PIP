@@ -16,3 +16,19 @@ export interface CreateScheduledClass {
 
     days_of_week: number[];
 }
+
+export interface CalendarClass {
+    scheduled_class_id: string;
+    name: string;
+    description: string;
+    start_time: string;
+    duration_minutes: number;
+    coach_id: string;
+    capacity: number;
+    class_type: string;
+    attire: string;
+}
+
+export interface CalendarResponse {
+    [date: string]: CalendarClass[];
+}

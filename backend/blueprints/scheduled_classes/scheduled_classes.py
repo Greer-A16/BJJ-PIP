@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from bson import ObjectId
 from flask import Blueprint, g, jsonify, make_response, request
@@ -109,3 +109,79 @@ def create_scheduled_class():
         }),
         201
     )
+
+@scheduled_classes_bp.route("/api/v1.0/gym/<string:gym_id>/scheduled_classes",methods=["GET"])
+@jwt_required
+def getScheduledClasses(gym_id):
+
+    year = int(request.args.get("year"))
+    month = int(request.args.get("month"))
+
+    start_of_month = datetime(year, month, 1)
+
+    if month == 12:
+        end_of_month = datetime(year + 1, 1, 1)
+    else:
+        end_of_month = datetime(year, month + 1, 1)
+
+    classes = list(
+        scheduled_classes.find({
+            "gym_id": gym_id
+        })
+    )
+
+    print("classes found:", len(classes))
+    print(list(scheduled_classes.find()))
+    print("gym_id:", gym_id)
+    print("classes found:", len(classes))
+    print(classes)
+
+    result = {}
+
+    for scheduled_class in classes:
+
+        schedule_start = datetime.strptime(
+            scheduled_class["start_date"],
+            "%Y-%m-%d"
+        )
+
+        schedule_end = datetime.strptime(
+            scheduled_class["end_date"],
+            "%Y-%m-%d"
+        )
+
+        current = max(schedule_start, start_of_month)
+
+        while current < min(schedule_end, end_of_month):
+
+            weekday = current.isoweekday()
+
+            if weekday in scheduled_class["days_of_week"]:
+
+                date_key = current.strftime("%Y-%m-%d")
+
+                if date_key not in result:
+                    result[date_key] = []
+
+                result[date_key].append({
+                    "scheduled_class_id": str(
+                        scheduled_class["_id"]
+                    ),
+                    "name": scheduled_class["name"],
+                    "description": scheduled_class["description"],
+                    "start_time": scheduled_class["start_time"],
+                    "duration_minutes":
+                        scheduled_class["duration_minutes"],
+                    "coach_id":
+                        scheduled_class["coach_id"],
+                    "capacity":
+                        scheduled_class["capacity"],
+                    "class_type":
+                        scheduled_class["class_type"],
+                    "attire":
+                        scheduled_class["attire"]
+                })
+
+            current += timedelta(days=1)
+
+    return jsonify(result), 200
