@@ -79,3 +79,21 @@ export async function getScheduledClasses(gym_id: string, year: number, month: n
 
     return response.json();
 }
+
+export async function getScheduledClassInstance(
+    scheduledClassId: string,
+    sessionDate: string
+) {
+
+    const response = await fetch(
+        `${API_URL}/scheduled_classes/${scheduledClassId}/instance?date=${sessionDate}`
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Failed to load class"
+        );
+    }
+
+    return response.json();
+}

@@ -32,3 +32,16 @@ export interface CalendarClass {
 export interface CalendarResponse {
     [date: string]: CalendarClass[];
 }
+
+export interface ScheduledClassInstance {
+    scheduled_class_id: string;
+    session_date: string;
+    name: string;
+    description: string;
+    coach_id: string;
+    start_time: string;
+    duration_minutes: number;
+    capacity: number;
+    class_type: string;
+    attire: string;
+}

@@ -21,6 +21,7 @@ import Network from './components/pages/Network/Network';
 import MyClasses from './components/pages/Classes/MyClasses';
 import RegisterClasses from './components/pages/Classes/RegisterClasses';
 import ScheduleClass from './components/pages/Classes/ScheduleClass';
+import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
 
 function App() {
 
@@ -111,6 +112,10 @@ function App() {
           <Route
             path='/gym/:gym_id/schedule-classes'
             element={<ScheduleClass />}
+          />
+          <Route
+            path='/gym/:gym_id/class/:scheduled_class_id/date/:session_date'
+            element={<ViewScheduledClassInstance />}
           />
           
         </Route>

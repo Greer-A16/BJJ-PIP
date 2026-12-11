@@ -179,3 +179,41 @@ def getScheduledClasses(gym_id):
             current += timedelta(days=1)
 
     return jsonify(result), 200
+
+@scheduled_classes_bp.route(
+    "/api/v1.0/scheduled_classes/<string:scheduled_class_id>/instance",
+    methods=["GET"]
+)
+def getScheduledClassInstance(scheduled_class_id):
+
+    session_date = request.args.get("date")
+
+    scheduled_class = scheduled_classes.find_one({
+        "_id": ObjectId(scheduled_class_id)
+    })
+
+    if scheduled_class is None:
+        return make_response(
+            jsonify({"error": "Class not found"}),
+            404
+        )
+
+    return make_response(
+        jsonify({
+            "scheduled_class_id": str(scheduled_class["_id"]),
+            "session_date": session_date,
+            "name": scheduled_class["name"],
+            "description": scheduled_class["description"],
+            "coach_id": scheduled_class["coach_id"],
+            "start_time": scheduled_class["start_time"],
+            "duration_minutes":
+                scheduled_class["duration_minutes"],
+            "capacity":
+                scheduled_class["capacity"],
+            "class_type":
+                scheduled_class["class_type"],
+            "attire":
+                scheduled_class["attire"]
+        }),
+        200
+    )

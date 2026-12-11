@@ -4,12 +4,13 @@ import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 import type { CalendarResponse } from '../../../types/scheduled_class';
 import { getScheduledClasses } from '../../../services/scheduledClassService';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 function RegisterClasses() {
     const [value, setValue] = useState(dayjs());
     const [selectedValue, setSelectedValue] = useState(dayjs());
     const [calendarData, setCalendarData] = useState<CalendarResponse>({});
+    const navigate = useNavigate();
 
     const { gym_id } = useParams();
     const onSelect = (newValue: Dayjs) => {
@@ -61,18 +62,25 @@ function RegisterClasses() {
                             c.scheduled_class_id +
                             c.start_time
                         }
+                        onClick={() =>
+                            navigate(
+                                `/gym/${gym_id}/class/${c.scheduled_class_id}/date/${key}`
+                            )
+                        }
                         style={{
                             fontSize: 10,
                             backgroundColor: "#1677ff",
                             color: "white",
                             marginBottom: 2,
                             padding: 2,
-                            borderRadius: 4
+                            borderRadius: 4,
+                            cursor: "pointer"
                         }}
                     >
                         {c.start_time} {c.name}
                     </div>
                 ))}
+
             </div>
         );
     };
