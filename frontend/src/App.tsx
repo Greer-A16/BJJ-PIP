@@ -18,6 +18,10 @@ import ViewGym from './components/pages/Gyms/ViewGym';
 import CreateAccount from './components/pages/login/CreateAccount';
 import JoinGym from './components/pages/Gyms/JoinGym';
 import Network from './components/pages/Network/Network';
+import MyClasses from './components/pages/Classes/MyClasses';
+import RegisterClasses from './components/pages/Classes/RegisterClasses';
+import ScheduleClass from './components/pages/Classes/ScheduleClass';
+import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
 
 function App() {
 
@@ -97,6 +101,23 @@ function App() {
             path='/network'
             element={<Network />}
           />
+          <Route
+            path='/my-classes'
+            element={<MyClasses />}
+          />
+          <Route
+            path='/gym/:gym_id/register-classes'
+            element={<RegisterClasses />}
+          />
+          <Route
+            path='/gym/:gym_id/schedule-classes'
+            element={<ScheduleClass />}
+          />
+          <Route
+            path='/gym/:gym_id/class/:scheduled_class_id/date/:session_date'
+            element={<ViewScheduledClassInstance />}
+          />
+          
         </Route>
       </Routes>
     </BrowserRouter>

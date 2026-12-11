@@ -159,4 +159,40 @@
   "updated_at": {
     "$date": "2026-12-07T10:05:15.027Z"
   }
+},
+{
+  "_id": {
+    "$oid": "6b17dc341d1c08c84f996434"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b17dc1c1d1c08c84f996433"
+  },
+  "technique_id": "6b1694d48e590b4b03d95a04",
+  "step_no": 1,
+  "notes": null,
+  "created_at": {
+    "$date": "2026-12-08T10:30:12.173Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T10:30:12.173Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17dc341d1c08c84f996435"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "sequence_id": {
+    "$oid": "6b17dc1c1d1c08c84f996433"
+  },
+  "technique_id": "6b1695248e590b4b03d95a05",
+  "step_no": 2,
+  "notes": null,
+  "created_at": {
+    "$date": "2026-12-08T10:30:12.209Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T10:30:12.209Z"
+  }
 }]

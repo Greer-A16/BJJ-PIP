@@ -32,6 +32,10 @@ const items: MenuProps['items'] = [
         key: '/network',
         label: "Network"
     },
+    {
+        key: '/my-classes',
+        label: "My Classes"
+    },
 ]
 function AppLayout() {
     const navigate = useNavigate();

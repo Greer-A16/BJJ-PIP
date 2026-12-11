@@ -11,11 +11,13 @@ from blueprints.sequence_steps.sequence_steps import sequence_steps_bp
 from blueprints.gym.gym import gym_bp
 from blueprints.members.members import members_bp
 from blueprints.gym_requests.gym_requests import gym_requests_bp
+from blueprints.scheduled_classes.scheduled_classes import scheduled_classes_bp
+from blueprints.class_session.class_session import class_sessions_bp
 
 app = Flask(__name__)
 CORS(
     app,
-    origins=["http://localhost:5174"],
+    origins=["http://localhost:5173"],
     allow_headers=["Content-Type", "Authorization", "x-access-token"]
 )
 app.register_blueprint(auth_bp)
@@ -28,6 +30,8 @@ app.register_blueprint(sequence_steps_bp)
 app.register_blueprint(gym_bp)
 app.register_blueprint(members_bp)
 app.register_blueprint(gym_requests_bp)
+app.register_blueprint(scheduled_classes_bp)
+app.register_blueprint(class_sessions_bp)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

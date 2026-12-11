@@ -6,7 +6,7 @@
   "name": "Bottom De La Riva Close Sleeve",
   "description": "Bottom De La Riva with a cross grip on the close sleeve",
   "attire": "Gi",
-  "position_type": "Guard",
+  "position_type": "Bottom Guard",
   "created_at": {
     "$date": "2026-12-03T11:41:22.532Z"
   },
@@ -38,7 +38,7 @@
   "name": "Bottom Deep De La Riva Close Sleeve",
   "description": "Bottom Deep De La Riva with a cross grip on the cross sleeve",
   "attire": "Gi",
-  "position_type": "Guard",
+  "position_type": "Bottom Guard",
   "created_at": {
     "$date": "2026-12-03T11:47:17.443Z"
   },
@@ -806,7 +806,7 @@
   "name": "Bottom Side Truck",
   "description": "Side truck attacking the back",
   "attire": "Mixed",
-  "position_type": "Back Take",
+  "position_type": "Back Control Top",
   "created_at": {
     "$date": "2026-12-07T09:58:25.380Z"
   },
@@ -822,7 +822,7 @@
   "name": "Bottom Truck",
   "description": "Bottom truck attacking the back",
   "attire": "Mixed",
-  "position_type": "Back Take",
+  "position_type": "Back Control Top",
   "created_at": {
     "$date": "2026-12-07T09:58:48.742Z"
   },
@@ -860,5 +860,197 @@
   },
   "updated_at": {
     "$date": "2026-12-07T11:38:02.640Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17ccea1d1c08c84f99642d"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Back Triangle",
+  "description": "Attacking a back triangle from back control",
+  "attire": "Mixed",
+  "position_type": "Submission",
+  "created_at": {
+    "$date": "2026-12-08T09:24:58.280Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T09:24:58.280Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17ed1a1d1c08c84f996437"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Half butterfly Guard",
+  "description": "Bottom Half Guard with the outside leg inserted as a butterfly hook",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-08T11:42:18.896Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T11:42:18.896Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17f0871d1c08c84f996439"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Attacking Choi Bar",
+  "description": "From the Arm Saddle, bring the elbow to the top of your hip and use this to break the arm",
+  "attire": "Mixed",
+  "position_type": "Submission Hold",
+  "created_at": {
+    "$date": "2026-12-08T11:56:55.487Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T11:56:55.487Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17f0ca1d1c08c84f99643a"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Arm Saddle",
+  "description": "Arm saddle to attack choi bar",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-08T11:58:02.246Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T11:58:02.246Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181a641d1c08c84f996441"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Collar",
+  "description": "Bottom Guard De La Riva with a grip on the close side collar with the free hand. ",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-08T14:55:32.488Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:55:32.488Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181aa71d1c08c84f996442"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Sleeve Stuffed Leg",
+  "description": "Bottom De La Riva with a grip on the close side sleeve with the free hand, and the free leg stuffed between the opponents leg. ",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-08T14:56:39.452Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:56:39.452Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181ac91d1c08c84f996443"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve Stuffed Leg",
+  "description": "Bottom De La Riva with a grip on the far side sleeve with the free hand, and the free leg stuffed between the opponents leg.",
+  "attire": "Gi",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-08T14:57:13.473Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:57:13.473Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181dca1d1c08c84f996449"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Half Guard",
+  "description": "Bottom Half Guard with a high knee shield",
+  "attire": "Mixed",
+  "position_type": "Bottom Guard",
+  "created_at": {
+    "$date": "2026-12-08T15:10:02.638Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:10:02.638Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1822541d1c08c84f99644d"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Half Guard",
+  "description": "Top Half Guard Pin",
+  "attire": "Mixed",
+  "position_type": "Top Pin",
+  "created_at": {
+    "$date": "2026-12-08T15:29:24.071Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:29:24.071Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1823131d1c08c84f99644f"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Split Squat",
+  "description": "Top Split Squat position from half guard",
+  "attire": "Mixed",
+  "position_type": "Top Pin",
+  "created_at": {
+    "$date": "2026-12-08T15:32:35.480Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:32:35.480Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1823861d1c08c84f996450"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Quarter Guard",
+  "description": "Top Guard with only the ankle being held between the opponents legs. ",
+  "attire": "Mixed",
+  "position_type": "Top Guard",
+  "created_at": {
+    "$date": "2026-12-08T15:34:30.444Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:34:30.444Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b18258d1d1c08c84f996454"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Reverse Half Guard",
+  "description": "Top pin position with a half guard configuration, but with your hips facing away from your opponents head",
+  "attire": "Mixed",
+  "position_type": "Top Guard",
+  "created_at": {
+    "$date": "2026-12-08T15:43:09.159Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:43:09.159Z"
   }
 }]

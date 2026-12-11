@@ -22,3 +22,26 @@ export const getGymMembers = async ( gym_id: any) => {
     return response.json();
 
 }
+
+export async function getMyGymInfo(gymId: string) {
+    const token = getToken();
+
+    const response = await fetch(
+        `${API_URL}/gym/${gymId}/member/me`,
+        {
+            method: "GET",
+            headers: {
+                "x-access-token": token || ""
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Failed to fetch membership"
+        );
+    }
+
+    return response.json();
+}
+

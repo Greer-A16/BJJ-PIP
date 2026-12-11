@@ -96,3 +96,33 @@ def add_member():
         }),
         201
     )
+
+@members_bp.route("/api/v1.0/gym/<string:gym_id>/member/me", methods=["GET"])
+@jwt_required
+def getMyMemberData(gym_id):
+    member = members.find_one({
+        "gym_id": gym_id,
+        "user_id": g.user_id
+    })
+
+    if member is None:
+        return make_response(
+            jsonify({"error": "Member info not found"}), 404
+        )
+
+    data_to_return = {
+        "member_id": member["_id"],
+        "gym_id": member["gym_id"],
+        "user_id": member["user_id"],
+        "role": member.get("role", "member"),
+        "coach_role": member.get("coach_role", False),
+        "owner_role": member.get("owner_role", False),
+        "joined_at": member.get("joined_at"),
+        "created_at": member.get("created_at"),
+        "updated_at": member.get("updated_at")
+    }
+
+    return make_response(
+        jsonify(data_to_return),
+        200
+    )

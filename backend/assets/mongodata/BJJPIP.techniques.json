@@ -1077,4 +1077,454 @@
   "updated_at": {
     "$date": "2026-12-07T19:20:56.827Z"
   }
+},
+{
+  "_id": {
+    "$oid": "6b17cd6e1d1c08c84f99642e"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Back Control to Back Triangle",
+  "starting_position": "6b1157c8d523ef45abbe15f8",
+  "ending_position": "6b17ccea1d1c08c84f99642d",
+  "description": "From back control, if from a four point you can underhook an arm with the cross arm, bring the far knee in between their opposite arm and head. Use this to roll them over their head. Take your foot out as a hook and place it on their hip. Use this to push yourself back and lock up the rear triangle",
+  "attire": "Mixed",
+  "technique_type": "Submission",
+  "created_at": {
+    "$date": "2026-12-08T09:27:10.971Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T09:27:10.971Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17d0e71d1c08c84f99642f"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Waiter Guard Sweep",
+  "starting_position": "6b115868d523ef45abbe1602",
+  "ending_position": "6b169a9a8e590b4b03d95a08",
+  "description": "From the waiter guard, if you can tip your opponent back, keep holding both underhooks and come up to the open guard",
+  "attire": "Mixed",
+  "technique_type": "Sweep",
+  "created_at": {
+    "$date": "2026-12-08T09:41:59.795Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T09:41:59.795Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17d1471d1c08c84f996430"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Waiter Guard Back Take",
+  "starting_position": "6b115868d523ef45abbe1602",
+  "ending_position": "6b1157b6d523ef45abbe15f7",
+  "description": "From the waiter guard, if you cannot tilt your opponent backwards, tilt them forwards and come out the back and put the crab ride hooks in ",
+  "attire": "Mixed",
+  "technique_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-08T09:43:35.972Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T09:43:35.972Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17d9b01d1c08c84f996432"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Double Sleeve to De La Riva Close Sleeve",
+  "starting_position": "6b115803d523ef45abbe15fc",
+  "ending_position": "6b115562d523ef45abbe15f4",
+  "description": "From open Guard, release one sleeve and double up on the other sleeve. Release the same side grip on the sleeve and transfer it to the bottom of the pant. ",
+  "attire": "Gi",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T10:19:28.937Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T10:19:28.937Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17ebb41d1c08c84f996436"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Matrix to Bottom Outside Ashi",
+  "starting_position": "6b115a28d523ef45abbe161e",
+  "ending_position": "6b11598ad523ef45abbe1614",
+  "description": "From bottom matrix, if you feel you will not be able to get around the outside of their legs, bring your hips back under theirs, leaving the matrix hook across their hip, and bring the outside leg to the outside of their hip and cross your legs on the outside of their hips",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T11:36:20.823Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T11:36:20.823Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17ee621d1c08c84f996438"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Butterfly Half Guard to SLX",
+  "starting_position": "6b17ed1a1d1c08c84f996437",
+  "ending_position": "6b11585dd523ef45abbe1601",
+  "description": "From Butterfly Half Guard, underhook the opponents far leg, and pull it on top of your butterfly hook foot, and use this to switch your hips and move into single leg X",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T11:47:46.529Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T11:47:46.529Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b17f1291d1c08c84f99643b"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Butterfly Half Guard to Arm Saddle",
+  "starting_position": "6b17ed1a1d1c08c84f996437",
+  "ending_position": "6b17f0ca1d1c08c84f99643a",
+  "description": "From butterfly half, if they defend the SLX entry by cross facing the head, use this to gable grip above the elbow and use this to throw the leg in front of the head into the arm saddle",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T11:59:37.454Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T11:59:37.454Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b18066b1d1c08c84f99643e"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Arm Saddle to Choi Bar",
+  "starting_position": "6b17f0ca1d1c08c84f99643a",
+  "ending_position": "6b17f0871d1c08c84f996439",
+  "description": "From the arm saddle, bring the elbow into the hip to extend and break the arm. ",
+  "attire": "Mixed",
+  "technique_type": "Submission",
+  "created_at": {
+    "$date": "2026-12-08T13:30:19.612Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T13:30:19.612Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1810831d1c08c84f99643f"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Arm Saddle to Back Control",
+  "starting_position": "6b17f0ca1d1c08c84f99643a",
+  "ending_position": "6b1157c8d523ef45abbe15f8",
+  "description": "From the arm saddle, if they connect their hands or hide it where you cannot get access to the wrist, build up height on your elbow, and remove the bottom leg. Back step over them and insert the leg as a hook on the far side. ",
+  "attire": "Mixed",
+  "technique_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-08T14:13:23.008Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:13:23.008Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1810de1d1c08c84f996440"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Arm Saddle to Triangle",
+  "starting_position": "6b17f0ca1d1c08c84f99643a",
+  "ending_position": "6b115a33d523ef45abbe161f",
+  "description": "From the arm saddle, if they have their arms connected or you cannot access the wrist or backstep into back control, if you feed your bottom foot through their arms to where you block their bicep, you can then roll over your shoulder and enter into a triangle",
+  "attire": "Mixed",
+  "technique_type": "Submission",
+  "created_at": {
+    "$date": "2026-12-08T14:14:54.184Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:14:54.184Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181b271d1c08c84f996444"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Sleeve Stuffed Leg to Close Collar",
+  "starting_position": "6b181aa71d1c08c84f996442",
+  "ending_position": "6b181a641d1c08c84f996441",
+  "description": "If the opponent stuffs your leg between theirs, switch your grip from their sleeve to their collar and use this to pull them forward and off balance them. ",
+  "attire": "Gi",
+  "technique_type": "Guard Off Balance",
+  "created_at": {
+    "$date": "2026-12-08T14:58:47.198Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:58:47.198Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181b531d1c08c84f996445"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve Stuffed Leg to Close Collar",
+  "starting_position": "6b181ac91d1c08c84f996443",
+  "ending_position": "6b181a641d1c08c84f996441",
+  "description": "If the opponent stuffs your leg between theirs, switch your grip from their sleeve to their collar and use this to pull them forward and off balance them. ",
+  "attire": "Gi",
+  "technique_type": "Guard Off Balance",
+  "created_at": {
+    "$date": "2026-12-08T14:59:31.756Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T14:59:31.756Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181bf91d1c08c84f996446"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Far Sleeve Opponent Stuffed Leg",
+  "starting_position": "6b115810d523ef45abbe15fd",
+  "ending_position": "6b181ac91d1c08c84f996443",
+  "description": "If your opponent stuffs your free leg between theirs",
+  "attire": "Gi",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:02:17.694Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:02:17.694Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181c1c1d1c08c84f996447"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Sleeve Opponent Stuffed Leg",
+  "starting_position": "6b115562d523ef45abbe15f4",
+  "ending_position": "6b181aa71d1c08c84f996442",
+  "description": "If your opponent stuffs your free leg between theirs",
+  "attire": "Gi",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:02:52.579Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:02:52.579Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181ca81d1c08c84f996448"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom De La Riva Close Collar to Bottom Triangle",
+  "starting_position": "6b181a641d1c08c84f996441",
+  "ending_position": "6b115a33d523ef45abbe161f",
+  "description": "From Bottom De La Riva with a grip on the close collar, if you off balance your opponent and they put their hands on the mat, you can take your free leg and throw it over their far arm, and bring the near side leg over their shoulder to lock up a triangle. ",
+  "attire": "Gi",
+  "technique_type": "Submission",
+  "created_at": {
+    "$date": "2026-12-08T15:05:12.438Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:05:12.438Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b181e2a1d1c08c84f99644a"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Half Guard to Half Butterfly",
+  "starting_position": "6b181dca1d1c08c84f996449",
+  "ending_position": "6b17ed1a1d1c08c84f996437",
+  "description": "From Bottom Half Guard, take the foot from the knee shield and insert it under their thigh on the same side. ",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:11:38.021Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:11:38.021Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1821281d1c08c84f99644b"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Closed Guard to Half Guard",
+  "starting_position": "6b1157f8d523ef45abbe15fb",
+  "ending_position": "6b181dca1d1c08c84f996449",
+  "description": "From Closed Guard, take one leg off the isde of your opponent and hook it around their leg to enter into half guard",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:24:24.641Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:24:24.641Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1821b41d1c08c84f99644c"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Half Guard to Closed Guard",
+  "starting_position": "6b181dca1d1c08c84f996449",
+  "ending_position": "6b1157f8d523ef45abbe15fb",
+  "description": "From bottom half guard, if there is space between the opponents arm and their side, then you can take the bottom hook out of the half guard, then you can recover to full closed guard",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:26:44.704Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:26:44.704Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1822ad1d1c08c84f99644e"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Bottom Half Guard John Wayne Sweep to Top Half Guard",
+  "starting_position": "6b181dca1d1c08c84f996449",
+  "ending_position": "6b1822541d1c08c84f99644d",
+  "description": "From bottom half guard, if you can trap the opponents outside arm, by overhook, pulling it across, or an elbow grip, off balance them the other way and as they come back, step in from of the knee so you have two posts blocked and sweep them over to half guard",
+  "attire": "Mixed",
+  "technique_type": "Sweep",
+  "created_at": {
+    "$date": "2026-12-08T15:30:53.983Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:30:53.983Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b18241c1d1c08c84f996451"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Half Guard to Split Squat",
+  "starting_position": "6b1822541d1c08c84f99644d",
+  "ending_position": "6b1823131d1c08c84f99644f",
+  "description": "From Top Half Guard, if you can free your knee from their legs, bring it on top of their legs to enter into the split squat. ",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:37:00.942Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:37:00.942Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1824b61d1c08c84f996452"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Split Squat to Quarter Guard",
+  "starting_position": "6b1823131d1c08c84f99644f",
+  "ending_position": "6b1823861d1c08c84f996450",
+  "description": "From the Top Split Squat, if you get the underhook on the top side, you can drive your knee through to the ground, so that only your foot is left trapped. ",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:39:34.217Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:39:34.217Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1825511d1c08c84f996453"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Quarter Guard to Side Control",
+  "starting_position": "6b1823861d1c08c84f996450",
+  "ending_position": "6b1157eed523ef45abbe15fa",
+  "description": "From top quarter guard, use the underhook and a cross face to keep their shoulders pinned to the mat. Use your free leg to puh their top knee up to free your ankle, and transition into side control. ",
+  "attire": "Mixed",
+  "technique_type": "Pin Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:42:09.449Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:42:09.449Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1825f31d1c08c84f996455"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Half Guard to Top Reverse Half Guard",
+  "starting_position": "6b1822541d1c08c84f99644d",
+  "ending_position": "6b18258d1d1c08c84f996454",
+  "description": "From top half guard, if you can get your outside arm to the opponents far hip, you can collapse on top of them and face towards their hips. Make sure to have your upper body and back placed close to their head / shoulders to prevent them from framing away from you.",
+  "attire": "Mixed",
+  "technique_type": "Guard Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:44:51.627Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:44:51.627Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b18266c1d1c08c84f996456"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Reverse Half Guard to Side Control",
+  "starting_position": "6b18258d1d1c08c84f996454",
+  "ending_position": "6b1157eed523ef45abbe15fa",
+  "description": "From reverse half guard, work your trapped foot towards their hips in small increments. This will make it difficult for them to use their hips to bridge into you. Once it is close. Use your top hand to frame on their far knee, and backstep with your leg into side control. ",
+  "attire": "Mixed",
+  "technique_type": "Pin Transition",
+  "created_at": {
+    "$date": "2026-12-08T15:46:52.220Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:46:52.220Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1827d11d1c08c84f996457"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Top Open Guard Knee Cut to Side Control",
+  "starting_position": "6b169a9a8e590b4b03d95a08",
+  "ending_position": "6b1157eed523ef45abbe15fa",
+  "description": "From the open guard, quicky shoot your knee over their thigh as you collect an underhook on the other side to move into side control.",
+  "attire": "Mixed",
+  "technique_type": "Guard Pass",
+  "created_at": {
+    "$date": "2026-12-08T15:52:49.018Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T15:52:49.018Z"
+  }
 }]
