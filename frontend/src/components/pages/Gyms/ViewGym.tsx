@@ -5,10 +5,12 @@ import { LoadingScreen } from "../../layout/LoadingScreen";
 import { Button, Col, Row } from "antd";
 import type { Gym } from "../../../types/gym";
 import Members from "../Members/Members";
+import { getMyGymInfo } from "../../../services/membersService";
 
 function ViewGym () {
     const [ loading, setLoading ] = useState(true);
     const [ gym, setGym] = useState<Gym | null>(null);
+    const [ memberInfo, setMemberInfo] = useState<any>(null);
 
     const navigate = useNavigate();
     const { gym_id} = useParams();
@@ -18,6 +20,9 @@ function ViewGym () {
             try {
                 const data = await getOneGym(gym_id);
                 setGym(data);
+
+                const memberData = await getMyGymInfo(gym_id!)
+                setMemberInfo(memberData)
             } catch (error) {
                 console.error(error);
             } finally {
@@ -61,6 +66,18 @@ function ViewGym () {
                                             >
                                                 See Gym Classes
                                             </Button>
+                                            {(memberInfo?.coach_role ||memberInfo?.owner_role) && (
+                                                <Button
+                                                    type="primary"
+                                                    onClick={() =>
+                                                        navigate(
+                                                            `/gym/${gym_id}/schedule-classes`
+                                                        )
+                                                    }
+                                                >
+                                                    Create Schedule
+                                                </Button>
+                                            )}
                                         </Col>
                                     </Row>
                                 </div>

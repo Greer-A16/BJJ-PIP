@@ -2,10 +2,8 @@ from datetime import datetime, timezone
 
 from bson import ObjectId
 from flask import Blueprint, g, jsonify, make_response, request
+from decorators import jwt_required
 import globals
-
-from backend.decorators import jwt_required
-
 
 scheduled_classes_bp = Blueprint("scheduled_classes_bp", __name__)
 
@@ -27,7 +25,10 @@ def create_scheduled_class():
         "end_date",
         "start_time",
         "duration_minutes",
-        "capacity"
+        "capacity",
+        "days_of_week",
+        "class_type",
+        "attire"
     ]
 
     if not all(
@@ -39,15 +40,15 @@ def create_scheduled_class():
             400
         )
 
-    gym = gyms.find_one({
-        "_id": ObjectId(request.form["gym_id"])
-    })
+    # gym = gyms.find_one({
+    #     "_id": request.form["gym_id"]
+    # })
 
-    if gym is None:
-        return make_response(
-            jsonify({"error": "Invalid gym ID"}),
-            404
-        )
+    # if gym is None:
+    #     return make_response(
+    #         jsonify({"error": "Invalid gym ID"}),
+    #         404
+    #     )
 
     now = datetime.now(timezone.utc)
 
@@ -86,6 +87,10 @@ def create_scheduled_class():
         "capacity": int(
             request.form["capacity"]
         ),
+
+        "class_type": request.form["class_type"],
+
+        "attire": request.form["attire"],
 
         "active": True,
 

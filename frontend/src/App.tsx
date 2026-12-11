@@ -20,6 +20,7 @@ import JoinGym from './components/pages/Gyms/JoinGym';
 import Network from './components/pages/Network/Network';
 import MyClasses from './components/pages/Classes/MyClasses';
 import RegisterClasses from './components/pages/Classes/RegisterClasses';
+import ScheduleClass from './components/pages/Classes/ScheduleClass';
 
 function App() {
 
@@ -107,6 +108,11 @@ function App() {
             path='/register-classes'
             element={<RegisterClasses />}
           />
+          <Route
+            path='/gym/:gym_id/schedule-classes'
+            element={<ScheduleClass />}
+          />
+          
         </Route>
       </Routes>
     </BrowserRouter>
