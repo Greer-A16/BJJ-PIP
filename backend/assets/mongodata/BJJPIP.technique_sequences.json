@@ -42,4 +42,19 @@
   "updated_at": {
     "$date": "2026-12-07T10:04:51.612Z"
   }
+},
+{
+  "_id": {
+    "$oid": "6b17dc1c1d1c08c84f996433"
+  },
+  "user_id": "fdd2f4029d6cefc01dfaef44",
+  "name": "Closed Guard to Side Scissor Back Take",
+  "description": "Closed Guard Side Scissor Back Take from John Danaher Go Further Faster Closed Guard vol 3. ",
+  "sequence_type": "Back Take",
+  "created_at": {
+    "$date": "2026-12-08T10:29:48.700Z"
+  },
+  "updated_at": {
+    "$date": "2026-12-08T10:29:48.700Z"
+  }
 }]
