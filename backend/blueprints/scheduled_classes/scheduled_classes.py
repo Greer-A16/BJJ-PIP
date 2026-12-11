@@ -130,12 +130,6 @@ def getScheduledClasses(gym_id):
         })
     )
 
-    print("classes found:", len(classes))
-    print(list(scheduled_classes.find()))
-    print("gym_id:", gym_id)
-    print("classes found:", len(classes))
-    print(classes)
-
     result = {}
 
     for scheduled_class in classes:
