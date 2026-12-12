@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { getSequences } from "../../../services/sequenceService";
 import { getSequenceSteps } from "../../../services/sequenceStepsService";
 
-import type { Sequence } from "../../../types/sequence";
-import type { SequenceSteps } from "../../../types/sequence_steps";
+import { sequenceColumns, type Sequence } from "../../../types/sequence";
+import { sequenceStepsColumns, type SequenceSteps } from "../../../types/sequence_steps";
 import { Button, message, Table } from "antd";
 import { useNavigate } from "react-router-dom";
 import { LoadingScreen } from "../../layout/LoadingScreen";
@@ -62,71 +62,6 @@ function Sequences() {
         }
     };
 
-    const sequenceColumns = [
-        {
-            title: "Name",
-            dataIndex: "name",
-            key: "name",
-        },
-        {
-            title: "Attire",
-            dataIndex: "attire",
-            key: "attire",
-        },
-        {
-            title: "Description",
-            dataIndex: "description",
-            key: "description",
-        },
-        {
-            title: "Sequence Type",
-            dataIndex: "sequence_type",
-            key: "sequence_type",
-        },
-        {
-            title: "Created",
-            dataIndex: "created_at",
-            key: "created_at",
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
-        },
-        {
-            title: "Updated",
-            dataIndex: "updated_at",
-            key: "updated_at",
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
-        },
-    ];
-
-    const sequenceStepsColumns = [
-        {
-            title: "Step",
-            dataIndex: "step_no",
-            key: "step_no",
-        },
-        {
-            title: "Technique",
-            dataIndex: "technique_name",
-            key: "technique_name",
-        },
-        {
-            title: "Notes",
-            dataIndex: "notes",
-            key: "notes",
-        },
-        {
-            title: "Created",
-            dataIndex: "created_at",
-            key: "created_at",
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
-        },
-        {
-            title: "Updated",
-            dataIndex: "updated_at",
-            key: "updated_at",
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
-        },
-    ];
-
     return (
         <>
             {loading && (
@@ -174,7 +109,6 @@ function Sequences() {
                     />
                 </>
             )}
-            
         </>
     )
 }
