@@ -1,11 +1,12 @@
 import { getToken } from "./authService";
 import type { CreateTechnique, Technique } from "../types/technique";
+import { apiClient } from "./apiService";
 const API_URL = "http://localhost:5001/api/v1.0";
 
 export async function getTechniques() {
     const token = getToken();
 
-    const response = await fetch(`${API_URL}/techniques/me`, {
+    const response = await apiClient(`${API_URL}/techniques/me`, {
         method: 'GET',
         headers: {
             "x-access-token": token || ""
@@ -22,7 +23,7 @@ export async function getTechniques() {
 export const getTrainingSessionTechniques = async (sessionId: string): Promise<Technique[]> => {
     const token = getToken();
 
-    const response = await fetch(`${API_URL}/training_sessions/${sessionId}/techniques`,
+    const response = await apiClient(`${API_URL}/training_sessions/${sessionId}/techniques`,
         {
             method: 'GET',
             headers: {
@@ -54,7 +55,7 @@ export const createTechnique = async (
     if (techniqueData.description) {
         formData.append("description", techniqueData.description);
     }
-    const response = await fetch(`${API_URL}/techniques`,
+    const response = await apiClient(`${API_URL}/techniques`,
         {
             method: 'POST',
             headers: {

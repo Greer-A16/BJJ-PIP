@@ -1,3 +1,4 @@
+import { apiClient } from "./apiService";
 import { getToken } from "./authService"
 const API_URL = "http://localhost:5001/api/v1.0";
 
@@ -5,7 +6,7 @@ const API_URL = "http://localhost:5001/api/v1.0";
 export const getGymMembers = async ( gym_id: any) => {
     const token = getToken()
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gyms/members/${gym_id}`,
         {
             method: "GET",
@@ -26,7 +27,7 @@ export const getGymMembers = async ( gym_id: any) => {
 export async function getMyGymInfo(gymId: string) {
     const token = getToken();
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gym/${gymId}/member/me`,
         {
             method: "GET",

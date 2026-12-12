@@ -1,11 +1,12 @@
 import type { CreateSequenceStep, SequenceSteps } from "../types/sequence_steps";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 const API_URL = "http://localhost:5001/api/v1.0";
 
 export const getSequenceSteps = async (sequence_id: string): Promise<SequenceSteps[]> => {
     const token = getToken();
 
-    const response = await fetch(`${API_URL}/sequence/${sequence_id}/steps`, {
+    const response = await apiClient(`${API_URL}/sequence/${sequence_id}/steps`, {
         method: 'GET',
         headers: {
             "x-access-token": token || ""
@@ -25,7 +26,7 @@ export const createSequenceStep = async (
     const token = getToken();
     const sequenceId = stepData.sequence_id
     
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/sequence_step/${sequenceId}`,
         {
             method: "POST",
@@ -47,7 +48,7 @@ export const createSequenceStep = async (
 export const getAllUserSequenceSteps = async () => {
     const token = getToken();
 
-    const response = await fetch(`${API_URL}/sequence_steps`, {
+    const response = await apiClient(`${API_URL}/sequence_steps`, {
         method: 'GET',
         headers: {
             "x-access-token": token || ""

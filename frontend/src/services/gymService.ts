@@ -1,11 +1,12 @@
 import type { CreateGym } from "../types/gym";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 const API_URL = "http://localhost:5001/api/v1.0";
 
 export const createNewGym = async ( gymData: CreateGym) => {
     const token = getToken();
     
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gym`,
         {
             method: "POST",
@@ -25,7 +26,7 @@ export const createNewGym = async ( gymData: CreateGym) => {
 export const getUserGyms = async () => {
     const token = getToken();
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gyms/me`,
         {
             method: "GET",
@@ -46,7 +47,7 @@ export const getUserGyms = async () => {
 export const getOneGym = async (gym_id: any) => {
 const token = getToken();
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gyms/${gym_id}`,
         {
             method: "GET",

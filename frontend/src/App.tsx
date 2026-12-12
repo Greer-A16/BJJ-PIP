@@ -22,6 +22,7 @@ import MyClasses from './components/pages/Classes/MyClasses';
 import RegisterClasses from './components/pages/Classes/RegisterClasses';
 import ScheduleClass from './components/pages/Classes/ScheduleClass';
 import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
+import ProtectedRoute from './components/layout/ProtectedRoute';
 
 function App() {
 
@@ -40,84 +41,86 @@ function App() {
           path='/create-account'
           element={<CreateAccount />}
         />
-        <Route element={<AppLayout/>}>
-          <Route
-            path='/dashboard'
-            element={<Dashboard />}
-          />
-          <Route
-            path='/training-sessions'
-            element={<TrainingSessions />}
-          />
-          <Route
-            path='/techniques'
-            element={<Techniques />}
-          />
-          <Route
-            path='/techniques/create'
-            element={<CreateTechnique />}
-          />
-          <Route
-            path='/positions'
-            element={<Positions />}
-          />
-          <Route
-            path='/positions/create'
-            element={<CreatePosition />}
-          />
-          <Route
-            path='/sequences'
-            element={<Sequences />}
-          />
-          <Route
-            path='/sequences/create'
-            element={<CreateSequence />}
-          />
-          <Route
-            path='/sequences/steps/create/:sequenceId'
-            element={<CreateSequenceSteps />}
-          />
-          <Route
-            path='/training-sessions/create'
-            element={<CreateTrainingSession />}
-          />
-          <Route
-            path='/my-gyms'
-            element={<MyGyms />}
-          />
-          <Route
-            path='/gym/:gym_id'
-            element={<ViewGym />}
-          />
-          <Route
-            path='/create-gym'
-            element={<CreateGym />}
-          />
-          <Route
-            path='/join-gym'
-            element={<JoinGym />}
-          />
-          <Route
-            path='/network'
-            element={<Network />}
-          />
-          <Route
-            path='/my-classes'
-            element={<MyClasses />}
-          />
-          <Route
-            path='/gym/:gym_id/register-classes'
-            element={<RegisterClasses />}
-          />
-          <Route
-            path='/gym/:gym_id/schedule-classes'
-            element={<ScheduleClass />}
-          />
-          <Route
-            path='/gym/:gym_id/class/:scheduled_class_id/date/:session_date'
-            element={<ViewScheduledClassInstance />}
-          />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<AppLayout/>}>
           
+            <Route
+              path='/dashboard'
+              element={<Dashboard />}
+            />
+            <Route
+              path='/training-sessions'
+              element={<TrainingSessions />}
+            />
+            <Route
+              path='/techniques'
+              element={<Techniques />}
+            />
+            <Route
+              path='/techniques/create'
+              element={<CreateTechnique />}
+            />
+            <Route
+              path='/positions'
+              element={<Positions />}
+            />
+            <Route
+              path='/positions/create'
+              element={<CreatePosition />}
+            />
+            <Route
+              path='/sequences'
+              element={<Sequences />}
+            />
+            <Route
+              path='/sequences/create'
+              element={<CreateSequence />}
+            />
+            <Route
+              path='/sequences/steps/create/:sequenceId'
+              element={<CreateSequenceSteps />}
+            />
+            <Route
+              path='/training-sessions/create'
+              element={<CreateTrainingSession />}
+            />
+            <Route
+              path='/my-gyms'
+              element={<MyGyms />}
+            />
+            <Route
+              path='/gym/:gym_id'
+              element={<ViewGym />}
+            />
+            <Route
+              path='/create-gym'
+              element={<CreateGym />}
+            />
+            <Route
+              path='/join-gym'
+              element={<JoinGym />}
+            />
+            <Route
+              path='/network'
+              element={<Network />}
+            />
+            <Route
+              path='/my-classes'
+              element={<MyClasses />}
+            />
+            <Route
+              path='/gym/:gym_id/register-classes'
+              element={<RegisterClasses />}
+            />
+            <Route
+              path='/gym/:gym_id/schedule-classes'
+              element={<ScheduleClass />}
+            />
+            <Route
+              path='/gym/:gym_id/class/:scheduled_class_id/date/:session_date'
+              element={<ViewScheduledClassInstance />}
+            />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

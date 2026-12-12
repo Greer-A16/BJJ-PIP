@@ -1,5 +1,6 @@
 import { getToken } from "./authService";
 import type { CreateScheduledClass } from "../types/scheduled_class";
+import { apiClient } from "./apiService";
 
 const API_URL = "http://localhost:5001/api/v1.0";
 
@@ -39,7 +40,7 @@ export async function createScheduledClass(classData: CreateScheduledClass) {
         );
     });
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/scheduled_classes`,
         {
             method: "POST",
@@ -61,7 +62,7 @@ export async function createScheduledClass(classData: CreateScheduledClass) {
 
 export async function getScheduledClasses(gym_id: string, year: number, month: number) {
     const token = getToken();
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gym/${gym_id}/scheduled_classes?year=${year}&month=${month}`,
         {
             method: "GET",
@@ -85,7 +86,7 @@ export async function getScheduledClassInstance(
     sessionDate: string
 ) {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/scheduled_classes/${scheduledClassId}/instance?date=${sessionDate}`
     );
 
