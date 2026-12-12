@@ -17,6 +17,8 @@ import bcrypt
 import jwt
 import globals
 from datetime import datetime, timezone, timedelta
+import re
+from datetime import date
 
 ## Blueprint
 auth_bp = Blueprint("auth_bp", __name__)
@@ -93,82 +95,140 @@ def create_account():
 
     ## Data required to create a new user account
     required_fields = ["email", "username", "password_hash", "first_name", "last_name", "dob", "belt_rank", "stripe_no"]
+    valid_ranks = ["White", "Blue", "Purple", "Brown", "Black"]
 
-    ## If all fields in the form are present
-    if all(field in request.form for field in required_fields):
+    def validate_account(form):
+        
+        if not all (field in form for field in required_fields):
+            return "Missing required fields"
 
-        ## Getting the current time
-        now = datetime.now(timezone.utc)
+        if any( not form[field].strip() for field in required_fields):
+            return "Fields cannot be empty"
 
-        ## Hashing the password from the form
-        password_hash = bcrypt.hashpw(request.form["password_hash"].encode("utf-8"), bcrypt.gensalt())
+        email = form["email"].strip()
+        username = form["username"].strip()
+        password = form["password_hash"]
+        belt_rank = form["belt_rank"]
+        stripe_no = int(form["stripe_no"])
+        dob = datetime.strptime(form["dob"],"%Y-%m-%d").date()
+        today = date.today()
+        age = (today.year - dob.year - ((today.month, today.day)< (dob.month, dob.day)))
 
-        ## If the email is already present
-        existing_email = users.find_one(
-            {"email": request.form["email"]}
+        if not re.match(
+            r"^[^@]+@[^@]+\.[^@]+$",
+            email
+        ):
+            return "Invalid email address"
+
+        if len(username) < 4:
+            return "Username too short"
+
+        if len(username) > 30:
+            return "Username too long"
+
+        if len(password) < 8:
+            return "Password must be at least 8 characters"
+
+        if belt_rank not in valid_ranks:
+            return "Invalid belt rank"
+
+        if stripe_no < 0 or stripe_no > 4:
+            return "Invalid stripe number"
+
+        if dob > date.today():
+            return "Date of birth cannot be in the future"
+
+        if age < 13:
+            return "User must be at least 13 years old"
+        return None
+
+    validation_error = validate_account( request.form)
+
+    if validation_error:
+        return make_response(
+            jsonify({
+                "error": validation_error
+            }),
+            400
+        )
+    ## Getting the current time
+    now = datetime.now(timezone.utc)
+
+    ## Hashing the password from the form
+    password_hash = bcrypt.hashpw(request.form["password_hash"].encode("utf-8"), bcrypt.gensalt())
+
+    ## If the email is already present
+    existing_email = users.find_one(
+        {"email": request.form["email"]}
+    )
+
+    if existing_email:
+        return make_response(
+            jsonify({"error": "Email already registered"}),
+            409
         )
 
-        if existing_email:
-            return make_response(
-                jsonify({"error": "Email already registered"}),
-                409
-            )
+    existing_username = users.find_one(
+        {"username": request.form["username"]}
+    )
 
-        existing_username = users.find_one(
-            {"username": request.form["username"]}
+    if existing_username:
+        return make_response(
+            jsonify({"error": "Username already exists"}),
+            409
         )
+    
+    email = request.form["email"].strip()
+    username = request.form["username"].strip()
+    first_name = request.form["first_name"].strip()
+    last_name = request.form["last_name"].strip()
+    
+    ## The data of the new user
+    new_user = {
 
-        if existing_username:
-            return make_response(
-                jsonify({"error": "Username already exists"}),
-                409
-            )
-        ## The data of the new user
-        new_user = {
+        ## Generates a unique ID
+        "_id": str(uuid.uuid4()),
 
-            ## Generates a unique ID
-            "_id": str(uuid.uuid4()),
+        ## The user email
+        "email": email,
 
-            ## The user email
-            "email": request.form["email"],
+        ## The username
+        "username": username,
 
-            ## The username
-            "username": request.form["username"],
+        ## The user password
+        "password_hash": password_hash,
 
-            ## The user password
-            "password_hash": password_hash,
+        ## The user admin status
+        ## False by default until changed by an existing admin
+        "admin": False,
 
-            ## The user admin status
-            ## False by default until changed by an existing admin
-            "admin": False,
+        ## The user first name
+        "first_name": first_name,
 
-            ## The user first name
-            "first_name": request.form["first_name"],
+        ## The user last name
+        "last_name": last_name,
 
-            ## The user last name
-            "last_name": request.form["last_name"],
+        ## The user date of birth
+        "dob": request.form["dob"],
 
-            ## The user date of birth
-            "dob": request.form["dob"],
+        ## The user belt rank
+        "belt_rank": request.form["belt_rank"],
 
-            ## The user belt rank
-            "belt_rank": request.form["belt_rank"],
+        ## The user number of stripes
+        "stripe_no": request.form["stripe_no"],
 
-            ## The user number of stripes
-            "stripe_no": request.form["stripe_no"],
+        ## The user local profile image path
+        "profile_img_path": request.form.get("profile_img_path", "/assets/images/default_pfp.png"),
 
-            ## The user local profile image path
-            "profile_img_path": request.form.get("profile_img_path", "/assets/images/default_pfp.png"),
+        ## Current time when the user account was created
+        "created_at": now,
+        
+        ## Current time when the user account was updated
+        "updated_at": now,
+    }
 
-            ## Current time when the user account was created
-            "created_at": now,
-            
-            ## Current time when the user account was updated
-            "updated_at": now,
-        }
+    ## New user
+    result= users.insert_one(new_user)
 
-        ## New user
-        result= users.insert_one(new_user)
-
-        ## Return the user id to the new created user
-        return make_response(jsonify({"id": str(result.inserted_id)}), 201)
+    ## Return the user id to the new created user
+    return make_response(jsonify({"id": str(result.inserted_id)}), 201)
