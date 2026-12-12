@@ -25,6 +25,9 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
 
+      - name: Coverage
+        run: pytest --cov
+
       - name: Run Backend Tests
         run: pytest
 
