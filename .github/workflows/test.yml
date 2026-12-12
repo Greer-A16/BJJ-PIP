@@ -25,11 +25,13 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
 
-      - name: Coverage
-        run: pytest --cov
 
       - name: Run Backend Tests
         run: pytest
+
+      - name: Coverage
+        run: pytest --cov
+
 
   frontend-tests:
     runs-on: ubuntu-latest
