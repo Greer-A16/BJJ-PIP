@@ -1,7 +1,7 @@
 import { getTrainingSessions } from "../../../services/trainingService";
 import { getTrainingSessionTechniques } from "../../../services/techniqueService";
 import type { TrainingSession } from "../../../types/trainingSession";
-import { techniqueColumns, type Technique } from "../../../types/technique";
+import { trainingSessionTechniqueColumns, type Technique } from "../../../types/technique";
 import { useEffect, useState } from "react";
 import { Button, message, Table } from "antd";
 import { useNavigate } from "react-router-dom";
@@ -15,7 +15,7 @@ function TrainingSessions() {
     const [ techniques, setTechniques ] = useState<Record<string, Technique[]>>({});    
     
     const navigate = useNavigate();
-    
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -67,7 +67,7 @@ function TrainingSessions() {
                         expandable={{
                             expandedRowRender: (session) => (
                                 <Table<Technique>
-                                    columns={techniqueColumns}
+                                    columns={trainingSessionTechniqueColumns}
                                     dataSource={techniques[session._id] || []}
                                     rowKey="_id"
                                     pagination={false}
