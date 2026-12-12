@@ -1,134 +1,53 @@
 import { getTrainingSessions } from "../../../services/trainingService";
 import { getTrainingSessionTechniques } from "../../../services/techniqueService";
-
 import type { TrainingSession } from "../../../types/trainingSession";
-import type { Technique } from "../../../types/technique";
+import { techniqueColumns, type Technique } from "../../../types/technique";
 import { useEffect, useState } from "react";
-import { Button, message, Table, type TableProps } from "antd";
+import { Button, message, Table } from "antd";
 import { useNavigate } from "react-router-dom";
 import { LoadingScreen } from "../../layout/LoadingScreen";
+import { trainingSessionColumns } from "../../../types/trainingSession";
 
 function TrainingSessions() {
 
     const [sessions, setSessons] = useState<TrainingSession[]>([]);
     const [ loading, setLoading ] = useState(true);
-
-    const [ techniques, setTechniques ] = useState<Record<string, Technique[]>>({});
-    const [ loadingTechniques, setLoadingTechniques ] = useState<Record<string, boolean>>({});
-    
+    const [ techniques, setTechniques ] = useState<Record<string, Technique[]>>({});    
     
     const navigate = useNavigate();
+    
     useEffect(() => {
-        const fetchSessions = async () => {
+        const fetchData = async () => {
             try {
-                const data = await getTrainingSessions();
-                setSessons(data);
+                const sessions = await getTrainingSessions();
+                setSessons(sessions);
+
+                const techniqueResults = await Promise.all(
+                    sessions.map(async (session: any) => ({
+                        sessionId: session._id,
+                        techniques: await getTrainingSessionTechniques(session._id),
+                    }))
+                );
+
+                const techniqueMap: Record<string, Technique[]> = {};
+
+                techniqueResults.forEach((result) => {
+                    techniqueMap[result.sessionId] = result.techniques;
+                });
+
+                setTechniques(techniqueMap);
+
             } catch (error) {
                 console.error(error);
+                message.error("Failed to load training sessions");
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchSessions();
+        fetchData();
     }, []);
 
-    const fetchTechniques = async (sessionId: string) => {
-
-        if (techniques[sessionId] !== undefined) {
-            return;
-        }
-
-        setLoadingTechniques(prev => ({
-            ...prev,
-            [sessionId]: true
-        }));
-
-        try {
-            const data = await getTrainingSessionTechniques(sessionId);
-
-            setTechniques(prev => ({
-                ...prev,
-                [sessionId]: data
-            }));
-
-        } catch (error) {
-            console.error(error);
-            message.error("Failed to load techniques");
-
-        } finally {
-            setLoadingTechniques(prev => ({
-                ...prev,
-                [sessionId]: false
-            }));
-        }
-    };
-
-    const columns: TableProps<TrainingSession>["columns"] = [
-        {
-            title: "Session Type",
-            dataIndex: "session_type",
-            key: "session_type",
-        },
-        {
-            title: "Date",
-            dataIndex: "session_date",
-            key: "session_date",
-            sorter: (a, b) =>
-                new Date(a.session_date).getTime() -
-                new Date(b.session_date).getTime(),
-            defaultSortOrder: "descend" as const,
-            render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
-        },
-        {
-            title: "Duration (Minutes)",
-            dataIndex: "duration_minutes",
-            key: "duration_minutes",
-        },
-        {
-            title: "Attire",
-            dataIndex: "attire",
-            key: "attire",
-        },
-        {
-            title: "Notes",
-            dataIndex: "notes",
-            key: "notes",
-        },
-    ];
-
-    const techniqueColumns: TableProps<Technique>["columns"] = [
-        {
-            title: "Technique",
-            dataIndex: "name",
-            key: "name",
-        },
-        {
-            title: "Type",
-            dataIndex: "technique_type",
-            key: "technique_type",
-        },
-        {
-            title: "Attire",
-            dataIndex: "attire",
-            key: "attire",
-        },
-        {
-            title: "Description",
-            dataIndex: "description",
-            key: "description",
-        },
-        {
-            title: "Starting Position",
-            dataIndex: "starting_position_name",
-            key: "starting_position_name",
-        },
-                {
-            title: "Ending Position",
-            dataIndex: "ending_position_name",
-            key: "ending_position_name",
-        },
-    ];
     return (
         <>
             {loading && (
@@ -139,7 +58,7 @@ function TrainingSessions() {
                     <h1>Training Sessions</h1>
 
                     <Table<TrainingSession>
-                        columns={columns}
+                        columns={trainingSessionColumns}
                         dataSource={sessions}
                         rowKey="_id"
                         loading={loading}
@@ -152,17 +71,8 @@ function TrainingSessions() {
                                     dataSource={techniques[session._id] || []}
                                     rowKey="_id"
                                     pagination={false}
-                                    loading={loadingTechniques[session._id]}
-                                    onRow={() => ({style: { fontSize: 14}})}
                                 />
                             ),
-
-                            onExpand: (expanded, session) => {
-                                if (expanded) {
-                                    fetchTechniques(session._id);
-                                }
-                            },
-
                             expandRowByClick: false
                         }}
                         footer={() => (
