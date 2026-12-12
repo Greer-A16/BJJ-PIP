@@ -15,6 +15,7 @@
     "antd": "^6.7.2",
     "antd-style": "^4.1.0",
     "dagre": "^0.8.5",
+    "jwt-decode": "^4.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-highlight-words": "^1.0.0",

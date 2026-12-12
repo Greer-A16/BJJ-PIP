@@ -13,13 +13,20 @@ def jwt_required(func):
             token = None
             if 'x-access-token' in request.headers:
                 token = request.headers['x-access-token']
+                if not token:
+                    return make_response(
+                        jsonify({"message": "Token missing"}),
+                        401
+                    )
             try:
                 data = jwt.decode(token,
                     globals.secret_key,
                     algorithms="HS256")
-            except:
-                return make_response(jsonify(
-                    {'message' : 'Token is invalid'}), 401)
+            except jwt.ExpiredSignatureError:
+                return make_response(
+                    jsonify({'message': 'Token has expired'}),
+                    401
+                )
             bl_token = blacklist.find_one({"token":token})
             if bl_token is not None:
                 return make_response(jsonify( {'message' : 'Token has been cancelled' } ), 401)

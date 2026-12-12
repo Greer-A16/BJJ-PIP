@@ -1,11 +1,12 @@
 import { getToken } from "./authService";
 import type { CreateTrainingSessionData } from "../types/trainingSession";
+import { apiClient } from "./apiService";
 const API_URL = "http://localhost:5001/api/v1.0";
 
 export async function getTrainingSessions() {
     const token = getToken();
 
-    const response = await fetch(`${API_URL}/training_sessions/me`, {
+    const response = await apiClient(`${API_URL}/training_sessions/me`, {
         method: 'GET',
         headers: {
             "x-access-token": token || ""
@@ -43,8 +44,7 @@ export const createTrainingSession = async (
         formData.append("gym_id", sessionData.gym_id);
     }
 
-    const response = await fetch(
-        "http://localhost:5001/api/v1.0/training_sessions",
+    const response = await apiClient(`${API_URL}/training_sessions`,
         {
             method: "POST",
             headers: {

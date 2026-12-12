@@ -1,3 +1,4 @@
+import { apiClient } from "./apiService";
 
 const API_URL = "http://localhost:5001/api/v1.0";
 
@@ -9,7 +10,7 @@ export const createTrainingSessionTechnique = async (
 ) => {
     const token = localStorage.getItem("token");
 
-    const response = await fetch (`${API_URL}/training_session/${data.training_session_id}/technique/${data.technique_id}`, {
+    const response = await apiClient(`${API_URL}/training_session/${data.training_session_id}/technique/${data.technique_id}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

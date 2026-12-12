@@ -1,4 +1,5 @@
 import type { CreatePosition } from "../types/position";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 
 const API_URL = "http://localhost:5001/api/v1.0";
@@ -6,7 +7,7 @@ const API_URL = "http://localhost:5001/api/v1.0";
 export async function getPositions() {
     const token = getToken();
 
-    const response = await fetch (`${API_URL}/positions/me`, {
+    const response = await apiClient(`${API_URL}/positions/me`, {
         method: 'GET',
         headers: {
             "x-access-token": token || ""
@@ -33,7 +34,7 @@ export async function createPosition(
     if (positionData.description) {
         formData.append("description", positionData.description);
     }
-    const response = await fetch(`${API_URL}/positions`, {
+    const response = await apiClient(`${API_URL}/positions`, {
         method: 'POST',
         headers: {
             "x-access-token": token || ""

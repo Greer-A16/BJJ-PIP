@@ -1,4 +1,5 @@
 import type { CreateAccountDetails, CreateAccountResponse } from "../types/users";
+import { apiClient } from "./apiService";
 
 // User Login Information
 interface LoginDetails {
@@ -26,7 +27,7 @@ export async function logout(): Promise<void> {
     clearSession();
     if (!token) return;
     try {
-        await fetch(`${API_URL}/logout`, {
+        await apiClient(`${API_URL}/logout`, {
             method: "GET",
             headers: { "x-access-token": token },
         });
@@ -38,7 +39,7 @@ export async function logout(): Promise<void> {
 export async function login(details: LoginDetails): Promise<LoginToken> {
     const credentials = btoa(`${details.username}:${details.password}`);
 
-    const response = await fetch(
+    const response = await apiClient(
         "http://localhost:5001/api/v1.0/login",
         {
             method: "GET",
@@ -74,7 +75,7 @@ export async function createAccount(
     formData.append("belt_rank", details.belt_rank);
     formData.append("stripe_no", details.stripe_no.toString());
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/create_account`,
         {
             method: "POST",
@@ -118,4 +119,17 @@ export function getUserId() {
 
     }
 
+}
+
+export const validateUser = async (): Promise<boolean> => {
+    try {
+        const response = await apiClient(
+            "http://localhost:5000/api/v1.0/validate-token"
+        );
+
+        return response.ok;
+    }
+    catch {
+        return false;
+    }
 }

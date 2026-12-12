@@ -1,11 +1,12 @@
 import type { CreateSequence } from "../types/sequence";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 const API_URL = "http://localhost:5001/api/v1.0";
 
 export async function getSequences() {
     const token = getToken()
 
-    const response = await fetch(`${API_URL}/sequences/me`, {
+    const response = await apiClient(`${API_URL}/sequences/me`, {
         method: 'GET',
         headers: {
             "x-access-token": token || ""
@@ -37,7 +38,7 @@ export async function createSequence(sequenceData: CreateSequence) {
         formData.append("sequence_type", sequenceData.sequence_type);
     }
 
-    const response = await fetch(`${API_URL}/sequences`, {
+    const response = await apiClient(`${API_URL}/sequences`, {
         method: 'POST',
         headers: {
             "x-access-token": token || ""

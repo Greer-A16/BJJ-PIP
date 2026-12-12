@@ -1,4 +1,5 @@
 import type { GymRequestForm } from "../types/gym_request";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 
 const API_URL = "http://localhost:5001/api/v1.0";
@@ -6,7 +7,7 @@ const API_URL = "http://localhost:5001/api/v1.0";
 export async function sendGymRequest(values: GymRequestForm) {
     const token = getToken();
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/request-gym/${values.access_code}`,
         {
             method: "POST",
@@ -28,7 +29,7 @@ export async function sendGymRequest(values: GymRequestForm) {
 export async function getGymRequests() {
     const token = getToken();
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/show_all_gym_requests`,
         {
             headers: {
@@ -52,7 +53,7 @@ export async function updateGymRequest(
 ) {
     const token = getToken();
 
-    const response = await fetch(
+    const response = await apiClient(
         `${API_URL}/gym_requests/${requestId}`,
         {
             method: "PATCH",
