@@ -1,18 +1,12 @@
 import { createTrainingSession } from "../../../services/trainingService";
 import {Button,Col,DatePicker,Form,Input,InputNumber,Modal,Row,Select,Table,message} from "antd";
 import type { Dayjs } from "dayjs";
-// import type {CreateTrainingSessionData} from "../../../types/trainingSession";
 import { useState } from "react";
 import type { Technique } from "../../../types/technique";
 import { getTechniques } from "../../../services/techniqueService";
 import { createTrainingSessionTechnique } from "../../../services/trainingSessionService";
 import { useNavigate } from "react-router-dom";
-
-// interface TrainingSessionFormValues
-//     extends Omit<CreateTrainingSessionData, "session_date"> {
-//     session_date: Dayjs;
-// }
-
+import { LoadingScreen } from "../../layout/LoadingScreen";
 
 const generateSessionName = (
     sessionDate: Dayjs,
@@ -39,7 +33,7 @@ const generateSessionName = (
 
 function CreateTrainingSession() {
     const [form] = Form.useForm();
-    
+    const [ loading, setLoading] = useState(true);
 
     const [techniques, setTechniques] = useState<Technique[]>([]);
     const [selectedTechniqueId, setSelectedTechniqueId] = useState<string | null>(null);
@@ -97,6 +91,7 @@ function CreateTrainingSession() {
         try {
             const data = await getTechniques();
             setExistingTechniques(data)
+            setLoading(false)
         } catch (error) {
             console.error(error);
         }
@@ -362,27 +357,36 @@ function CreateTrainingSession() {
                 open={isTechniqueModalOpen}
                 onCancel={handleCloseTechniqueModal}
             >
-                <h3>Existing Techniques:</h3>
-                <Select
-                    showSearch
-                    optionFilterProp="label"
-                    placeholder="Select a technique"
-                    style={{ width: "100%" }}
-                    value={selectedTechniqueId}
-                    onChange={(value) =>
-                        setSelectedTechniqueId(value)
-                    }
-                    options={existingTechniques.map(technique => ({
-                        label: technique.name,
-                        value: technique._id
-                    }))}
-                />
-                <Button
-                    type="primary"
-                    onClick={handleAddTechnique}
-                >
-                    Add Technique
-                </Button>
+                <>
+                    {loading && (
+                        LoadingScreen()
+                    )}
+                    {!loading && (
+                        <>
+                            <h3>Existing Techniques:</h3>
+                            <Select
+                                showSearch
+                                optionFilterProp="label"
+                                placeholder="Select a technique"
+                                style={{ width: "100%" }}
+                                value={selectedTechniqueId}
+                                onChange={(value) =>
+                                    setSelectedTechniqueId(value)
+                                }
+                                options={existingTechniques.map(technique => ({
+                                    label: technique.name,
+                                    value: technique._id
+                                }))}
+                            />
+                            <Button
+                                type="primary"
+                                onClick={handleAddTechnique}
+                            >
+                                Add Technique
+                            </Button>
+                        </>
+                    )}
+                </>
             </Modal>
         </>
     );
