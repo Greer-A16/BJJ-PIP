@@ -26,6 +26,7 @@ import ProtectedRoute from './components/layout/ProtectedRoute';
 import Matches from './components/pages/Matches/Matches';
 import CreateMatch from './components/pages/Matches/CreateMatch';
 import ViewMatch from './components/pages/Matches/ViewMatch';
+import ViewMatchAnalysis from './components/pages/MatchAnalysis/ViewMatchAnalysis';
 
 function App() {
 
@@ -134,6 +135,10 @@ function App() {
             <Route
               path="/matches/:id"
               element={<ViewMatch />}
+            />
+            <Route
+              path="/match-analysis/:id"
+              element={<ViewMatchAnalysis />}
             />
           </Route>
         </Route>

@@ -14,6 +14,7 @@ from blueprints.gym_requests.gym_requests import gym_requests_bp
 from blueprints.scheduled_classes.scheduled_classes import scheduled_classes_bp
 from blueprints.class_session.class_session import class_sessions_bp
 from blueprints.matches.matches import matches_bp
+from blueprints.match_analysis.match_analysis import match_analysis_bp
 
 app = Flask(__name__)
 CORS(
@@ -34,6 +35,7 @@ app.register_blueprint(gym_requests_bp)
 app.register_blueprint(scheduled_classes_bp)
 app.register_blueprint(class_sessions_bp)
 app.register_blueprint(matches_bp)
+app.register_blueprint(match_analysis_bp)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
