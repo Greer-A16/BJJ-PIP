@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 match_events_bp = Blueprint("match_events_bp", __name__)
 
 match_events = globals.db.match_events
-match_analyses = globals.db.match_analyses
+match_analysis = globals.db.match_analysis
 
 
 @match_events_bp.route(
@@ -33,7 +33,7 @@ def create_match_event():
             400
         )
 
-    analysis = match_analyses.find_one({
+    analysis = match_analysis.find_one({
         "_id": ObjectId(
             request.form["analysis_id"]
         )
@@ -131,7 +131,7 @@ def create_match_event():
     )
 
 @match_events_bp.route(
-    "/api/v1.0/match_analyses/<string:analysis_id>/events",
+    "/api/v1.0/match_analysis/<string:analysis_id>/events",
     methods=["GET"]
 )
 @jwt_required
@@ -139,7 +139,7 @@ def get_analysis_events(
     analysis_id
 ):
 
-    analysis = match_analyses.find_one({
+    analysis = match_analysis.find_one({
         "_id": ObjectId(
             analysis_id
         ),
