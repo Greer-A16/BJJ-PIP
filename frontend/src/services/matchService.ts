@@ -7,7 +7,7 @@ const BASE_URL = "http://localhost:5001/api/v1.0";
 const token = getToken();
 
 export const createMatch = async (formData: FormData) => {
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/matches`,
         {
             method: "POST",
@@ -40,7 +40,7 @@ export const getMyMatches = async (): Promise<Match[]> => {
 
 export const getMatch = async (id: string): Promise<Match> => {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/matches/${id}`,
         {
             headers: {

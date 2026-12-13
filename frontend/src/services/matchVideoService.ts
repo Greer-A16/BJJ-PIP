@@ -1,4 +1,5 @@
 import type { MatchVideo } from "../types/match_video";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 
 const BASE_URL = "http://localhost:5001/api/v1.0";
@@ -6,7 +7,7 @@ const token = getToken();
 
 export const uploadMatchVideo = async (formData: FormData) => {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/match_videos`,
         {
             method: "POST",
@@ -22,7 +23,7 @@ export const uploadMatchVideo = async (formData: FormData) => {
 
 export const getMatchVideo = async (matchId: string): Promise<MatchVideo> => {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/matches/${matchId}/video`,
         {
             headers: {

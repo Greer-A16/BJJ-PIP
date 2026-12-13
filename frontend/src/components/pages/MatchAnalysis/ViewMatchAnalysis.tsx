@@ -4,27 +4,29 @@ import { useParams } from "react-router-dom";
 import {
     Card,
     Typography,
-    List,
     Button,
     Modal,
     Form,
     Input,
     InputNumber,
     Select,
-    Space,
     Divider,
     message,
+    Timeline
 } from "antd";
 import type { MatchAnalysis } from "../../../types/match_analysis";
 import type { MatchEvent } from "../../../types/match_event";
 import { getMatchAnalysis } from "../../../services/matchAnalysisService";
 import { createMatchEvent, getAnalysisEvents } from "../../../services/matchEventService";
+import { getMatchVideo } from "../../../services/matchVideoService";
+import { useRef } from "react";
+
 
 const { Title, Text } = Typography;
 
 function ViewMatchAnalysis() {
     const { id } = useParams<{ id: string }>();
-
+    const videoRef = useRef<HTMLVideoElement | null>(null);
     const [analysis, setAnalysis] =
         useState<MatchAnalysis | null>(null);
 
@@ -36,12 +38,18 @@ function ViewMatchAnalysis() {
 
     const [form] = Form.useForm();
 
+    const [videoUrl, setVideoUrl] =useState<string>("");
+
     useEffect(() => {
         if (id) {
             fetchAnalysis();
             fetchEvents();
         }
-    }, [id]);
+
+        if (analysis) {
+            fetchVideo();
+    }
+    }, [id, analysis]);
 
     const fetchAnalysis = async () => {
         try {
@@ -76,6 +84,26 @@ function ViewMatchAnalysis() {
             );
         }
     };
+
+    const fetchVideo = async () => {
+        try {
+
+            if (!analysis) return;
+
+            const video =
+                await getMatchVideo(
+                    analysis.match_id
+                );
+
+            setVideoUrl(
+                `http://localhost:5001/${video.file_path}`
+            );
+
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
 
     const handleCreateEvent = async (
         values: any
@@ -161,9 +189,15 @@ function ViewMatchAnalysis() {
             <Divider />
 
             <Card title="Video">
-                <Text type="secondary">
+                {/* <Text type="secondary">
                     Video player coming next...
-                </Text>
+                </Text> */}
+                <video
+                    ref={videoRef}
+                    controls
+                    width="100%"
+                    src={videoUrl}
+                />
             </Card>
 
             <Divider />
@@ -173,80 +207,58 @@ function ViewMatchAnalysis() {
                 extra={
                     <Button
                         type="primary"
-                        onClick={() =>
-                            setEventModalOpen(
-                                true
-                            )
-                        }
+                        onClick={() => {
+
+                            form.setFieldsValue({
+                                timestamp_seconds:
+                                    Math.floor(
+                                        videoRef.current?.currentTime || 0
+                                    )
+                            });
+
+                            setEventModalOpen(true);
+                        }}
                     >
                         Add Event
                     </Button>
                 }
             >
-                <List
-                    dataSource={events}
-                    locale={{
-                        emptyText:
-                            "No events created",
-                    }}
-                    renderItem={(event) => (
-                        <List.Item>
-                            <Card
+                <Timeline
+                    items={events.map(event => ({
+                        children: (
+                            <div
+                                onClick={() => {
+
+                                    if (videoRef.current) {
+
+                                        videoRef.current.currentTime =
+                                            event.timestamp_seconds;
+
+                                        videoRef.current.play();
+                                    }
+                                }}
                                 style={{
-                                    width:
-                                        "100%",
+                                    cursor: "pointer"
                                 }}
                             >
-                                <Space
-                                    direction="vertical"
-                                >
-                                    <Text strong>
-                                        {formatTimestamp(
-                                            event.timestamp_seconds
-                                        )}
-                                    </Text>
-
-                                    <Text>
-                                        {
-                                            event.event_type
-                                        }
-                                    </Text>
-
-                                    {event.annotation && (
-                                        <Text>
-                                            {
-                                                event.annotation
-                                            }
-                                        </Text>
+                                <strong>
+                                    {formatTimestamp(
+                                        event.timestamp_seconds
                                     )}
+                                </strong>
 
-                                    {event.points_for !==
-                                        undefined && (
-                                        <Text>
-                                            Points
-                                            For:
-                                            {" "}
-                                            {
-                                                event.points_for
-                                            }
-                                        </Text>
-                                    )}
+                                <div>
+                                    {event.event_type}
+                                </div>
 
-                                    {event.points_against !==
-                                        undefined && (
-                                        <Text>
-                                            Points
-                                            Against:
-                                            {" "}
-                                            {
-                                                event.points_against
-                                            }
-                                        </Text>
-                                    )}
-                                </Space>
-                            </Card>
-                        </List.Item>
-                    )}
+                                {event.annotation && (
+                                    <div>
+                                        {event.annotation}
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    }))}
                 />
             </Card>
 

@@ -1,4 +1,5 @@
 import type { MatchAnalysis } from "../types/match_analysis";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 
 const BASE_URL = "http://localhost:5001/api/v1.0";
@@ -6,7 +7,7 @@ const token = getToken();
 
 export const createMatchAnalysis = async (formData: FormData) => {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/match_analysis`,
         {
             method: "POST",
@@ -22,7 +23,7 @@ export const createMatchAnalysis = async (formData: FormData) => {
 
 export const getMatchAnalysis = async (id: string): Promise<MatchAnalysis> => {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/match_analysis/${id}`,
         {
             headers: {
@@ -40,7 +41,7 @@ export const getMatchAnalysis = async (id: string): Promise<MatchAnalysis> => {
 
 export const getMatchAnalyses = async (matchId: string): Promise<MatchAnalysis[]> => {
 
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/matches/${matchId}/analysis`,
         {
             headers: {
