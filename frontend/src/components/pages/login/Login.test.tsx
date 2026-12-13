@@ -1,19 +1,15 @@
 import {vi, describe, beforeEach, it, expect} from "vitest"
-// import { login } from "../../../services/authService"
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom"
+import { MemoryRouter, Route, Routes } from "react-router-dom"
 import Login from "./Login"
 import {render, screen, waitFor} from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { login } from "../../../services/authService"
+import { LocationDisplay } from "../../../test/LocationDisplay"
 
 vi.mock("../../../services/authService", () => ({
     login: vi.fn(),
 }))
 
-function LocationDisplay() {
-    const location = useLocation();
-    return <div data-testid="location">{location.pathname}</div>
-}
 
 function renderLogin() {
     return render(
@@ -21,6 +17,7 @@ function renderLogin() {
             <Routes>
                 <Route path="login" element={ <Login />} />
                 <Route path="/dashboard" element={<LocationDisplay />} />
+                <Route path="/create-account" element={<LocationDisplay />} />
             </Routes>
         </MemoryRouter>
     )
@@ -172,4 +169,19 @@ describe("Login Component", () => {
 
         expect(localStorage.getItem("token")).toBeNull();
     });
+
+    it("redirects the user to create account page when clicked", async () => {
+        const user = userEvent.setup();
+
+        renderLogin();
+
+        await user.click(
+            screen.getByRole("link", { name: "Create new account?" })
+        );
+
+        expect(
+            await screen.findByTestId("location")
+        ).toHaveTextContent("/create-account");
+    });
+
 })
