@@ -23,6 +23,7 @@ import RegisterClasses from './components/pages/Classes/RegisterClasses';
 import ScheduleClass from './components/pages/Classes/ScheduleClass';
 import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
 import ProtectedRoute from './components/layout/ProtectedRoute';
+import Matches from './components/pages/Matches/Matches';
 
 function App() {
 
@@ -119,6 +120,10 @@ function App() {
             <Route
               path='/gym/:gym_id/class/:scheduled_class_id/date/:session_date'
               element={<ViewScheduledClassInstance />}
+            />
+            <Route
+              path='/matches'
+              element={<Matches />}
             />
           </Route>
         </Route>

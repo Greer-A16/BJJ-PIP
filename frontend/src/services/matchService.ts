@@ -1,4 +1,5 @@
 import type { Match } from "../types/match";
+import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 
 const BASE_URL = "http://localhost:5001/api/v1.0";
@@ -21,7 +22,7 @@ export const createMatch = async (formData: FormData) => {
 };
 
 export const getMyMatches = async (): Promise<Match[]> => {
-    const response = await fetch(
+    const response = await apiClient(
         `${BASE_URL}/matches/me`,
         {
             headers: {
