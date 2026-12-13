@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
-import {Card,Typography,Divider,List,Button,Modal,Form,Input,message,Space,} from "antd";
+import {Card,Typography,Divider,List,Button,Modal,Form,Input,message,Space, Upload,} from "antd";
 import type { Match } from "../../../types/match";
 import type { MatchAnalysis } from "../../../types/match_analysis";
 import { getMatch } from "../../../services/matchService";
 import { createMatchAnalysis, getMatchAnalyses } from "../../../services/matchAnalysisService";
+import { uploadMatchVideo } from "../../../services/matchVideoService";
 
 
 const { Title, Text } = Typography;
@@ -23,7 +24,7 @@ function ViewMatch() {
         useState(false);
 
     const [form] = Form.useForm();
-
+    const [selectedFile, setSelectedFile] =useState<File | null>(null);
     useEffect(() => {
         if (id) {
             fetchMatch();
@@ -90,6 +91,33 @@ function ViewMatch() {
                 "Failed to create analysis"
             );
         }
+    };
+
+    const handleUpload = async () => {
+
+        if (!selectedFile) return;
+
+        if (!match) return;
+
+        const formData = new FormData();
+
+        formData.append(
+            "match_id",
+            match._id
+        );
+
+        formData.append(
+            "video",
+            selectedFile
+        );
+
+        await uploadMatchVideo(
+            formData
+        );
+
+        message.success(
+            "Video uploaded"
+        );
     };
 
     if (!match) {
@@ -161,6 +189,26 @@ function ViewMatch() {
                         {match.notes ||
                             "No notes"}
                     </Text>
+                    <Upload
+                        beforeUpload={(file) => {
+
+                            setSelectedFile(file);
+
+                            return false;
+                        }}
+                        maxCount={1}
+                    >
+                        <Button>
+                            Select Video
+                        </Button>
+                    </Upload>
+                    <Button
+                        type="primary"
+                        onClick={handleUpload}
+                        disabled={!selectedFile}
+                    >
+                        Upload Video
+                    </Button>
                 </Space>
             </Card>
 

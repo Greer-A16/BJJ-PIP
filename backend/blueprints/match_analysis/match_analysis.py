@@ -1,4 +1,4 @@
-from flask import Blueprint, request, make_response, jsonify, g
+from flask import Blueprint, request, make_response, jsonify, g, send_file
 from decorators import jwt_required
 import globals
 
@@ -130,4 +130,20 @@ def get_match_analysis(match_id):
     return make_response(
         jsonify(data_to_return),
         200
+    )
+
+@match_analysis_bp.route("/api/v1.0/video_stream/<string:video_id>")
+def video_stream(video_id):
+    video = globals.db.match_videos.find_one({
+        "_id": ObjectId(video_id)
+    })
+ 
+    if video is None:
+        return {
+            "error": "Video not found"
+        }, 404
+ 
+    return send_file(
+        video["file_path"],
+        mimetype="video/mp4"
     )

@@ -13,7 +13,7 @@ match_videos_bp = Blueprint("match_videos_bp",__name__)
 match_videos = globals.db.match_videos
 matches = globals.db.matches
 
-UPLOAD_FOLDER = "C:\Users\Ashton Greer\Desktop\COM668\assets\videos"
+UPLOAD_FOLDER = r"C:\Users\Ashton Greer\Desktop\COM668\assets\videos"
 
 os.makedirs(
     UPLOAD_FOLDER,

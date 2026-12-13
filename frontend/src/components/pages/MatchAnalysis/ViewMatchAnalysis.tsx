@@ -1,26 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import {
-    Card,
-    Typography,
-    Button,
-    Modal,
-    Form,
-    Input,
-    InputNumber,
-    Select,
-    Divider,
-    message,
-    Timeline
-} from "antd";
+import {Card,Typography,Button,Modal,Form,Input,InputNumber,Select,Divider,message,Timeline} from "antd";
 import type { MatchAnalysis } from "../../../types/match_analysis";
 import type { MatchEvent } from "../../../types/match_event";
 import { getMatchAnalysis } from "../../../services/matchAnalysisService";
 import { createMatchEvent, getAnalysisEvents } from "../../../services/matchEventService";
 import { getMatchVideo } from "../../../services/matchVideoService";
 import { useRef } from "react";
-
 
 const { Title, Text } = Typography;
 
@@ -39,17 +26,23 @@ function ViewMatchAnalysis() {
     const [form] = Form.useForm();
 
     const [videoUrl, setVideoUrl] =useState<string>("");
-
     useEffect(() => {
+
         if (id) {
             fetchAnalysis();
             fetchEvents();
         }
 
-        if (analysis) {
+    }, [id]);
+
+    useEffect(() => {
+
+        if (analysis?.match_id) {
             fetchVideo();
-    }
-    }, [id, analysis]);
+        }
+
+    }, [analysis?.match_id]);
+
 
     const fetchAnalysis = async () => {
         try {
@@ -86,6 +79,7 @@ function ViewMatchAnalysis() {
     };
 
     const fetchVideo = async () => {
+
         try {
 
             if (!analysis) return;
@@ -95,12 +89,22 @@ function ViewMatchAnalysis() {
                     analysis.match_id
                 );
 
+            console.log(
+                "Video retrieved:",
+                video
+            );
+
             setVideoUrl(
-                `http://localhost:5001/${video.file_path}`
+                `http://localhost:5001/api/v1.0/video_stream/${video._id}`
             );
 
         } catch (error) {
+
             console.error(error);
+
+            message.warning(
+                "No video uploaded for this match"
+            );
         }
     };
 
