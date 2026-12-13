@@ -24,6 +24,8 @@ import ScheduleClass from './components/pages/Classes/ScheduleClass';
 import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import Matches from './components/pages/Matches/Matches';
+import CreateMatch from './components/pages/Matches/CreateMatch';
+import ViewMatch from './components/pages/Matches/ViewMatch';
 
 function App() {
 
@@ -124,6 +126,14 @@ function App() {
             <Route
               path='/matches'
               element={<Matches />}
+            />
+            <Route
+              path='/matches/create'
+              element={<CreateMatch />}
+            />
+            <Route
+              path="/matches/:id"
+              element={<ViewMatch />}
             />
           </Route>
         </Route>

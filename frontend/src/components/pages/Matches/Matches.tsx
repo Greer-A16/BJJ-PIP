@@ -1,4 +1,4 @@
-import { Card, List } from "antd"
+import { Button, Card, List } from "antd"
 import { useEffect, useState } from "react"
 import { getMyMatches } from "../../../services/matchService"
 import { useNavigate } from "react-router-dom";
@@ -35,6 +35,13 @@ function Matches() {
 
                 <>
                     <h1>Matches</h1>
+                    <Button 
+                        type="primary"
+                        onClick={() => navigate("/matches/create")}
+                        style={{marginTop: 24}}
+                    >
+                        Create Match
+                    </Button>
                     <List
                         dataSource={matches}
                         renderItem={(match) => (
