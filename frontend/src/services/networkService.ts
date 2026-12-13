@@ -1,5 +1,5 @@
-import { getLayoutedElements } from "../components/layout/graphLayout";
-import type { NetworkData, PositionNode } from "../types/network";
+import { getLayoutedElements } from "../components/layout/GraphLayout";
+import type { NetworkData, PositionNode, TechniqueEdge } from "../types/network";
 import type { Position } from "../types/position";
 import type { Technique } from "../types/technique";
 import { getPositions } from "./positionService";
@@ -27,19 +27,23 @@ export async function buildNetwork(): Promise<NetworkData> {
     }));
 
 
-    const edges = techniques.map((technique: Technique) => ({
-        id: technique._id.toString(),
-        source: technique.starting_position,
-        target: technique.ending_position,
-        label: technique.name,
-        data: {
-            technique: technique
-        }
-    }))
+    const edges: TechniqueEdge[] = techniques.map(
+        (technique: Technique) => ({
+            id: technique._id.toString(),
+            source: technique.starting_position,
+            target: technique.ending_position,
+            label: technique.name,
+            data: {
+                technique,
+            },
+        })
+    );
+    
     console.log("Before layout");
     console.log(nodes);
     console.log(edges);
     console.log(getLayoutedElements);
     const layouted = getLayoutedElements(nodes,edges);
+    
     return layouted;
 }

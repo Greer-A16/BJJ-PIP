@@ -14,9 +14,14 @@ venv\Scripts\activate
 2. Package Installation
 
 ############
-pip install flask
-pip install bson
-pip install pymongo
-pip install PyJWT
-pip install bcrypt
+pip install -r requirements.txt
+pip install pytest
+############
+
+To update requirements file when new dependencies are added:
+pip freeze > requirements.txt
+
+############
+To test pytest coverage:
+pytest --cov
 ############

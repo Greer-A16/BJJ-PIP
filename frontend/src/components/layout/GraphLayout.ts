@@ -1,13 +1,16 @@
 import dagre from "dagre";
-import type { Node, Edge } from "@xyflow/react";
+import type { PositionNode, TechniqueEdge } from "../../types/network";
 
 const nodeWidth = 300;
 const nodeHeight = 100;
 
 export function getLayoutedElements(
-    nodes: Node[],
-    edges: Edge[]
-) {
+    nodes: PositionNode[],
+    edges: TechniqueEdge[]
+): {
+    nodes: PositionNode[];
+    edges: TechniqueEdge[];
+} {
     const dagreGraph = new dagre.graphlib.Graph();
 
     dagreGraph.setDefaultEdgeLabel(() => ({}));
