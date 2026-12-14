@@ -3,21 +3,21 @@ import { Button, Col, Form, message, Row } from "antd";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createTechnique } from "../../../services/techniqueService";
-import type { CreateTechnique } from "../../../types/technique";
+import type { CreateTechniqueProps } from "../../../types/technique";
 import { LoadingScreen } from "../../layout/LoadingScreen";
 import { usePositions } from "../../hooks/Positions/usePositions";
 import { TechniqueForm } from "./TechniqueForm";
 
 function CreateTechnique() {
 
-    const [techniqueForm] = Form.useForm<CreateTechnique>();
+    const [techniqueForm] = Form.useForm<CreateTechniqueProps>();
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const { positions, loading } = usePositions();
 
     const navigate = useNavigate();
 
-    const handleCreateTechnique = async (values: CreateTechnique) => {
+    const handleCreateTechnique = async (values: CreateTechniqueProps) => {
         setIsSubmitting(true);
 
         try {

@@ -19,7 +19,7 @@ export interface Technique {
     updated_at: string;
 }
 
-export interface CreateTechnique {
+export interface CreateTechniqueProps {
     name: string;
     starting_position: string;
     ending_position: string;
@@ -140,10 +140,10 @@ export const techniqueColumns = ({ filteredInfo, getColumnSearchProps,}: BuildTe
 ];
 
 export interface TechniqueFormProps {
-    form: FormInstance<CreateTechnique>;
+    form: FormInstance<CreateTechniqueProps>;
     positions: Position[];
     isSubmitting: boolean;
-    onSubmit: (values: CreateTechnique) => Promise<void>;
+    onSubmit: (values: CreateTechniqueProps) => Promise<void>;
 }
 
 export const ATTIRE_OPTIONS = [

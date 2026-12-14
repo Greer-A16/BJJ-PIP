@@ -1,5 +1,5 @@
 import { getToken } from "./authService";
-import type { CreateTechnique, Technique } from "../types/technique";
+import type { CreateTechniqueProps, Technique } from "../types/technique";
 import { apiClient } from "./apiService";
 const API_URL = "http://localhost:5001/api/v1.0";
 
@@ -40,7 +40,7 @@ export const getTrainingSessionTechniques = async (sessionId: string): Promise<T
 }
 
 export const createTechnique = async (
-    techniqueData: CreateTechnique
+    techniqueData: CreateTechniqueProps
 ) => {
     const token = getToken();
     
