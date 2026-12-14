@@ -13,12 +13,12 @@ match_videos_bp = Blueprint("match_videos_bp",__name__)
 match_videos = globals.db.match_videos
 matches = globals.db.matches
 
-UPLOAD_FOLDER = r"C:\Users\Ashton Greer\Desktop\COM668\assets\videos"
+UPLOAD_FOLDER = ""
 
-os.makedirs(
-    UPLOAD_FOLDER,
-    exist_ok=True
-)
+# os.makedirs(
+#     UPLOAD_FOLDER,
+#     exist_ok=True
+# )                    
 
 @match_videos_bp.route(
     "/api/v1.0/match_videos",

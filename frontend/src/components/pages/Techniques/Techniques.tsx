@@ -1,37 +1,21 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { techniqueColumns, type Technique } from "../../../types/technique"
-import { getTechniques } from "../../../services/techniqueService";
 import { Button, Table, type TableProps,} from "antd";
 import { useNavigate } from "react-router-dom";
 import { LoadingScreen } from "../../layout/LoadingScreen";
 import { useColumnSearch } from "../../hooks/useColumnSearch";
+import { useTechniques } from "../../hooks/Techniques/useTechniques";
 
 type OnChange = NonNullable<TableProps<Technique>['onChange']>;
 type Filters = Parameters<OnChange>[1];
 
 function Techniques() {
-    const [ techniques, setTechniques ] = useState<Technique[]>([]);
-    const [ loading, setLoading ] = useState(true);
+    
     const [filteredInfo, setFilteredInfo] = useState<Filters>({});
     const [ currentPage, setCurrentPage] = useState(1);
-
+    const { techniques, loading} = useTechniques();
     const { getColumnSearchProps } = useColumnSearch<Technique>();
     const navigate = useNavigate();
-    
-    useEffect(() => {
-        const fetchTechniques = async () => {
-            try {
-                const data = await getTechniques();
-                setTechniques(data);
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchTechniques();
-    }, [])
 
     const handleChange: OnChange = (pagination, filters, sorter, extra) => {
         console.log("Various parameters", pagination, filters, sorter);
