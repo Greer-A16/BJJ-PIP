@@ -1,30 +1,11 @@
 import { Button, Card, List } from "antd"
-import { useEffect, useState } from "react"
-import { getMyMatches } from "../../../../services/matchService"
 import { useNavigate } from "react-router-dom";
-import type { Match } from "../../../../types/match";
 import { LoadingScreen } from "../../../layout/LoadingScreen";
-
+import { useMatches } from "../../../hooks/Matches/useMatches";
 
 function Matches() {
-
-    const [ matches, setMatches] = useState<Match[]>([])
-    const [ loading, setLoading ] = useState(true);
-
+    const { loading, matches } = useMatches()
     const navigate = useNavigate();
-    useEffect(() => {
-        const fetchMatches = async () => {
-            try{
-                const matches = await getMyMatches();
-                setMatches(matches);
-            } catch (error) {
-                console.log(error);
-            } finally {
-                setLoading(false);
-            }
-        }
-        fetchMatches();
-    }, [])
 
     return(
         <>
@@ -32,7 +13,6 @@ function Matches() {
                 LoadingScreen()
             )}
             {!loading && (
-
                 <>
                     <h1>Matches</h1>
                     <Button 
