@@ -1,3 +1,5 @@
+import type { SequenceSteps } from "./sequence_steps";
+
 export interface Sequence {
     _id: string;
     user_id: string;
@@ -50,3 +52,11 @@ export const sequenceColumns = [
         render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
     },
 ];
+
+export interface SequenceTableProps {
+    sequences: Sequence[];
+    loadingSequences: boolean;
+    loadingSequenceSteps: Record<string, boolean>;
+    fetchSequenceSteps: (sequenceId: string) => Promise<void>;
+    sequenceSteps: Record<string, SequenceSteps[]>;
+}
