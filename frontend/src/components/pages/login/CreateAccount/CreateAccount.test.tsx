@@ -2,7 +2,7 @@ import {vi, describe, beforeEach, it, expect} from "vitest"
 import { MemoryRouter, Route, Routes } from "react-router-dom"
 import {render, screen  } from "@testing-library/react"
 import CreateAccount from "./CreateAccount"
-import { LocationDisplay } from "../../../test/LocationDisplay"
+import { LocationDisplay } from "../../../../test/LocationDisplay"
 import { userEvent } from "@testing-library/user-event"
 // 
 vi.mock("../../../services/authService", () => ({
