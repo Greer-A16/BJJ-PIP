@@ -1,12 +1,12 @@
 import { Badge, Button, message, Modal, Table, type TableProps } from "antd";
-import type { Members as MemberType } from "../../../types/members";
-import type { GymRequest } from "../../../types/gym_request";
+import type { Members as MemberType } from "../../../../types/members";
+import type { GymRequest } from "../../../../types/gym_request";
 import { useEffect, useState } from "react";
-import { getUserId } from "../../../services/authService";
-import { getOneGym } from "../../../services/gymService";
-import { getGymMembers } from "../../../services/membersService";
-import { getGymRequests, updateGymRequest } from "../../../services/gymRequestService";
-import type { Gym } from "../../../types/gym";
+import { getUserId } from "../../../../services/authService";
+import { getOneGym } from "../../../../services/gymService";
+import { getGymMembers } from "../../../../services/membersService";
+import { getGymRequests, updateGymRequest } from "../../../../services/gymRequestService";
+import type { Gym } from "../../../../types/gym";
 
 
 function Members (gym_id: any) {

@@ -1,11 +1,11 @@
 import { Card, Col, Row, Statistic } from "antd";
 import { useEffect, useState } from "react";
-import { getTrainingSessions } from "../../../services/trainingService";
-import { getTechniques } from "../../../services/techniqueService";
-import { LoadingScreen } from "../../layout/LoadingScreen";
-import { getPositions } from "../../../services/positionService";
-import { getSequences } from "../../../services/sequenceService";
-import { getAllUserSequenceSteps } from "../../../services/sequenceStepsService";
+import { getTrainingSessions } from "../../../../services/trainingService";
+import { getTechniques } from "../../../../services/techniqueService";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
+import { getPositions } from "../../../../services/positionService";
+import { getSequences } from "../../../../services/sequenceService";
+import { getAllUserSequenceSteps } from "../../../../services/sequenceStepsService";
 
 function Dashboard() {
 

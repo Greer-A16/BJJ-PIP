@@ -2,12 +2,12 @@ import {Button,Col,Form,Input,InputNumber,message,Row,Select} from "antd";
 
 import { useNavigate, useParams } from "react-router-dom";
 
-import { createScheduledClass } from "../../../services/scheduledClassService";
+import { createScheduledClass } from "../../../../services/scheduledClassService";
 
-import type { CreateScheduledClass } from "../../../types/scheduled_class";
+import type { CreateScheduledClass } from "../../../../types/scheduled_class";
 import { useEffect, useState } from "react";
-import { getGymMembers } from "../../../services/membersService";
-import type { Members } from "../../../types/members";
+import { getGymMembers } from "../../../../services/membersService";
+import type { Members } from "../../../../types/members";
 
 function ScheduleClass() {
 

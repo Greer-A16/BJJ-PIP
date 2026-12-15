@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Alert, Button, Calendar } from 'antd';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
-import type { CalendarResponse } from '../../../types/scheduled_class';
-import { getScheduledClasses } from '../../../services/scheduledClassService';
+import type { CalendarResponse } from '../../../../types/scheduled_class';
+import { getScheduledClasses } from '../../../../services/scheduledClassService';
 import { useNavigate, useParams } from 'react-router-dom';
 
 function RegisterClasses() {

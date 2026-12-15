@@ -1,7 +1,7 @@
 import './App.css'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Login from './components/pages/login/Login/Login'
-import Dashboard from './components/pages/Dashboard/Dashboard';
+import Dashboard from './components/pages/Dashboard/Dashboard/Dashboard';
 import AppLayout from './components/layout/AppLayout';
 import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions/TrainingSessions';
 import Techniques from './components/pages/Techniques/Techniques/Techniques';
@@ -18,10 +18,10 @@ import ViewGym from './components/pages/Gyms/ViewGym/ViewGym';
 import CreateAccount from './components/pages/login/CreateAccount/CreateAccount';
 import JoinGym from './components/pages/Gyms/JoinGym/JoinGym';
 import Network from './components/pages/Network/Network';
-import MyClasses from './components/pages/Classes/MyClasses';
-import RegisterClasses from './components/pages/Classes/RegisterClasses';
-import ScheduleClass from './components/pages/Classes/ScheduleClass';
-import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
+import MyClasses from './components/pages/Classes/MyClasses/MyClasses';
+import RegisterClasses from './components/pages/Classes/RegisterClasses/RegisterClasses';
+import ScheduleClass from './components/pages/Classes/ScheduleClasses/ScheduleClass';
+import ViewScheduledClassInstance from './components/pages/Classes/ViewClassInstance/ViewScheduledClassInstance';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import Matches from './components/pages/Matches/Matches/Matches';
 import CreateMatch from './components/pages/Matches/CreateMatch/CreateMatch';

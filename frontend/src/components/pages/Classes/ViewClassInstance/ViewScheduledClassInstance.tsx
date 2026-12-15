@@ -18,12 +18,12 @@ import {
 
 import {
     getScheduledClassInstance
-} from "../../../services/scheduledClassService";
+} from "../../../../services/scheduledClassService";
 
 import type {
     ScheduledClassInstance
-} from "../../../types/scheduled_class";
-import { registerForClass } from "../../../services/classSessionService";
+} from "../../../../types/scheduled_class";
+import { registerForClass } from "../../../../services/classSessionService";
 
 function ViewScheduledClassInstance() {
 
