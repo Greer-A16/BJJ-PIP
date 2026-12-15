@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 import {Card,Typography,Divider,List,Button,Modal,Form,Input,message,Space, Upload,} from "antd";
-import type { Match } from "../../../types/match";
-import type { MatchAnalysis } from "../../../types/match_analysis";
-import { getMatch } from "../../../services/matchService";
-import { createMatchAnalysis, getMatchAnalyses } from "../../../services/matchAnalysisService";
-import { uploadMatchVideo } from "../../../services/matchVideoService";
+import type { Match } from "../../../../types/match";
+import type { MatchAnalysis } from "../../../../types/match_analysis";
+import { getMatch } from "../../../../services/matchService";
+import { createMatchAnalysis, getMatchAnalyses } from "../../../../services/matchAnalysisService";
+import { uploadMatchVideo } from "../../../../services/matchVideoService";
 
 
 const { Title, Text } = Typography;

@@ -1,6 +1,6 @@
 import { Form, Input, Button, Select, InputNumber, DatePicker } from "antd";
 import { useNavigate } from "react-router-dom";
-import { createMatch } from "../../../services/matchService";
+import { createMatch } from "../../../../services/matchService";
 
 
 function CreateMatch() {

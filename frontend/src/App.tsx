@@ -23,9 +23,9 @@ import RegisterClasses from './components/pages/Classes/RegisterClasses';
 import ScheduleClass from './components/pages/Classes/ScheduleClass';
 import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
 import ProtectedRoute from './components/layout/ProtectedRoute';
-import Matches from './components/pages/Matches/Matches';
-import CreateMatch from './components/pages/Matches/CreateMatch';
-import ViewMatch from './components/pages/Matches/ViewMatch';
+import Matches from './components/pages/Matches/Matches/Matches';
+import CreateMatch from './components/pages/Matches/CreateMatch/CreateMatch';
+import ViewMatch from './components/pages/Matches/ViewOneMatch/ViewMatch';
 import ViewMatchAnalysis from './components/pages/MatchAnalysis/MatchAnalysis/ViewMatchAnalysis';
 
 function App() {

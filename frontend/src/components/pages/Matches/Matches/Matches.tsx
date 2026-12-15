@@ -1,9 +1,9 @@
 import { Button, Card, List } from "antd"
 import { useEffect, useState } from "react"
-import { getMyMatches } from "../../../services/matchService"
+import { getMyMatches } from "../../../../services/matchService"
 import { useNavigate } from "react-router-dom";
-import type { Match } from "../../../types/match";
-import { LoadingScreen } from "../../layout/LoadingScreen";
+import type { Match } from "../../../../types/match";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
 
 
 function Matches() {
