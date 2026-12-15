@@ -4,7 +4,6 @@ import { getOneGym } from "../../../../services/gymService";
 import { LoadingScreen } from "../../../layout/LoadingScreen";
 import { Button, Col, Row } from "antd";
 import type { Gym } from "../../../../types/gym";
-import Members from "../../Members/GymMembers/Members";
 import { getMyGymInfo } from "../../../../services/membersService";
 
 function ViewGym () {
