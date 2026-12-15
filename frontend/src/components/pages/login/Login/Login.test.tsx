@@ -3,8 +3,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom"
 import Login from "./Login"
 import {render, screen, waitFor} from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { login } from "../../../services/authService"
-import { LocationDisplay } from "../../../test/LocationDisplay"
+import { login } from "../../../../services/authService"
+import { LocationDisplay } from "../../../../test/LocationDisplay"
 
 vi.mock("../../../services/authService", () => ({
     login: vi.fn(),

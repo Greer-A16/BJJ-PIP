@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Form, Input, Button, Alert, Row, Col, Select, DatePicker } from "antd";
 import { useNavigate } from "react-router-dom";
 
-import { createAccount } from "../../../services/authService";
+import { createAccount } from "../../../../services/authService";
 
 const { Option } = Select;
 

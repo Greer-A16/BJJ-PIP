@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { login } from "../../../services/authService";
+import { login } from "../../../../services/authService";
 import { Input, Form, Button, Alert, Col, Row } from "antd";
 
 interface LoginDetails {
