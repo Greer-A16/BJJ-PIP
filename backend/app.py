@@ -21,7 +21,7 @@ from blueprints.match_videos.match_videos import match_videos_bp
 app = Flask(__name__)
 CORS(
     app,
-    origins=["http://localhost:5173"],
+    origins=["http://localhost:5174"],
     allow_headers=["Content-Type", "Authorization", "x-access-token"]
 )
 app.register_blueprint(auth_bp)
