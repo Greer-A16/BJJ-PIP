@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { LoadingScreen } from "../../layout/LoadingScreen"
+import { LoadingScreen } from "../../../layout/LoadingScreen"
 import { useNavigate } from "react-router-dom";
 import { Button, Table, type TableProps } from "antd";
-import { getUserGyms } from "../../../services/gymService";
+import { getUserGyms } from "../../../../services/gymService";
 
 
 function MyGyms () {

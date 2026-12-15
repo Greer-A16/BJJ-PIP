@@ -1,7 +1,7 @@
 import { Button, Modal, Select } from "antd";
 
-import type { TechniqueModalProps } from "../../../types/trainingSession";
-import { LoadingScreen } from "../../layout/LoadingScreen";
+import type { TechniqueModalProps } from "../../../../types/trainingSession";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
 
 // import type { TechniqueModalProps } from "../types/trainingSession";
 // import { LoadingScreen } from "../../../layout/LoadingScreen";

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getOneGym } from "../../../services/gymService";
-import { LoadingScreen } from "../../layout/LoadingScreen";
+import { getOneGym } from "../../../../services/gymService";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
 import { Button, Col, Row } from "antd";
-import type { Gym } from "../../../types/gym";
-import Members from "../Members/Members";
-import { getMyGymInfo } from "../../../services/membersService";
+import type { Gym } from "../../../../types/gym";
+import Members from "../../Members/Members";
+import { getMyGymInfo } from "../../../../services/membersService";
 
 function ViewGym () {
     const [ loading, setLoading ] = useState(true);

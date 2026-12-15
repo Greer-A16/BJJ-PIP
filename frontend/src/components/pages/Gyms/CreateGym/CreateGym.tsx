@@ -1,6 +1,6 @@
 import { Button, Col, Form, Input, message, Row } from "antd";
 import { useNavigate } from "react-router-dom";
-import { createNewGym } from "../../../services/gymService";
+import { createNewGym } from "../../../../services/gymService";
 
 
 

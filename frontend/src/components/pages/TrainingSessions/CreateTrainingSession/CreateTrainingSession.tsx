@@ -1,6 +1,6 @@
 import { Button, Col, Row } from "antd";
 import { useNavigate } from "react-router-dom";
-import { useCreateTrainingSession } from "../../hooks/TrainingSessions/useCreateTrainingSession";
+import { useCreateTrainingSession } from "../../../hooks/TrainingSessions/useCreateTrainingSession";
 import { TrainingSessionForm } from "./TrainingSessionForm";
 import { SessionSummary } from "./TrainingSessionSummary";
 import { TechniquesTable } from "./TechniquesTable";

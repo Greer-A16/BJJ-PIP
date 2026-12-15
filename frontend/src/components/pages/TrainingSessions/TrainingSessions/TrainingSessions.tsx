@@ -1,10 +1,10 @@
-import type { TrainingSession } from "../../../types/trainingSession";
-import { trainingSessionTechniqueColumns, type Technique } from "../../../types/technique";
+import type { TrainingSession } from "../../../../types/trainingSession";
+import { trainingSessionTechniqueColumns, type Technique } from "../../../../types/technique";
 import { Button, Table } from "antd";
 import { useNavigate } from "react-router-dom";
-import { LoadingScreen } from "../../layout/LoadingScreen";
-import { trainingSessionColumns } from "../../../types/trainingSession";
-import { useTrainingSessions } from "../../hooks/TrainingSessions/useTrainingSessions";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
+import { trainingSessionColumns } from "../../../../types/trainingSession";
+import { useTrainingSessions } from "../../../hooks/TrainingSessions/useTrainingSessions";
 
 function TrainingSessions() {
 

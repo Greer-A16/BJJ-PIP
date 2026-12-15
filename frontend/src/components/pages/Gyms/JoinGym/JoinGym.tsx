@@ -1,5 +1,5 @@
 import { Button, Form, Input, message } from "antd";
-import { sendGymRequest } from "../../../services/gymRequestService";
+import { sendGymRequest } from "../../../../services/gymRequestService";
 
 
 function JoinGym() {

@@ -1,6 +1,6 @@
 import { Button, Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import type { Technique } from "../../../types/technique";
+import type { Technique } from "../../../../types/technique";
 
 interface TechniquesTableProps {
     techniques: Technique[];
