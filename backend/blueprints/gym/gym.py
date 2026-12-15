@@ -123,7 +123,7 @@ def show_one_gym(id):
     else:
 
         ## Return an error message that the training session was not found
-        return make_response(jsonify({"error": "Training Session Not Found"}), 404)
+        return make_response(jsonify({"error": "Gym Not Found"}), 404)
 
 ## User endpoint to create a new gym
 @gym_bp.route("/api/v1.0/gym", methods=["POST"])
@@ -270,7 +270,7 @@ def edit_gym(id):
         if result.matched_count == 0:
 
             ## Return an error that says the training session was not found
-            return make_response(jsonify({"error": "Training Session not found"}), 404)
+            return make_response(jsonify({"error": "Gym not found"}), 404)
 
         ## Link to get the updated position
         updated_gym_link = ("http://localhost:5001/api/v1.0/gyms/" + id)

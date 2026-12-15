@@ -84,9 +84,12 @@ function ViewGym () {
                             </Col>
                             <Col span={1}></Col>
                             <Col span={8}>
-                                <Members>
-
-                                </Members>
+                                <Button
+                                    type="primary"
+                                    onClick={() => navigate(`/gym/${gym_id}/members`)}
+                                > 
+                                    View Members
+                                </Button>
                             </Col>
                         </Row>
                         <Row style={{ marginTop: 24}}>

@@ -27,6 +27,7 @@ import Matches from './components/pages/Matches/Matches/Matches';
 import CreateMatch from './components/pages/Matches/CreateMatch/CreateMatch';
 import ViewMatch from './components/pages/Matches/ViewOneMatch/ViewMatch';
 import ViewMatchAnalysis from './components/pages/MatchAnalysis/MatchAnalysis/ViewMatchAnalysis';
+import Members from './components/pages/Members/GymMembers/Members';
 
 function App() {
 
@@ -139,6 +140,10 @@ function App() {
             <Route
               path="/match-analysis/:id"
               element={<ViewMatchAnalysis />}
+            />
+            <Route
+              path='/gym/:gym_id/members'
+              element={<Members />}
             />
           </Route>
         </Route>
