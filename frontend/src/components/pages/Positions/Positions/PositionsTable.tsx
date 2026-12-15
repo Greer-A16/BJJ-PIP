@@ -1,6 +1,6 @@
 import { Button, Table } from "antd";
 import { useNavigate } from "react-router-dom";
-import type { PositionTableProps } from "../../../types/position";
+import type { PositionTableProps } from "../../../../types/position";
 
 
 export function PositionsTable({currentPage, positions, positionColumns, loading, handleChange}: PositionTableProps) {

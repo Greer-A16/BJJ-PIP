@@ -1,5 +1,5 @@
 import { Timeline } from "antd";
-import type { EventTimelineProps } from "../../../types/match_analysis";
+import type { EventTimelineProps } from "../../../../types/match_analysis";
 
 function EventTimeline({events, videoRef}: EventTimelineProps) {
 

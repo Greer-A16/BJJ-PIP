@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { type TableProps } from "antd";
-import { LoadingScreen } from "../../layout/LoadingScreen";
-import { useColumnSearch } from "../../hooks/useColumnSearch";
-import type { Position } from "../../../types/position";
-import { usePositions } from "../../hooks/Positions/usePositions";
-import { getPositionColumns } from "../../../types/position";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
+import { useColumnSearch } from "../../../hooks/useColumnSearch";
+import type { Position } from "../../../../types/position";
+import { usePositions } from "../../../hooks/Positions/usePositions";
+import { getPositionColumns } from "../../../../types/position";
 import { PositionsTable } from "./PositionsTable";
 
 type OnChange = NonNullable<TableProps<Position>['onChange']>;

@@ -1,7 +1,7 @@
 import { Button, Col, Form, Input, message, Row, Select } from "antd";
-import { createPosition } from "../../../services/positionService";
+import { createPosition } from "../../../../services/positionService";
 import { useNavigate } from "react-router-dom";
-import type { Position } from "../../../types/position";
+import type { Position } from "../../../../types/position";
 
 
 function CreatePosition() {

@@ -1,5 +1,5 @@
 import { Card } from "antd";
-import type { MatchVideoPlayerProps } from "../../../types/match_analysis";
+import type { MatchVideoPlayerProps } from "../../../../types/match_analysis";
 
 function MatchVideoPlayer({ videoUrl, videoRef}:MatchVideoPlayerProps) {
 

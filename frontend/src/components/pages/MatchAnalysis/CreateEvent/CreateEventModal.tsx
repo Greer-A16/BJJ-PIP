@@ -1,5 +1,5 @@
 import { Button, Form, Input, InputNumber, Modal, Select } from "antd";
-import type { CreateEventModalProps } from "../../../types/match_analysis";
+import type { CreateEventModalProps } from "../../../../types/match_analysis";
 
 function CreateEventModal({open, form, onCancel, onFinish}: CreateEventModalProps) {
     return(

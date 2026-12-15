@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import {Card,Typography,Button,Form,Divider,message} from "antd";
-import { createMatchEvent } from "../../../services/matchEventService";
+import { createMatchEvent } from "../../../../services/matchEventService";
 import { useRef } from "react";
-import CreateEventModal from "./CreateEventModal";
+import CreateEventModal from "../CreateEvent/CreateEventModal";
 import MatchVideoPlayer from "./MatchVideoPlayer";
 import EventTimeline from "./EventTimeline";
-import { useMatchAnalysis } from "../../hooks/MatchAnalysis/useMatchAnalysis";
+import { useMatchAnalysis } from "../../../hooks/MatchAnalysis/useMatchAnalysis";
 const { Title, Text } = Typography;
 
 function ViewMatchAnalysis() {
