@@ -1,4 +1,5 @@
 import type { TableProps } from "antd";
+import type { GymRequest } from "./gym_request";
 
 export interface Members {
     user_id: string;
@@ -40,5 +41,19 @@ export const memberColumns: TableProps<Members>["columns"] = [
 
 export interface MembersTableProps {
     gymMembers: Members[];
-    gym_id: string;
+    gym_id?: string;
+    isOwner: boolean;
+    requestNo: number;
+    handleOpenModal: () => void;
+}
+
+
+export interface JoinRequestModalProps {
+    isModalOpen: boolean;
+    handleCloseModal: () => void;
+    handleRequest: (
+        requestId: string,
+        status: "approved" | "rejected"
+    ) => Promise<void>;
+    gymRequests: GymRequest[];
 }

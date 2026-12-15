@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import { getGymRequests } from "../../../services/gymRequestService";
+import { getGymRequests, updateGymRequest } from "../../../services/gymRequestService";
 import { getOneGym } from "../../../services/gymService";
 import { getGymMembers } from "../../../services/membersService";
 import { useParams } from "react-router-dom";
 import { getUserId } from "../../../services/authService";
 import type { GymRequest } from "../../../types/gym_request";
 import type { Gym } from "../../../types/gym";
+import { message } from "antd";
 
 export function useMembers() {
     const [ gym, setGym] = useState<Gym | null>(null);
     const [ gymMembers, setGymMembers] = useState([]);
-    // const [ gymRequests, setGymRequests] = <GymRequest[]>([]);
+    const [gymRequests, setGymRequests] = useState<GymRequest[]>([]);
     const [ requestNo, setRequestNo] = useState(0);
     const [ isModalOpen, setIsModalOpen] = useState(false);
 
@@ -19,6 +20,7 @@ export function useMembers() {
     const isOwner = gym?.owner_user_id === currentUserId;
 
     const { gym_id } = useParams<{ gym_id: string }>();        
+    
     const handleOpenModal = () => {
         setIsModalOpen(true);
     }
@@ -38,9 +40,9 @@ export function useMembers() {
                 const memberData = await getGymMembers(gym_id);
                 setGymMembers(memberData);
 
-                // const requests = await getGymRequests();
-                // setGymRequests(requests);
-                // setRequestNo(requests.length);
+                const requests = await getGymRequests();
+                setGymRequests(requests);
+                setRequestNo(requests.length);
 
             } catch (error) {
                 console.error(error);
@@ -49,17 +51,44 @@ export function useMembers() {
         fetchOneGym();
     }, [gym_id])
 
+    const handleRequest = async (requestId: string,status: "approved" | "rejected") => {
+        try {
+
+            await updateGymRequest(
+                requestId,
+                status
+            );
+
+            setGymRequests(prev =>
+                prev.map(request =>
+                    request.request_id === requestId
+                        ? {
+                            ...request,
+                            status
+                        }
+                        : request
+                )
+            );
+            message.success(
+                `Request ${status}`
+            );
+        } catch (error: any) {
+            message.error(
+                error.message
+            );
+        }
+    };
+
     return {
         gym, 
         isOwner, 
         gymMembers,
-        // gymRequests,
+        gymRequests,
         requestNo,
         isModalOpen,
         handleOpenModal,
         handleCloseModal,
-        gym_id
-
-        
+        gym_id,
+        handleRequest
     }
 }

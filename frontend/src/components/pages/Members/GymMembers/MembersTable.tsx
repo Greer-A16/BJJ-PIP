@@ -1,7 +1,7 @@
-import { Table } from "antd";
+import { Badge, Button, Table } from "antd";
 import type { MembersTableProps } from "../../../../types/members";
 import { memberColumns } from "../../../../types/members";
-function MembersTable({gymMembers}: MembersTableProps) {
+function MembersTable({gymMembers, isOwner, requestNo, handleOpenModal}: MembersTableProps) {
     return(
         <Table
             columns={memberColumns}
@@ -10,7 +10,7 @@ function MembersTable({gymMembers}: MembersTableProps) {
             size="small"
             footer={() => (
                 <>
-                    {/* {isOwner && (
+                    {isOwner && (
                         <Badge
                             count={requestNo}
                         >
@@ -20,7 +20,7 @@ function MembersTable({gymMembers}: MembersTableProps) {
                                 View Requests
                             </Button>
                         </Badge>
-                    )} */}
+                    )}
                 </>
             )}
         />   

@@ -1,44 +1,24 @@
-import { Button, message, Modal, Table } from "antd"
-import { updateGymRequest } from "../../../../services/gymRequestService";
+import { Button, Modal, Table } from "antd"
 import type { GymRequest } from "../../../../types/gym_request";
+import type { JoinRequestModalProps } from "../../../../types/members";
+    
+function JoinRequestsModal ({isModalOpen, handleCloseModal, gymRequests, handleRequest}: JoinRequestModalProps) {
 
-const handleRequest = async (requestId: string,status: "approved" | "rejected") => {
-    try {
-
-        await updateGymRequest(
-            requestId,
-            status
-        );
-
-        setGymRequests(prev =>
-            prev.map(request =>
-                request.request_id === requestId
-                    ? {
-                        ...request,
-                        status
-                    }
-                    : request
-            )
-        );
-        message.success(
-            `Request ${status}`
-        );
-    } catch (error: any) {
-        message.error(
-            error.message
-        );
-    }
-};
-const requestColumns = [
+    const getRequestColumns = (
+        handleRequest: (
+            requestId: string,
+            status: "approved" | "rejected"
+        ) => Promise<void>
+    ) => [
         {
             title: "User",
             dataIndex: "user_name",
-            key: "user_name"
+            key: "user_name",
         },
         {
             title: "Status",
             dataIndex: "status",
-            key: "status"
+            key: "status",
         },
         {
             title: "Actions",
@@ -54,6 +34,7 @@ const requestColumns = [
                     >
                         Accept
                     </Button>
+
                     <Button
                         danger
                         onClick={() =>
@@ -63,21 +44,19 @@ const requestColumns = [
                         Decline
                     </Button>
                 </>
-            )
-        }
+            ),
+        },
     ];
-    
-function JoinRequestsModal () {
-  return(
+    return(
         <Modal
-        open={isModalOpen}
-        onCancel={handleCloseModal}
-    >
+            open={isModalOpen}
+            onCancel={handleCloseModal}
+        >
         <h2 style={{ color: "black" }}>
             Join Requests
         </h2>
         <Table
-            columns={requestColumns}
+            columns={getRequestColumns(handleRequest)}
             dataSource={gymRequests}
             rowKey="request_id"
         />
