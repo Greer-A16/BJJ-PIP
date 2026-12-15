@@ -73,3 +73,38 @@ export default defineConfig([
 ])
 
 ```
+
+
+The File Structure Formtat should be as follows:
+
+/src -
+
+  - /assets
+
+  - /components
+
+    - /hooks
+      - /"sectionName"
+        - /"useSectionHook"
+
+    - /layout
+      - layoutfiles
+
+    - /pages
+      -/"sectionName"
+        - /"sectionPage"
+          -/"sectionPageComponents
+
+    - /utils
+      - /"utilFiles"
+
+  - /services
+    -/"serviceFiles"
+
+  - /test
+    -/"testFiles"
+
+  - /types
+    - /"typeFiles"
+    
+  - app.tsx

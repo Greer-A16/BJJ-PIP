@@ -1,28 +1,32 @@
 import './App.css'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import Login from './components/pages/login/Login'
-import Dashboard from './components/pages/Dashboard/Dashboard';
+import Login from './components/pages/login/Login/Login'
+import Dashboard from './components/pages/Dashboard/Dashboard/Dashboard';
 import AppLayout from './components/layout/AppLayout';
-import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions';
-import Techniques from './components/pages/Techniques/Techniques';
-import Positions from './components/pages/Positions/Positions';
-import Sequences from './components/pages/Sequences/Sequences';
-import CreateTrainingSession from './components/pages/TrainingSessions/CreateTrainingSession';
-import CreateTechnique from './components/pages/Techniques/CreateTechnique';
-import CreatePosition from './components/pages/Positions/CreatePosition';
-import CreateSequence from './components/pages/Sequences/CreateSequence';
-import CreateSequenceSteps from './components/pages/SequenceSteps/CreateSequenceSteps';
-import CreateGym from './components/pages/Gyms/CreateGym';
-import MyGyms from './components/pages/Gyms/MyGyms';
-import ViewGym from './components/pages/Gyms/ViewGym';
-import CreateAccount from './components/pages/login/CreateAccount';
-import JoinGym from './components/pages/Gyms/JoinGym';
+import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions/TrainingSessions';
+import Techniques from './components/pages/Techniques/Techniques/Techniques';
+import Positions from './components/pages/Positions/Positions/Positions';
+import Sequences from './components/pages/Sequences/Sequences/Sequences';
+import CreateTrainingSession from './components/pages/TrainingSessions/CreateTrainingSession/CreateTrainingSession';
+import CreateTechnique from './components/pages/Techniques/CreateTechnique/CreateTechnique';
+import CreatePosition from './components/pages/Positions/CreatePosition/CreatePosition';
+import CreateSequence from './components/pages/Sequences/CreateSequences/CreateSequence';
+import CreateSequenceSteps from './components/pages/SequenceSteps/CreateSequenceSteps/CreateSequenceSteps';
+import CreateGym from './components/pages/Gyms/CreateGym/CreateGym';
+import MyGyms from './components/pages/Gyms/MyGyms/MyGyms';
+import ViewGym from './components/pages/Gyms/ViewGym/ViewGym';
+import CreateAccount from './components/pages/login/CreateAccount/CreateAccount';
+import JoinGym from './components/pages/Gyms/JoinGym/JoinGym';
 import Network from './components/pages/Network/Network';
-import MyClasses from './components/pages/Classes/MyClasses';
-import RegisterClasses from './components/pages/Classes/RegisterClasses';
-import ScheduleClass from './components/pages/Classes/ScheduleClass';
-import ViewScheduledClassInstance from './components/pages/Classes/ViewScheduledClassInstance';
+import MyClasses from './components/pages/Classes/MyClasses/MyClasses';
+import RegisterClasses from './components/pages/Classes/RegisterClasses/RegisterClasses';
+import ScheduleClass from './components/pages/Classes/ScheduleClasses/ScheduleClass';
+import ViewScheduledClassInstance from './components/pages/Classes/ViewClassInstance/ViewScheduledClassInstance';
 import ProtectedRoute from './components/layout/ProtectedRoute';
+import Matches from './components/pages/Matches/Matches/Matches';
+import CreateMatch from './components/pages/Matches/CreateMatch/CreateMatch';
+import ViewMatch from './components/pages/Matches/ViewOneMatch/ViewMatch';
+import ViewMatchAnalysis from './components/pages/MatchAnalysis/MatchAnalysis/ViewMatchAnalysis';
 
 function App() {
 
@@ -119,6 +123,22 @@ function App() {
             <Route
               path='/gym/:gym_id/class/:scheduled_class_id/date/:session_date'
               element={<ViewScheduledClassInstance />}
+            />
+            <Route
+              path='/matches'
+              element={<Matches />}
+            />
+            <Route
+              path='/matches/create'
+              element={<CreateMatch />}
+            />
+            <Route
+              path="/matches/:id"
+              element={<ViewMatch />}
+            />
+            <Route
+              path="/match-analysis/:id"
+              element={<ViewMatchAnalysis />}
             />
           </Route>
         </Route>

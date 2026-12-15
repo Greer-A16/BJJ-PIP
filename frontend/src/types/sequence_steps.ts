@@ -1,3 +1,6 @@
+import type { FormInstance } from "antd";
+import type { Technique } from "./technique";
+
 export interface SequenceSteps {
     _id: string;
     userId: string;
@@ -54,3 +57,12 @@ export const sequenceStepsColumns = [
         render: (date: string) => new Date(date).toLocaleDateString("en-GB"),
     },
 ];
+
+export interface SequenceStepsFormProps {
+    form: FormInstance<SequenceSteps>;
+    techniques: Technique[];
+    isSubmitting: boolean;
+    onSubmit: (values: SequenceSteps) => Promise<void>;
+    selectedTechniqueId: string | null;
+    setSelectedTechniqueId: React.Dispatch<React.SetStateAction<string | null>>;
+}

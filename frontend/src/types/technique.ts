@@ -1,4 +1,5 @@
-import type { TableProps } from "antd";
+import type { FormInstance, TableProps } from "antd";
+import type { Position } from "./position";
 
 type BuildTechniqueColumnsProps = {
     filteredInfo: any;
@@ -18,7 +19,7 @@ export interface Technique {
     updated_at: string;
 }
 
-export interface CreateTechnique {
+export interface CreateTechniqueProps {
     name: string;
     starting_position: string;
     ending_position: string;
@@ -137,3 +138,35 @@ export const techniqueColumns = ({ filteredInfo, getColumnSearchProps,}: BuildTe
                 new Date(date).toLocaleDateString("en-GB")
         }
 ];
+
+export interface TechniqueFormProps {
+    form: FormInstance<CreateTechniqueProps>;
+    positions: Position[];
+    isSubmitting: boolean;
+    onSubmit: (values: CreateTechniqueProps) => Promise<void>;
+}
+
+export const ATTIRE_OPTIONS = [
+    { value: "Gi", label: "Gi" },
+    { value: "No-Gi", label: "No-Gi" },
+    { value: "Mixed", label: "Mixed" },
+];
+
+export const TECHNIQUE_TYPE_OPTIONS = [                          
+    { label: "Guard Off Balance", value: "Guard Off Balance" },
+    { label: "Back Take", value: "Back Take" },
+    { label: "Guard Transition", value: "Guard Transition" },
+    { label: "Sweep", value: "Sweep" },
+    { label: "Wrestle Up", value: "Wrestle Up" },
+    { label: "Pin Transition", value: "Pin Transition" },
+    { label: "Submission", value: "Submission" },
+    { label: "Pin Escape", value: "Pin Escape" },                                   
+]
+
+export interface TechniqueTableProps {
+    currentPage: number;
+    techniques: Technique[];
+    handleChange: NonNullable<TableProps<Technique>["onChange"]>;
+    techniqueTableColumns: TableProps<Technique>["columns"];
+    loading: boolean;
+}
