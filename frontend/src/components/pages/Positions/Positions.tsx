@@ -1,11 +1,11 @@
 import { useState } from "react"
-import { Button, Table, type TableProps } from "antd";
-import { useNavigate } from "react-router-dom";
+import { type TableProps } from "antd";
 import { LoadingScreen } from "../../layout/LoadingScreen";
 import { useColumnSearch } from "../../hooks/useColumnSearch";
 import type { Position } from "../../../types/position";
 import { usePositions } from "../../hooks/Positions/usePositions";
 import { getPositionColumns } from "../../../types/position";
+import { PositionsTable } from "./PositionsTable";
 
 type OnChange = NonNullable<TableProps<Position>['onChange']>;
 type Filters = Parameters<OnChange>[1];
@@ -16,8 +16,6 @@ function Positions() {
     const [ currentPage, setCurrentPage] = useState(1);
     const { getColumnSearchProps } = useColumnSearch<Position>();
     const positionColumns = getPositionColumns( filteredInfo, getColumnSearchProps);
-
-    const navigate = useNavigate();
 
     const handleChange: OnChange = (pagination, filters, sorter, extra) => {
         console.log("Various parameters", pagination, filters, sorter);
@@ -37,32 +35,14 @@ function Positions() {
             {!loading && (
                 <>
                     <h1>Positions</h1>
-
-                    <Table
-                        columns={positionColumns}
-                        dataSource={positions}
-                        rowKey="_id"
+                    <PositionsTable
+                        currentPage={currentPage}
+                        positions={positions}
+                        positionColumns={positionColumns}
+                        handleChange={handleChange}
                         loading={loading}
-                        style={{ marginTop: 24}}
-                        onChange={handleChange}
-                        size="small"
-                        pagination={{
-                            current: currentPage,
-                            pageSize: 10
-                        }}
-                        onRow={() => ({
-                            style: { fontSize: 15}
-                        })}
-                        scroll={{ x: "max-content"}}
-                        footer={() => (
-                            <Button
-                                type="primary"      
-                                onClick={() => navigate("/positions/create")}
-                            >
-                                Add New Position
-                            </Button>
-                        )}
                     />
+                    
                 </>
             )}
         </>

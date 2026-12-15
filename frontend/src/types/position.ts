@@ -115,3 +115,11 @@ export const getPositionColumns = (
         },
     ];
 };
+
+export interface PositionTableProps {
+    currentPage: number;
+    positions: Position[];
+    loading: boolean;
+    handleChange: NonNullable<TableProps<Position>["onChange"]>;
+    positionColumns: TableProps<Position>["columns"]
+}
