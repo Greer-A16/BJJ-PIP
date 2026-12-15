@@ -1,10 +1,10 @@
 import { useState } from "react"
-import { techniqueColumns, type Technique } from "../../../types/technique"
+import { techniqueColumns, type Technique } from "../../../../types/technique"
 import { type TableProps,} from "antd";
 
-import { LoadingScreen } from "../../layout/LoadingScreen";
-import { useColumnSearch } from "../../hooks/useColumnSearch";
-import { useTechniques } from "../../hooks/Techniques/useTechniques";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
+import { useColumnSearch } from "../../../hooks/useColumnSearch";
+import { useTechniques } from "../../../hooks/Techniques/useTechniques";
 import { TechniqueTable } from "./TechniqueTable";
 
 type OnChange = NonNullable<TableProps<Technique>['onChange']>;

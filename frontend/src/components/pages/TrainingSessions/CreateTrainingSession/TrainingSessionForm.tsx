@@ -9,9 +9,9 @@ import {
     Select,
 } from "antd";
 
-import { ATTIRE_OPTIONS, SESSION_TYPE_OPTIONS } from "../../../types/trainingSession";
+import { ATTIRE_OPTIONS, SESSION_TYPE_OPTIONS } from "../../../../types/trainingSession"
 
-import type { TrainingSessionFormProps } from "../../../types/trainingSession";
+import type { TrainingSessionFormProps } from "../../../../types/trainingSession";
 
 export function TrainingSessionForm({
     form,

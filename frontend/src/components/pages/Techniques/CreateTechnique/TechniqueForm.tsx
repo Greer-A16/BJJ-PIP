@@ -1,6 +1,6 @@
 
 import { Button, Col, Form, Input, Row, Select } from "antd";
-import { ATTIRE_OPTIONS, TECHNIQUE_TYPE_OPTIONS, type TechniqueFormProps } from "../../../types/technique";
+import { ATTIRE_OPTIONS, TECHNIQUE_TYPE_OPTIONS, type TechniqueFormProps } from "../../../../types/technique";
 
 export function TechniqueForm({
     form,

@@ -2,10 +2,10 @@
 import { Button, Col, Form, message, Row } from "antd";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createTechnique } from "../../../services/techniqueService";
-import type { CreateTechniqueProps } from "../../../types/technique";
-import { LoadingScreen } from "../../layout/LoadingScreen";
-import { usePositions } from "../../hooks/Positions/usePositions";
+import { createTechnique } from "../../../../services/techniqueService";
+import type { CreateTechniqueProps } from "../../../../types/technique";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
+import { usePositions } from "../../../hooks/Positions/usePositions";
 import { TechniqueForm } from "./TechniqueForm";
 
 function CreateTechnique() {

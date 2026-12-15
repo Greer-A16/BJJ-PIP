@@ -4,7 +4,7 @@ import Login from './components/pages/login/Login'
 import Dashboard from './components/pages/Dashboard/Dashboard';
 import AppLayout from './components/layout/AppLayout';
 import TrainingSessions from './components/pages/TrainingSessions/TrainingSessions/TrainingSessions';
-import Techniques from './components/pages/Techniques/Techniques';
+import Techniques from './components/pages/Techniques/Techniques/Techniques';
 import Positions from './components/pages/Positions/Positions';
 import Sequences from './components/pages/Sequences/Sequences';
 import CreateTrainingSession from './components/pages/TrainingSessions/CreateTrainingSession/CreateTrainingSession';
