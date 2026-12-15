@@ -1,5 +1,5 @@
 import { Button, Modal, Table } from "antd";
-import { useCreateSequenceSteps } from "../../hooks/SequenceSteps/useCreateSequenceSteps";
+import { useCreateSequenceSteps } from "../../../hooks/SequenceSteps/useCreateSequenceSteps";
 import { SequenceStepsForm } from "./SequenceStepsForm";
 
 function CreateSequenceSteps() {

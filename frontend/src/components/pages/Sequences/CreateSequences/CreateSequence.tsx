@@ -1,5 +1,5 @@
 import { Button, Col, Form, Input, message, Row } from "antd";
-import { createSequence } from "../../../services/sequenceService"
+import { createSequence } from "../../../../services/sequenceService"
 import { useNavigate } from "react-router-dom";
 
 

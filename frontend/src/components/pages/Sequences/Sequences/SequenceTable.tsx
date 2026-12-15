@@ -1,6 +1,6 @@
 import { Button, Table } from "antd";
-import { sequenceColumns, type Sequence, type SequenceTableProps } from "../../../types/sequence";
-import { sequenceStepsColumns, type SequenceSteps } from "../../../types/sequence_steps";
+import { sequenceColumns, type Sequence, type SequenceTableProps } from "../../../../types/sequence";
+import { sequenceStepsColumns, type SequenceSteps } from "../../../../types/sequence_steps";
 import { useNavigate } from "react-router-dom";
 
 export function SequenceTable({sequences, loadingSequences, loadingSequenceSteps, fetchSequenceSteps, sequenceSteps}: SequenceTableProps) {

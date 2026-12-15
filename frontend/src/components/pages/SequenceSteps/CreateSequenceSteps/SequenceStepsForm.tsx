@@ -1,5 +1,5 @@
 import { Button, Col, Form, Input, Row, Select } from "antd";
-import type { SequenceStepsFormProps } from "../../../types/sequence_steps"; 
+import type { SequenceStepsFormProps } from "../../../../types/sequence_steps"; 
 
 export function SequenceStepsForm({
     form,

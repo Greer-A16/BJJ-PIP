@@ -1,5 +1,5 @@
-import { LoadingScreen } from "../../layout/LoadingScreen";
-import { useSequences } from "../../hooks/Sequences/useSequences";
+import { LoadingScreen } from "../../../layout/LoadingScreen";
+import { useSequences } from "../../../hooks/Sequences/useSequences";
 import { SequenceTable } from "./SequenceTable";
 
 function Sequences() {
