@@ -162,3 +162,11 @@ export const TECHNIQUE_TYPE_OPTIONS = [
     { label: "Submission", value: "Submission" },
     { label: "Pin Escape", value: "Pin Escape" },                                   
 ]
+
+export interface TechniqueTableProps {
+    currentPage: number;
+    techniques: Technique[];
+    handleChange: NonNullable<TableProps<Technique>["onChange"]>;
+    techniqueTableColumns: TableProps<Technique>["columns"];
+    loading: boolean;
+}
