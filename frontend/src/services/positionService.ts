@@ -48,3 +48,25 @@ export async function createPosition(
 
     return response.json();
 }
+
+export async function deletePosition(id: string) {
+    console.log("Deleting:", id);
+
+    const token = getToken();
+
+    const response = await apiClient(
+        `${API_URL}/positions/${id}`,
+        {
+            method: "DELETE",
+            headers: {
+                "x-access-token": token || ""
+            }
+        }
+    );
+
+    if (!response.ok) {
+        const error = await response.json();
+        console.log(error);
+        throw new Error("Failed to delete position");
+    }
+}

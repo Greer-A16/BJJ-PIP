@@ -121,5 +121,7 @@ export interface PositionTableProps {
     positions: Position[];
     loading: boolean;
     handleChange: NonNullable<TableProps<Position>["onChange"]>;
-    positionColumns: TableProps<Position>["columns"]
+    positionColumns: TableProps<Position>["columns"];
+    fetchPositions: () => Promise<void>;
+
 }
