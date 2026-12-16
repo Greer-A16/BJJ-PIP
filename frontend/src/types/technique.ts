@@ -169,4 +169,5 @@ export interface TechniqueTableProps {
     handleChange: NonNullable<TableProps<Technique>["onChange"]>;
     techniqueTableColumns: TableProps<Technique>["columns"];
     loading: boolean;
+    fetchtechnique: () => Promise<void>;
 }

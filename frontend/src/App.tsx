@@ -29,6 +29,7 @@ import ViewMatch from './components/pages/Matches/ViewOneMatch/ViewMatch';
 import ViewMatchAnalysis from './components/pages/MatchAnalysis/MatchAnalysis/ViewMatchAnalysis';
 import Members from './components/pages/Members/GymMembers/Members';
 import EditPosition from './components/pages/Positions/EditPosition/EditPosition';
+import EditTechnique from './components/pages/Techniques/EditTechnique/EditTechnique';
 
 function App() {
 
@@ -65,6 +66,10 @@ function App() {
             <Route
               path='/techniques/create'
               element={<CreateTechnique />}
+            />
+            <Route
+              path='/techniques/edit/:id'
+              element={<EditTechnique />}
             />
             <Route
               path='/positions'
