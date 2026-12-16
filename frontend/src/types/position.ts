@@ -11,7 +11,7 @@ export interface Position {
     updated_at: string;
 }
 
-export interface CreatePosition {
+export interface CreatePositionRequest {
     name: string;
     description?: string;
     attire: string;

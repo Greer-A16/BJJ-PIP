@@ -1,4 +1,4 @@
-import type { CreatePosition } from "../types/position";
+import type { CreatePositionRequest } from "../types/position";
 import { apiClient } from "./apiService";
 import { getToken } from "./authService";
 
@@ -22,7 +22,7 @@ export async function getPositions() {
 }
 
 export async function createPosition(
-    positionData: CreatePosition
+    positionData: CreatePositionRequest
 ) {
     const token = getToken();
     const formData = new FormData();
@@ -69,4 +69,55 @@ export async function deletePosition(id: string) {
         console.log(error);
         throw new Error("Failed to delete position");
     }
+}
+
+export async function getPosition(id: string) {
+    const token = getToken();
+
+    const response = await apiClient(
+        `${API_URL}/positions/${id}`,
+        {
+            method: "GET",
+            headers: {
+                "x-access-token": token || ""
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch position");
+    }
+
+    return response.json();
+}
+
+export async function updatePosition(
+    id: string,
+    positionData: CreatePositionRequest
+) {
+    const token = getToken();
+
+    const formData = new FormData();
+
+    formData.append("name", positionData.name);
+    formData.append("description", positionData.description || "");
+    formData.append("attire", positionData.attire);
+    formData.append("position_type", positionData.position_type);
+
+    const response = await apiClient(
+        `${API_URL}/positions/${id}`,
+        {
+            method: "PUT",
+            headers: {
+                "x-access-token": token || ""
+            },
+            body: formData
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to update position");
+    }
+
+    return response.json();
 }

@@ -28,6 +28,7 @@ import CreateMatch from './components/pages/Matches/CreateMatch/CreateMatch';
 import ViewMatch from './components/pages/Matches/ViewOneMatch/ViewMatch';
 import ViewMatchAnalysis from './components/pages/MatchAnalysis/MatchAnalysis/ViewMatchAnalysis';
 import Members from './components/pages/Members/GymMembers/Members';
+import EditPosition from './components/pages/Positions/EditPosition/EditPosition';
 
 function App() {
 
@@ -72,6 +73,10 @@ function App() {
             <Route
               path='/positions/create'
               element={<CreatePosition />}
+            />
+            <Route
+              path="/positions/edit/:id"
+              element={<EditPosition />}
             />
             <Route
               path='/sequences'
