@@ -20,7 +20,6 @@ function TrainingSessionTechniqueTable({techniques, sessionId, onRefresh}: Props
             setSelectedRowKeys(newSelectedRowKeys);
         },
     };
-    const singleSelected = selectedRowKeys.length === 1;
     const anySelected = selectedRowKeys.length > 0;
 
     const handleDelete = async () => {
@@ -47,11 +46,6 @@ function TrainingSessionTechniqueTable({techniques, sessionId, onRefresh}: Props
         }
     };
 
-    const handleEdit = () => {
-        if (!singleSelected) return;
-
-        navigate(`/techniques/edit/${selectedRowKeys[0]}`);
-    };
     return (
         <Table<Technique>
             rowSelection={rowSelection}
@@ -66,12 +60,6 @@ function TrainingSessionTechniqueTable({techniques, sessionId, onRefresh}: Props
                         onClick={() => navigate("/techniques/create")}
                     >
                         Add New Technique
-                    </Button>
-                    <Button
-                        onClick={handleEdit}
-                        disabled={!singleSelected}
-                    >
-                        Edit Technique
                     </Button>
                     <Popconfirm
                             title="Delete Technique(s)"
