@@ -163,3 +163,30 @@ def get_all_techniques_from_one_session(id):
 
     ## Return all the found techniques
     return make_response(jsonify(data_to_return), 200)
+
+@training_session_techniques_bp.route(
+    "/api/v1.0/training_sessions/<string:sessionId>/techniques/<string:techniqueId>",
+    methods=["DELETE"]
+)
+@jwt_required
+def delete_training_session_technique(sessionId, techniqueId):
+
+    user_id = g.user_id
+
+    if not ObjectId.is_valid(sessionId) or not ObjectId.is_valid(techniqueId):
+        return make_response(jsonify({"error": "Invalid ID"}), 400)
+
+    result = training_session_techniques.delete_one({
+        "training_session_id": ObjectId(sessionId),
+        "technique_id": ObjectId(techniqueId),
+        "user_id": user_id
+    })
+
+    if result.deleted_count == 1:
+        return make_response("", 204)
+
+    return make_response(
+        jsonify({"error": "Training Session Technique Link Not Found"}),
+        404
+    )
+    

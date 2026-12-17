@@ -1,4 +1,5 @@
 import { apiClient } from "./apiService";
+import { getToken } from "./authService";
 
 const API_URL = "http://localhost:5001/api/v1.0";
 
@@ -24,4 +25,25 @@ export const createTrainingSessionTechnique = async (
     }
 
     return response.json();
+};
+
+export const deleteTrainingSessionTechnique = async (
+    sessionId: string,
+    techniqueId: string
+) => {
+    const token = getToken();
+
+    const response = await apiClient(
+        `${API_URL}/training_sessions/${sessionId}/techniques/${techniqueId}`,
+        {
+            method: "DELETE",
+            headers: {
+                "x-access-token": token || ""
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to delete Training Session Technique");
+    }
 };

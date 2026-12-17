@@ -11,7 +11,6 @@ function TrainingSessionDisplay({trainingSession}: Props) {
         <>
             <Card>
                 <Title level={2}>{trainingSession.session_type}</Title>
-
                 <Space>
                     <Text>
                         <strong>Date:</strong>{" "}
