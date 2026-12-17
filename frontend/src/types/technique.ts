@@ -143,6 +143,7 @@ export interface TechniqueFormProps {
     form: FormInstance<CreateTechniqueProps>;
     positions: Position[];
     isSubmitting: boolean;
+    submitText: string;
     onSubmit: (values: CreateTechniqueProps) => Promise<void>;
 }
 

@@ -25,10 +25,6 @@ function EditPosition() {
     const [position, setPosition] =
         useState<CreatePositionRequest>();
 
-    useEffect(() => {
-        loadPosition();
-    }, []);
-
     const loadPosition = async () => {
         try {
             if (!id) return;
@@ -50,6 +46,10 @@ function EditPosition() {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        loadPosition();
+    }, []);
 
     const handleSubmit = async (
         values: CreatePositionRequest

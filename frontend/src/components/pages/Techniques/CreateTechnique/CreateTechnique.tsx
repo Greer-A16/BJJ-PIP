@@ -59,6 +59,7 @@ function CreateTechnique() {
                 form={techniqueForm}
                 positions={positions}
                 isSubmitting={isSubmitting}
+                submitText="Create Technique"
                 onSubmit={handleCreateTechnique}
             />
         </>

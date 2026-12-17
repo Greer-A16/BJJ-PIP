@@ -82,6 +82,7 @@ function EditTechnique() {
                 form={techniqueForm}
                 positions={positions}
                 isSubmitting={isSubmitting}
+                submitText="Update Technique"
                 onSubmit={handleUpdateTechnique}
             />
         </>
