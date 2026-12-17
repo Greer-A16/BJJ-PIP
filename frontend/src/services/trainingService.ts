@@ -60,3 +60,20 @@ export const createTrainingSession = async (
 
     return await response.json();
 };
+
+export const getOneTrainingSession = async (id: string) => {
+    const token = getToken();
+
+    const response = await apiClient(`${API_URL}/training_sessions/${id}`, {
+        method: 'GET',
+        headers: {
+            "x-access-token": token || ""
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch training session");
+    }
+
+    return response.json();
+}

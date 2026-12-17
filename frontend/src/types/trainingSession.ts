@@ -1,4 +1,4 @@
-import type { FormInstance, TableProps } from "antd";
+import type { FormInstance } from "antd";
 import type { Dayjs } from "dayjs";
 import type { Technique } from "./technique";
 
@@ -26,39 +26,7 @@ export interface CreateTrainingSessionData {
     gym_id?: string;
 }
 
-export const trainingSessionColumns: TableProps<TrainingSession>["columns"] = [
-    {
-        title: "Session Type",
-        dataIndex: "session_type",
-        key: "session_type",
-    },
-    {
-        title: "Date",
-        dataIndex: "session_date",
-        key: "session_date",
-        sorter: (a, b) =>
-            new Date(a.session_date).getTime() -
-            new Date(b.session_date).getTime(),
-        defaultSortOrder: "descend",
-        render: (date: string) =>
-            new Date(date).toLocaleDateString("en-GB"),
-    },
-    {
-        title: "Duration (Minutes)",
-        dataIndex: "duration_minutes",
-        key: "duration_minutes",
-    },
-    {
-        title: "Attire",
-        dataIndex: "attire",
-        key: "attire",
-    },
-    {
-        title: "Notes",
-        dataIndex: "notes",
-        key: "notes",
-    },
-];
+// export 
 
 export interface TrainingSessionFormValues {
     session_type: string;
@@ -103,3 +71,7 @@ export const ATTIRE_OPTIONS = [
     { value: "No-Gi", label: "No-Gi" },
     { value: "Mixed", label: "Mixed" },
 ];
+
+export interface TrainingSessionDisplayTableProps {
+    id: string;
+}

@@ -1,16 +1,55 @@
 import type { TrainingSession } from "../../../../types/trainingSession";
 import { trainingSessionTechniqueColumns, type Technique } from "../../../../types/technique";
-import { Button, Table } from "antd";
+import { Button, Table, type TableProps } from "antd";
 import { useNavigate } from "react-router-dom";
 import { LoadingScreen } from "../../../layout/LoadingScreen";
-import { trainingSessionColumns } from "../../../../types/trainingSession";
 import { useTrainingSessions } from "../../../hooks/TrainingSessions/useTrainingSessions";
 
 function TrainingSessions() {
 
     const navigate = useNavigate();
     const {sessions, techniques, loading} = useTrainingSessions();
-
+    const trainingSessionColumns: TableProps<TrainingSession>["columns"] = [
+        {
+            title: "Session Type",
+            dataIndex: "session_type",
+            key: "session_type",
+            render: (text: string, record: TrainingSession) => (
+                <Button
+                    type="link"
+                    onClick={() => navigate(`/training-sessions/${record._id}`)}
+                >
+                    {text}
+                </Button>
+            ),
+        },
+        {
+            title: "Date",
+            dataIndex: "session_date",
+            key: "session_date",
+            sorter: (a, b) =>
+                new Date(a.session_date).getTime() -
+                new Date(b.session_date).getTime(),
+            defaultSortOrder: "descend",
+            render: (date: string) =>
+                new Date(date).toLocaleDateString("en-GB"),
+        },
+        {
+            title: "Duration (Minutes)",
+            dataIndex: "duration_minutes",
+            key: "duration_minutes",
+        },
+        {
+            title: "Attire",
+            dataIndex: "attire",
+            key: "attire",
+        },
+        {
+            title: "Notes",
+            dataIndex: "notes",
+            key: "notes",
+        },
+    ];
     return (
         <>
             {loading && (
