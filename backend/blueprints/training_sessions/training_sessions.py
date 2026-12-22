@@ -221,13 +221,8 @@ def edit_training_session(id):
     ## Fetching User ID from token
     user_id = g.user_id
 
-    ## Required fields
-    required_fields = [
-        "duration_minutes",
-        "attire",
-        "session_date",
-        "session_type"
-    ]
+    ## training session form fields that must be filled in when editing a training session
+    required_fields = ["duration_minutes", "attire", "session_date", "session_type"]
 
     ## Get JSON data from frontend
     data = request.get_json(silent=True)
@@ -249,17 +244,14 @@ def edit_training_session(id):
     exists = training_sessions.find_one({"_id": ObjectId(id)})
 
     if exists is None:
-        return make_response(
-            jsonify({"error": "Invalid Training Session ID"}),
-            404
-        )
+        ## Return an error message that the training session does not exist
+        return make_response(jsonify({"error": "Invalid Training Session ID"}), 404)
 
-    ## Check ownership
+    ## If the training session exists but the user ID does not match the ID of the logged in user
     if exists.get("user_id") != user_id:
-        return make_response(
-            jsonify({"error": "You can only edit your own training sessions"}),
-            403
-        )
+
+        ## Return an error message that the user cannot edit a training session that they do now own
+        return make_response(jsonify({"error": "You can only edit your own training sessions"}), 403)
 
     ## Check required fields
     if not all(
