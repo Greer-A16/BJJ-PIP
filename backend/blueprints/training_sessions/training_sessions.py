@@ -215,97 +215,141 @@ def create_training_session():
 
 ## User endpoint to edit an existing training session
 @training_sessions_bp.route("/api/v1.0/training_sessions/<string:id>", methods=["PUT"])
-## User must be logged in to edit an owned training session
 @jwt_required
 def edit_training_session(id):
 
     ## Fetching User ID from token
     user_id = g.user_id
 
-    ## training session form fields that must be filled in when editing a training session
-    required_fields = ["duration_minutes", "attire", "session_date", "session_type"]
+    ## Required fields
+    required_fields = [
+        "duration_minutes",
+        "attire",
+        "session_date",
+        "session_type"
+    ]
 
-    ## Checking the DB collection to make sure the training session already exists
-    exists = training_sessions.find_one({"_id": ObjectId(id)})
+    ## Get JSON data from frontend
+    data = request.get_json(silent=True)
 
-    ## If the training session does not exist
-    if exists is None:
-        ## Return an error message that the training session does not exist
-        return make_response(jsonify({"error": "Invalid Training Session ID"}), 404)
-
-    ## If the training session exists but the user ID does not match the ID of the logged in user
-    if exists.get("user_id") != user_id:
-
-        ## Return an error message that the user cannot edit a training session that they do now own
-        return make_response(jsonify({"error": "You can only edit your own training sessions"}), 403)
-
-    ## If all the fields in the form are present
-    if all(field in request.form for field in required_fields):
-        try:
-            ## And the duration is in minutes
-            duration_minutes = int(request.form["duration_minutes"])
-        except ValueError:
-            return make_response(jsonify({"error": "duration_minutes must be a number"}), 400)
-
-        ## Getting the current time
-        now = datetime.now(timezone.utc)
-
-        ## The data of the training session to be updated with
-        updated_training_session = {
-            
-            ## The user ID fetched from the token
-            "user_id": user_id,
-
-            ## The ID of the class ession
-            "class_session_id": request.form.get("class_session_id"),
-
-            ## The ID of the gym
-            "gym_id": request.form.get("gym_id"),
-
-            ## The date of the session
-            "session_date": request.form["session_date"],
-
-            ## The type of session
-            "session_type": request.form["session_type"],
-
-            ## The time of the training session
-            "duration_minutes": duration_minutes,
-
-            ## The attire of the training session
-            "attire": request.form["attire"],
-
-            ## The notes of the training session
-            "notes": request.form.get("notes"),
-
-            ## When the training session was last updated
-            "updated_at": now,
-        }
-
-        ## PUT query containing the training session and the user ID
-        query = {"_id": ObjectId(id), "user_id": g.user_id}
-
-        ## Updated training session
-        result= training_sessions.update_one(
-
-            ## The PUT query
-            query,
-
-            ## The updated data
-            {"$set": updated_training_session}
+    if not isinstance(data, dict):
+        return make_response(
+            jsonify({"error": "Invalid JSON request body"}),
+            400
         )
 
-        ## If the training session did not update
-        if result.matched_count == 0:
+    ## Validate training session ID
+    if not ObjectId.is_valid(id):
+        return make_response(
+            jsonify({"error": "Invalid Training Session ID"}),
+            400
+        )
 
-            ## Return an error that says the training session was not found
-            return make_response(jsonify({"error": "Training Session not found"}), 404)
+    ## Check training session exists
+    exists = training_sessions.find_one({"_id": ObjectId(id)})
 
-        ## Link to get the updated position
-        updated_training_session_link = ("http://localhost:5001/api/v1.0/training_sessions/" + id)
+    if exists is None:
+        return make_response(
+            jsonify({"error": "Invalid Training Session ID"}),
+            404
+        )
 
-        ## Return a link to the updated position in a JSON format as a URL
-        return make_response(jsonify({"message": "Training Session Updated", "url": updated_training_session_link}))
+    ## Check ownership
+    if exists.get("user_id") != user_id:
+        return make_response(
+            jsonify({"error": "You can only edit your own training sessions"}),
+            403
+        )
 
+    ## Check required fields
+    if not all(
+        field in data and data[field] is not None
+        for field in required_fields
+    ):
+        return make_response(
+            jsonify({"error": "Missing required fields"}),
+            400
+        )
+
+    ## Validate duration
+    try:
+        duration_minutes = int(data["duration_minutes"])
+
+    except (ValueError, TypeError):
+        return make_response(
+            jsonify({"error": "duration_minutes must be a number"}),
+            400
+        )
+
+    ## Validate session date
+    try:
+        session_date = datetime.fromisoformat(
+            data["session_date"].replace("Z", "+00:00")
+        )
+
+    except (ValueError, TypeError, AttributeError):
+        return make_response(
+            jsonify({"error": "Invalid session_date format"}),
+            400
+        )
+
+    ## Current time
+    now = datetime.now(timezone.utc)
+
+    ## Updated training session data
+    updated_training_session = {
+
+        "user_id": user_id,
+
+        "class_session_id": data.get("class_session_id"),
+
+        "gym_id": data.get("gym_id"),
+
+        "session_date": session_date,
+
+        "session_type": data["session_type"],
+
+        "duration_minutes": duration_minutes,
+
+        "attire": data["attire"],
+
+        "notes": data.get("notes"),
+
+        "updated_at": now,
+    }
+
+    ## Update query
+    query = {
+        "_id": ObjectId(id),
+        "user_id": user_id
+    }
+
+    ## Update training session
+    result = training_sessions.update_one(
+        query,
+        {"$set": updated_training_session}
+    )
+
+    ## Check if training session exists
+    if result.matched_count == 0:
+        return make_response(
+            jsonify({"error": "Training Session not found"}),
+            404
+        )
+
+    ## Updated training session URL
+    updated_training_session_link = (
+        "http://localhost:5001/api/v1.0/training_sessions/" + id
+    )
+
+    ## Return success
+    return make_response(
+        jsonify({
+            "message": "Training Session Updated",
+            "url": updated_training_session_link
+        }),
+        200
+    )
 ## User endpoint to delete an existing training session
 @training_sessions_bp.route("/api/v1.0/training_sessions/<string:id>", methods=["DELETE"])
 ## User must be logged in to delete an owned technique

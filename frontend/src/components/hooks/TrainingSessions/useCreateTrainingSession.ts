@@ -10,7 +10,7 @@ import { generateSessionName } from "../../utils/generateSessionName";
 import { createTrainingSession } from "../../../services/trainingService";
 import { createTrainingSessionTechnique } from "../../../services/trainingSessionService";
 
-import { useTrainingSessionTechniques } from "./useTrainingSessionTechniques";
+import { useTrainingSessionTechniques } from "../TrainingSessionTechniques/useTrainingSessionTechniques";
 
 export function useCreateTrainingSession() {
     const [form] = Form.useForm<TrainingSessionFormValues>();
