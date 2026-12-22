@@ -6,7 +6,7 @@ import { createTechnique } from "../../../../services/techniqueService";
 import type { CreateTechniqueProps } from "../../../../types/technique";
 import { LoadingScreen } from "../../../layout/LoadingScreen";
 import { usePositions } from "../../../hooks/Positions/usePositions";
-import { TechniqueForm } from "./TechniqueForm";
+import { TechniqueForm } from "../Techniques/TechniqueForm";
 
 function CreateTechnique() {
 
@@ -59,6 +59,7 @@ function CreateTechnique() {
                 form={techniqueForm}
                 positions={positions}
                 isSubmitting={isSubmitting}
+                submitText="Create Technique"
                 onSubmit={handleCreateTechnique}
             />
         </>

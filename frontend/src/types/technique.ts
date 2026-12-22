@@ -143,6 +143,7 @@ export interface TechniqueFormProps {
     form: FormInstance<CreateTechniqueProps>;
     positions: Position[];
     isSubmitting: boolean;
+    submitText: string;
     onSubmit: (values: CreateTechniqueProps) => Promise<void>;
 }
 
@@ -169,4 +170,5 @@ export interface TechniqueTableProps {
     handleChange: NonNullable<TableProps<Technique>["onChange"]>;
     techniqueTableColumns: TableProps<Technique>["columns"];
     loading: boolean;
+    fetchtechnique: () => Promise<void>;
 }

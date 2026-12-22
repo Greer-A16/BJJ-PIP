@@ -11,7 +11,7 @@ type OnChange = NonNullable<TableProps<Position>['onChange']>;
 type Filters = Parameters<OnChange>[1];
 
 function Positions() {
-    const { positions, loading} = usePositions();
+    const { positions, loading, fetchPositions} = usePositions();
     const [filteredInfo, setFilteredInfo] = useState<Filters>({});
     const [ currentPage, setCurrentPage] = useState(1);
     const { getColumnSearchProps } = useColumnSearch<Position>();
@@ -41,6 +41,7 @@ function Positions() {
                         positionColumns={positionColumns}
                         handleChange={handleChange}
                         loading={loading}
+                        fetchPositions={fetchPositions}
                     />
                     
                 </>

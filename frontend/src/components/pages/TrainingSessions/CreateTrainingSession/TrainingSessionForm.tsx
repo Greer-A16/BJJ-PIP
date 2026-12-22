@@ -17,11 +17,10 @@ export function TrainingSessionForm({
     form,
     isSubmitting,
     onSubmit,
+    mode
 }: TrainingSessionFormProps) {
     return (
         <div className="form-container">
-            <h2>Training Session</h2>
-
             <Form
                 form={form}
                 layout="vertical"
@@ -129,8 +128,11 @@ export function TrainingSessionForm({
                     htmlType="submit"
                     loading={isSubmitting}
                 >
-                    Create Training Session
+                    {mode === "create"
+                        ? "Create Training Session"
+                        : "Save Changes"}
                 </Button>
+
             </Form>
         </div>
     );

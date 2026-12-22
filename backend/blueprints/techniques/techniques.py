@@ -295,7 +295,11 @@ def edit_technique(id):
 
         ## Return a link to the updated position in a JSON format as a URL
         return make_response(jsonify({"message": "technique Updated", "url": updated_technique_link}))
-
+    else:
+        return make_response(
+            jsonify({"error": "Missing form data"}),
+            400
+        )
 ## User endpoint to delete an existing technique
 @techniques_bp.route("/api/v1.0/techniques/<string:id>", methods=["DELETE"])
 ## User must be logged in to delete an owned technique 

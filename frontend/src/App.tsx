@@ -28,6 +28,10 @@ import CreateMatch from './components/pages/Matches/CreateMatch/CreateMatch';
 import ViewMatch from './components/pages/Matches/ViewOneMatch/ViewMatch';
 import ViewMatchAnalysis from './components/pages/MatchAnalysis/MatchAnalysis/ViewMatchAnalysis';
 import Members from './components/pages/Members/GymMembers/Members';
+import EditPosition from './components/pages/Positions/EditPosition/EditPosition';
+import EditTechnique from './components/pages/Techniques/EditTechnique/EditTechnique';
+import ViewOneTrainingSession from './components/pages/TrainingSessions/ViewOneTrainingSession/ViewOneTrainingSession';
+import EditTrainingSession from './components/pages/TrainingSessions/EditTrainingSession/EditTrainingSession';
 
 function App() {
 
@@ -58,6 +62,14 @@ function App() {
               element={<TrainingSessions />}
             />
             <Route
+              path='/training-sessions/:id'
+              element={<ViewOneTrainingSession />}
+            />
+            <Route
+              path='/training-sessions/:id/edit'
+              element={<EditTrainingSession />}
+            />
+            <Route
               path='/techniques'
               element={<Techniques />}
             />
@@ -66,12 +78,20 @@ function App() {
               element={<CreateTechnique />}
             />
             <Route
+              path='/techniques/edit/:id'
+              element={<EditTechnique />}
+            />
+            <Route
               path='/positions'
               element={<Positions />}
             />
             <Route
               path='/positions/create'
               element={<CreatePosition />}
+            />
+            <Route
+              path="/positions/edit/:id"
+              element={<EditPosition />}
             />
             <Route
               path='/sequences'

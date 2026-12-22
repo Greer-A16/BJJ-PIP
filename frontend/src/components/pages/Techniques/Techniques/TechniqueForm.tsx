@@ -1,14 +1,16 @@
 
 import { Button, Col, Form, Input, Row, Select } from "antd";
 import { ATTIRE_OPTIONS, TECHNIQUE_TYPE_OPTIONS, type TechniqueFormProps } from "../../../../types/technique";
+import { useNavigate } from "react-router-dom";
 
 export function TechniqueForm({
     form,
     positions,
+    submitText,
     isSubmitting,
     onSubmit
 }: TechniqueFormProps) {
-
+    const navigate = useNavigate();
     return (
         <Form
             form={form}
@@ -19,8 +21,6 @@ export function TechniqueForm({
             <Row>
                 <Col span={15}>
                     <div className="form-container">
-                        <h2 style={{ color: "black" }}>Techniques</h2>
-
                         <Row gutter={16}>
                             <Col xs={24} md={12}>
                                 <Form.Item
@@ -112,18 +112,28 @@ export function TechniqueForm({
                                 </Form.Item>
                             </Col>
                         </Row>
+                        <div>
+                            <Row>
+                                <Col span={5}>
+                                    <Button
+                                        type="primary"
+                                        htmlType="submit"
+                                        loading={isSubmitting}
+                                    >
+                                        {submitText}
+                                    </Button>
+                                </Col>
+                                <Col span={1}>
+                                    <Button
+                                        onClick={(() => navigate("/techniques"))}
+                                    >
+                                        Cancel
+                                    </Button>
 
-                        <Row gutter={16}>
-                            <Col xs={24} md={12}>
-                                <Button
-                                    type="primary"
-                                    htmlType="submit"
-                                    loading={isSubmitting}
-                                >
-                                    Create Technique
-                                </Button>
-                            </Col>
-                        </Row>
+                                </Col>
+                            </Row>
+                        </div>
+                        
                     </div>
                 </Col>
             </Row>

@@ -7,23 +7,24 @@ export function useTechniques() {
 
     const [ techniques, setTechniques ] = useState<Technique[]>([]);
     const [ loading, setLoading ] = useState(true);
-    useEffect(() => {
-        const fetchTechniques = async () => {
-            try {
-                const data = await getTechniques();
-                setTechniques(data);
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setLoading(false);
-            }
-        }
 
+    const fetchTechniques = async () => {
+        try {
+            const data = await getTechniques();
+            setTechniques(data);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    }
+    useEffect(() => {
         fetchTechniques();
     }, [])
 
     return {
         techniques,
-        loading
+        loading,
+        fetchTechniques
     }
 }

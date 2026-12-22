@@ -11,7 +11,7 @@ export interface Position {
     updated_at: string;
 }
 
-export interface CreatePosition {
+export interface CreatePositionRequest {
     name: string;
     description?: string;
     attire: string;
@@ -121,5 +121,7 @@ export interface PositionTableProps {
     positions: Position[];
     loading: boolean;
     handleChange: NonNullable<TableProps<Position>["onChange"]>;
-    positionColumns: TableProps<Position>["columns"]
+    positionColumns: TableProps<Position>["columns"];
+    fetchPositions: () => Promise<void>;
+
 }
