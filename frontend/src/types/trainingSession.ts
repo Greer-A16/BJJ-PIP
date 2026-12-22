@@ -47,6 +47,7 @@ export interface TrainingSessionFormProps {
     generatedName: string;
     isSubmitting: boolean;
     onSubmit: (values: TrainingSessionFormValues) => Promise<void>;
+    mode: "create" | "edit";
 }
 
 export interface TechniqueModalProps {

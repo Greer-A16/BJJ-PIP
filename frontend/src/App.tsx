@@ -31,6 +31,7 @@ import Members from './components/pages/Members/GymMembers/Members';
 import EditPosition from './components/pages/Positions/EditPosition/EditPosition';
 import EditTechnique from './components/pages/Techniques/EditTechnique/EditTechnique';
 import ViewOneTrainingSession from './components/pages/TrainingSessions/ViewOneTrainingSession/ViewOneTrainingSession';
+import EditTrainingSession from './components/pages/TrainingSessions/EditTrainingSession/EditTrainingSession';
 
 function App() {
 
@@ -63,6 +64,10 @@ function App() {
             <Route
               path='/training-sessions/:id'
               element={<ViewOneTrainingSession />}
+            />
+            <Route
+              path='/training-sessions/:id/edit'
+              element={<EditTrainingSession />}
             />
             <Route
               path='/techniques'

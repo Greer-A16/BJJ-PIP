@@ -1,5 +1,6 @@
-import { Card, Space, Typography } from "antd";
+import { Button, Card, Space, Typography } from "antd";
 import type { TrainingSession } from "../../../../types/trainingSession";
+import { useNavigate } from "react-router-dom";
 const { Text, Title } = Typography;
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
 }
 
 function TrainingSessionDisplay({trainingSession}: Props) {
+    const navigate = useNavigate();
+
     return(
         <>
             <Card>
@@ -33,7 +36,17 @@ function TrainingSessionDisplay({trainingSession}: Props) {
                         {trainingSession.notes || "N/A"}
                     </Text>
                 </Space>
+                <br />
+                <Space>
+                    <Button
+                        onClick={() => navigate(`/training-sessions/${trainingSession._id}/edit`)}
+                    >
+                        Edit
+                    </Button>
+                </Space>
+                
             </Card>
+
         </>
     )
 }

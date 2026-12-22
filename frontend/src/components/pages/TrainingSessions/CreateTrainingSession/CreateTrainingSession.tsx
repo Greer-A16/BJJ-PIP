@@ -46,6 +46,7 @@ function CreateTrainingSession() {
                         isSubmitting={isSubmitting}
                         onSubmit={handleSubmit}
                         generatedName={generatedName}
+                        mode="create"
                     />
                 </Col>
 

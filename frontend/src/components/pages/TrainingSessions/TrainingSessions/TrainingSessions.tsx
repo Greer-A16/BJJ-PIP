@@ -49,6 +49,20 @@ function TrainingSessions() {
             dataIndex: "notes",
             key: "notes",
         },
+        {
+            title: "Actions",
+            key: "actions",
+            render: (_, record: TrainingSession) => (
+                <Button
+                    type="link"
+                    onClick={() =>
+                        navigate(`/training-sessions/${record._id}/edit`)
+                    }
+                >
+                    Edit
+                </Button>
+            ),
+        },
     ];
     return (
         <>
